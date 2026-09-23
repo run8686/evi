@@ -20,15 +20,15 @@ const jakarta = Plus_Jakarta_Sans({
   variable: "--font-jakarta",
 });
 
-const TITLE = "Evi — Dein Begleiter für mentale Orientierung";
+const TITLE = "evi — Dein Begleiter für mentale Orientierung";
 const DESCRIPTION =
-  "Evi hilft dir, Gedanken zu sortieren, mentale Belastungen besser zu verstehen und passende nächste Schritte zu finden. Jetzt für Early Access vormerken.";
+  "evi entsteht als kostenloser digitaler Begleiter mit KI: Gedanken sortieren, mehr Klarheit finden und den nächsten Schritt selbst gehen. Für Early Access vormerken.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: {
     default: TITLE,
-    template: "%s — Evi",
+    template: "%s — evi",
   },
   description: DESCRIPTION,
   applicationName: SITE.name,

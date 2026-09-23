@@ -8,7 +8,7 @@
 /**
  * Absolute base URL for canonical links, Open Graph and the sitemap.
  *
- * No domain is hardcoded here on purpose. Evi is the brand people see, so the
+ * No domain is hardcoded here on purpose. evi is the brand people see, so the
  * address should not carry another name, and guessing one would put the wrong
  * host into every share preview. The value is resolved in this order:
  *
@@ -41,7 +41,7 @@ function resolveSiteUrl(): string {
 }
 
 export const SITE = {
-  name: "Evi",
+  name: "evi",
   url: resolveSiteUrl(),
   locale: "de-DE",
 } as const;
@@ -54,7 +54,7 @@ export const SOCIAL = {
 } as const;
 
 /**
- * Used as the honest fallback the "Frag Evi selbst" chat offers when a
+ * Used as the honest fallback the "Frag evi selbst" chat offers when a
  * question falls outside its master document — see
  * src/lib/evi-chat/system-prompt.server.ts.
  */
@@ -62,7 +62,7 @@ export const SUPPORT_EMAIL = "hello@evi-health.eu";
 
 /** Postal address for the footer and the Impressum. */
 export const COMPANY = {
-  legalName: "evihealth UG",
+  legalName: "aytlab GmbH i. G.",
   street: "Waldenserstr. 30",
   city: "10551 Berlin",
 } as const;
@@ -73,11 +73,12 @@ export const COMPANY = {
  * feature words.
  */
 export const NAV_LINKS = [
-  { href: "#so-funktioniert", label: "So funktioniert evi" },
-  { href: "#warum-evi", label: "Warum evi" },
+  { href: "/#so-funktioniert", label: "So funktioniert evi" },
+  { href: "/#warum-evi", label: "Unsere Mission" },
+  { href: "/#vertrauen", label: "Für wen evi da ist" },
+  { href: "/#forschung", label: "Forschung & Partner" },
   { href: "/frag-evi", label: "Frag evi" },
-  { href: "#vertrauen", label: "Vertrauen" },
-  { href: "#faq", label: "FAQ" },
+  { href: "/#faq", label: "FAQ" },
 ] as const;
 
 /**

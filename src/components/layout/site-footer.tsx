@@ -6,11 +6,12 @@ import { Container } from "@/components/ui/container";
 import { COMPANY, SUPPORT_EMAIL } from "@/lib/constants";
 
 const PAGE_LINKS = [
-  { href: "#so-funktioniert", label: "So funktioniert evi" },
-  { href: "#warum-evi", label: "Warum evi" },
-  { href: "#vertrauen", label: "Vertrauen" },
-  { href: "#faq", label: "FAQ" },
-  { href: "#akuthilfe", label: "Wenn es akut ist" },
+  { href: "/#so-funktioniert", label: "So funktioniert evi" },
+  { href: "/#warum-evi", label: "Warum evi" },
+  { href: "/#vertrauen", label: "Vertrauen" },
+  { href: "/#forschung", label: "Forschung & Partner" },
+  { href: "/#faq", label: "FAQ" },
+  { href: "/#akuthilfe", label: "Wenn es akut ist" },
 ] as const;
 
 const LEGAL_LINKS = [
@@ -36,8 +37,8 @@ export function SiteFooter() {
                 <Logo />
               </Link>
               <p className="text-[0.9375rem] leading-relaxed text-text-secondary text-pretty">
-                Ein persönlicher digitaler Begleiter für alles, was dich
-                innerlich beschäftigt.
+                Ein digitaler Begleiter mit KI. Für mehr Klarheit und deinen
+                nächsten Schritt. Für dich dauerhaft kostenlos.
               </p>
             </div>
 

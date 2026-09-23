@@ -58,14 +58,14 @@ export function SocialLinks({
 
   return (
     <ul className={`flex flex-wrap items-center gap-2 ${className}`}>
-      {CHANNELS.map((channel) => (
+      {CHANNELS.filter((channel) => new URL(channel.href).pathname !== "/").map((channel) => (
         <li key={channel.label}>
           <a
             href={channel.href}
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => void track(channel.event)}
-            aria-label={`Evi auf ${channel.label} (öffnet in neuem Tab)`}
+            aria-label={`evi auf ${channel.label} (öffnet in neuem Tab)`}
             className={`inline-flex min-h-11 items-center gap-2 rounded-full border px-4 transition-colors ${tone}`}
           >
             <SocialIcon name={channel.icon} />

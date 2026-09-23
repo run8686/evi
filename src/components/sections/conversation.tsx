@@ -13,7 +13,7 @@ const STEPS = [
 /**
  * A transcript, not a feature list.
  *
- * The strongest argument for Evi is what a conversation with it actually looks
+ * The strongest argument for evi is what a conversation with it actually looks
  * like, so the section shows one instead of describing it. The exchange builds
  * to the distinction the product is really about — what you know versus what
  * you are adding — and ends on a question rather than advice.

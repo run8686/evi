@@ -160,12 +160,27 @@ erreichbar unter
 https://www.evi-health.eu/assets/evi-bimi.svg
 ```
 
-Das ist **kein normales SVG**. BIMI verlangt das Profil *SVG Tiny Portable/Secure*:
-quadratisches `viewBox`, `baseProfile="tiny-ps"`, ein nicht-leeres `<title>`,
-keine Skripte, keine externen Verweise, keine eingebetteten Rasterbilder, kein
-CSS, unter 32 KB. Die Datei erfüllt das (3,7 KB) und ist aus
-`public/assets/logo-mascot.png` nachgezeichnet — Kontur mit 0,19 % Abweichung,
-Verlauf, Herz und Augenringe aus derselben Datei gemessen.
+Das ist **kein normales SVG**. BIMI verlangt das Profil *SVG Tiny
+Portable/Secure* ([draft-svg-tiny-ps-abrotman-04][spec]). Die harten Regeln:
+
+| | |
+| --- | --- |
+| Wurzelelement | `version="1.2"`, `baseProfile="tiny-ps"`, `xmlns` — und **kein** `x`/`y` |
+| Maße | quadratisches `viewBox`, dazu `width`/`height` in Pixeln |
+| Beschriftung | genau **ein** `<title>`, nicht leer, höchstens 64 Zeichen; `<desc>` optional, aber wenn vorhanden nicht leer |
+| Verboten | `<script>`, `<a>`, `<image>`, `<style>`, `<switch>`, `<filter>`, Animation, Audio/Video |
+| Erlaubt, aber heikel | `<text>` — hängt davon ab, dass der Renderer die Schrift kennt. In Pfade umwandeln |
+| Sonstiges | keine externen Verweise, mindestens zwei Farben, unter 32 KB |
+
+`npm run verify:bimi` prüft all das. Gegengetestet gegen neun absichtlich
+kaputte Varianten — darunter der `x="0px" y="0px"`-Fehler, den Adobe Illustrator
+beim Export einbaut — alle neun werden erkannt.
+
+Die Datei erfüllt es (3,7 KB) und ist aus `public/assets/logo-mascot.png`
+nachgezeichnet — Kontur mit 0,19 % Abweichung, Verlauf, Herz und Augenringe aus
+derselben Datei gemessen.
+
+[spec]: https://www.ietf.org/archive/id/draft-svg-tiny-ps-abrotman-04.html
 
 Hintergrund ist deckendes Weiß statt transparent: Gmail beschneidet das Bild zu
 einem Kreis, und transparente BIMI-Logos landen je nach Client auf

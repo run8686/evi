@@ -7,7 +7,7 @@ import { unsubscribeFromWaitlist } from "@/lib/waitlist/unsubscribe";
 
 export const metadata: Metadata = {
   title: "Von der Warteliste abmelden",
-  description: "Entferne deine E-Mail-Adresse von der Evi-Warteliste.",
+  description: "Entferne deine E-Mail-Adresse von der evi-Warteliste.",
   robots: { index: false, follow: false },
 };
 

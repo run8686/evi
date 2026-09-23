@@ -6,13 +6,13 @@ import { ImageResponse } from "next/og";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 export const alt =
-  "Evi — Verstehen, was gerade in dir los ist. Jetzt für Early Access vormerken.";
+  "evi — Verstehen, was gerade in dir los ist. Jetzt für Early Access vormerken.";
 
 /**
  * Share preview.
  *
  * Uses the real mascot artwork (unaltered) on the brand's dark surface, so a
- * shared link is recognisably Evi. ImageResponse supports flexbox only — no
+ * shared link is recognisably evi. ImageResponse supports flexbox only — no
  * grid — and the fonts available to it are the built-in ones, which cover
  * German diacritics.
  */
@@ -82,7 +82,7 @@ export default async function Image() {
                     "linear-gradient(135deg, #e94fb0 0%, #ff7a45 100%)",
                 }}
               />
-              Evi Early Access
+              evi Early Access
             </div>
 
             <div

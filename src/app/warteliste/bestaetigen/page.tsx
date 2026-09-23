@@ -7,7 +7,7 @@ import { confirmWaitlist } from "@/lib/waitlist/confirm";
 
 export const metadata: Metadata = {
   title: "Warteliste bestätigen",
-  description: "Bestätige deinen Platz auf der Evi-Warteliste.",
+  description: "Bestätige deinen Platz auf der evi-Warteliste.",
   // Confirmation URLs carry a token and must never end up in an index.
   robots: { index: false, follow: false },
 };
@@ -71,7 +71,7 @@ type ResultCopy = {
 const RESULTS: Record<string, ResultCopy> = {
   confirmed: {
     title: "Bestätigt. Du bist dabei.",
-    body: "Wir öffnen Evi schrittweise für erste Tester:innen und melden uns, sobald ein Platz für dich frei ist. Kein Abo, keine Kosten, keine Verpflichtung.",
+    body: "Wir öffnen evi schrittweise für erste Tester:innen und melden uns, sobald ein Platz für dich frei ist. Kein Abo, keine Kosten, keine Verpflichtung.",
   },
   already: {
     title: "Das war schon bestätigt.",

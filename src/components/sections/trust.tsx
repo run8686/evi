@@ -20,7 +20,7 @@ const LIMITS = [
  * The dark section, and the only one on the page.
  *
  * It carries the limits rather than the promises, which is why it gets the
- * strongest surface treatment: what Evi will not do is the most important
+ * strongest surface treatment: what evi will not do is the most important
  * thing on a mental-health page, so it is not allowed to look like fine print.
  *
  * Text on this ground is full-opacity white or white/78 — never a muted tint

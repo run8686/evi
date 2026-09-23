@@ -79,16 +79,59 @@ if (svg !== null) {
   );
   record("kein x/y am Wurzelelement", !/<svg[^>]*\s(?:x|y)=/.test(svg));
 
+  // draft-svg-tiny-ps-abrotman-04 §2.1: genau ein <title>, und kurz halten.
+  const titles = svg.match(/<title>/g) ?? [];
+  record("genau ein <title>", titles.length === 1, `${titles.length} gefunden`);
+  const titleText = svg.match(/<title>([^<]*)<\/title>/)?.[1] ?? "";
+  record("<title> höchstens 64 Zeichen", titleText.length <= 64, `${titleText.length} Zeichen`);
+
   // Was SVG Tiny P/S ausschließt. Ein Illustrator-Export bringt fast immer
   // <style> oder <image> mit und wird dann vom Aussteller abgelehnt.
-  const banned = ["script", "a", "image", "foreignObject", "style", "use", "switch", "text", "animate", "filter"];
+  //
+  // <use> und <text> stehen bewusst NICHT hier: die Spezifikation erlaubt
+  // beide. Bei <text> folgt weiter unten eine Warnung statt eines Fehlers —
+  // erlaubt heißt nicht ratsam, weil der Renderer die Schrift kennen muss.
+  const banned = ["script", "a", "image", "foreignObject", "style", "switch", "animate", "set", "animateMotion", "filter", "audio", "video"];
   const found = banned.filter((t) => new RegExp(`<${t}[\\s/>]`).test(svg));
   record("keine verbotenen Elemente", found.length === 0, found.length ? `gefunden: <${found.join(">, <")}>` : undefined);
   record("kein DOCTYPE", !/<!DOCTYPE/i.test(svg));
   record("kein CSS", !/class=|<style/.test(svg));
 
+  // Attribute, die vorkommen dürfen — aber nur mit genau einem Wert.
+  const conditional = {
+    zoomAndPan: "disable",
+    externalResourcesRequired: "false",
+    focusable: "false",
+    snapshotTime: "none",
+    playbackOrder: "all",
+    timelineBegin: "onLoad",
+  };
+  const wrong = Object.entries(conditional)
+    .map(([attr]) => [attr, svg.match(new RegExp(`\\b${attr}="([^"]*)"`))?.[1]])
+    .filter(([attr, value]) => value !== undefined && value !== conditional[attr]);
+  record(
+    "bedingte Attribute mit zulässigem Wert",
+    wrong.length === 0,
+    wrong.map(([a, v]) => `${a}="${v}" statt "${conditional[a]}"`).join(", ") || "keins gesetzt",
+  );
+
+  // Ein einfarbiges Logo ist laut Spezifikation unzulässig.
+  // Nur den Farbwert vergleichen, nicht den ganzen Treffer: fill="#fff" und
+  // stop-color="#fff" sind dieselbe Farbe, aber zwei verschiedene Strings.
+  const colors = new Set(
+    [...svg.matchAll(/(?:fill|stroke|stop-color)="(#[0-9a-fA-F]{3,8})"/g)].map((m) => m[1].toLowerCase()),
+  );
+  record("mindestens zwei Farben", colors.size >= 2, `${colors.size} verschiedene`);
+
   const external = svg.match(/(?:href|xlink:href|src)="(?!#)[^"]*"/g) ?? [];
   record("keine externen Verweise", external.length === 0, external.join(", ") || undefined);
+
+  if (/<text[\s/>]|<textArea[\s/>]/.test(svg)) {
+    pending(
+      "Schrift in Pfade konvertiert",
+      "<text> ist erlaubt, hängt aber davon ab, dass der Renderer die Schrift kennt. In Pfade umwandeln.",
+    );
+  }
 }
 
 // ---------------------------------------------------------------- 2. DMARC

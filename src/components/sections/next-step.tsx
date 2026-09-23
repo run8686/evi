@@ -10,11 +10,11 @@ import { useReducedMotion } from "@/lib/hooks/use-reduced-motion";
 /**
  * The scroll-driven centrepiece: six phases inside one sticky viewport.
  *
- *   0–1  scattered thoughts, Evi arrives from off-screen
+ *   0–1  scattered thoughts, evi arrives from off-screen
  *   2    the thoughts pull together
  *   3    they become three questions
  *   4    four possible next steps, one opening at a time
- *   5    the closing statement, Evi at full size
+ *   5    the closing statement, evi at full size
  *
  * Everything is driven by a single scroll listener, rAF-throttled, writing one
  * phase + one local progress value into state. Positions are percentages, so
@@ -74,7 +74,7 @@ const BRANCHES: readonly {
   {
     dot: "bg-orange-500",
     title: "Es ist akut.",
-    body: "Dann bleibt evi nicht in seiner Rolle. Ein evi Guide — ein Mensch — übernimmt und bleibt an deiner Seite, bis du bei passender Hilfe angekommen bist.",
+    body: "Dann bleibt evi nicht in seiner Rolle. Geplant sind EVI Guides — geschulte Menschen, die zuhören und bei nächsten Schritten Orientierung geben. Sie sind noch nicht verfügbar und kein Krisen- oder Notfalldienst.",
     accent: true,
   },
 ];
@@ -113,7 +113,7 @@ const TIGHT_NARROW = [
   [52, 96],
 ] as const;
 
-/** Evi's flight path, one entry per phase: x%, y%, scale, opacity, rotation. */
+/** evi's flight path, one entry per phase: x%, y%, scale, opacity, rotation. */
 const EVI_WIDE = [
   [112, 24, 0.9, 0, -6],
   [76, 22, 1, 1, -4],
@@ -427,7 +427,7 @@ export function NextStep() {
               </h3>
               <p className="max-w-[44ch] text-[clamp(0.9375rem,1.9vw,1.3125rem)] leading-relaxed text-text-secondary text-pretty">
                 An guten Tagen und an schweren. Egal ob evi reicht oder ein
-                Mensch übernimmt — du bleibst mit nichts allein.
+                Weg zu Menschen offen bleibt.
               </p>
             </div>
 

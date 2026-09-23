@@ -1,8 +1,9 @@
 @import "tailwindcss";
 @import "./evi-additions.css";
+@import "./landing.css";
 
 /*
-  Evi design tokens — implements Design.md.
+  evi design tokens — implements Design.md.
 
   Colour, type, spacing, shadow and motion values come from Design.md and are
   treated as final. Three values are deliberately adjusted for contrast; each

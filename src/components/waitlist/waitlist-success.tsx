@@ -38,7 +38,7 @@ export function WaitlistSuccess() {
 
       <div className="mt-8 border-t border-border pt-6">
         <p className="text-sm text-text-secondary">
-          Bis dahin kannst du Evi hier begleiten:
+          Bis dahin kannst du evi hier begleiten:
         </p>
         <SocialLinks showLabels className="mt-3 justify-center" />
       </div>

@@ -1,7 +1,7 @@
 import { Container } from "@/components/ui/container";
 
 /**
- * The one honest status claim on the page, directly under the hero: Evi is not
+ * The one honest status claim on the page, directly under the hero: evi is not
  * finished. Saying it here means nobody has to discover it at the signup form.
  */
 export function StatusLine() {

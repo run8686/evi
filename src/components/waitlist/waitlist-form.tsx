@@ -162,7 +162,7 @@ export function WaitlistForm() {
           htmlFor="marketing_consent"
           className="text-sm leading-relaxed text-text-tertiary"
         >
-          Ich möchte zusätzlich gelegentlich Neuigkeiten zur Entwicklung von Evi
+          Ich möchte zusätzlich gelegentlich Neuigkeiten zur Entwicklung von evi
           erhalten. (optional, jederzeit widerrufbar)
         </label>
       </div>
@@ -195,7 +195,7 @@ export function WaitlistForm() {
       </button>
 
       <p className="mt-4 text-sm leading-relaxed text-text-secondary">
-        Kein Spam. Nur relevante Informationen zu deinem Evi Early Access. Wie
+        Kein Spam. Nur relevante Informationen zu deinem evi Early Access. Wie
         wir mit deinen Daten umgehen, steht in der{" "}
         <Link
           href="/datenschutz"

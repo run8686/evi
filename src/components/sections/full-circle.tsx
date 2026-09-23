@@ -21,7 +21,7 @@ const STEPS = [
   },
   {
     step: "Schritt 4",
-    title: "Ein evi Guide",
+    title: "EVI Guides",
     body: "Ein Mensch, der dich begleitet, wenn ein Gespräch nicht mehr reicht.",
   },
   {
@@ -35,7 +35,7 @@ const STEPS = [
  * Why the handover is a product decision, not a disclaimer.
  *
  * "Wende dich an professionelle Hilfe" is the sentence people give up on, so
- * the human layer that follows it is presented as part of Evi rather than as
+ * the human layer that follows it is presented as part of evi rather than as
  * an exit.
  */
 export function FullCircle() {
@@ -64,7 +64,7 @@ export function FullCircle() {
               <p className="text-lg leading-relaxed text-text-secondary text-pretty">
                 Wenn ein Gespräch nicht mehr reicht, ist genau dieser Satz oft
                 der Punkt, an dem Menschen aufgeben. Deshalb gibt es bei evi eine
-                menschliche Ebene: einen evi Guide, der dich an die Hand nimmt —
+                menschliche Ebene: EVI Guides — geplant, noch nicht verfügbar —
                 zum Beispiel bei der Suche nach einem Therapieplatz.
               </p>
             </Reveal>
@@ -104,7 +104,7 @@ export function FullCircle() {
               className="size-11 shrink-0 object-contain"
             />
             <p className="text-sm leading-relaxed text-text-secondary text-pretty">
-              evi Guides, langfristiges Memory und ein Erinnerungstagebuch
+              EVI Guides, langfristiges Memory und ein Erinnerungstagebuch
               gehören zu evi. Welche davon in deiner Testwelle schon offen sind,
               steht in der Einladung.
             </p>

@@ -6,7 +6,7 @@ import { ACUTE_HELP_RESOURCES } from "@/lib/constants";
 export const metadata: Metadata = {
   title: "Akute Hilfe",
   description:
-    "Evi ist kein Krisendienst. Hier findest du Hinweise, wohin du dich wenden kannst, wenn du akut Unterstützung brauchst.",
+    "evi ist kein Krisendienst. Hier findest du Hinweise, wohin du dich wenden kannst, wenn du akut Unterstützung brauchst.",
   robots: { index: true, follow: true },
 };
 
@@ -22,7 +22,7 @@ export default function AkuteHilfePage() {
   return (
     <PageShell
       title="Akute Hilfe"
-      intro="Evi ist kein Krisendienst und keine Notfallversorgung. Wenn du gerade dringend Unterstützung brauchst, findest du sie hier schneller als bei uns."
+      intro="evi ist kein Krisendienst und keine Notfallversorgung. Wenn du gerade dringend Unterstützung brauchst, findest du sie hier schneller als bei uns."
     >
       <div className="rounded-2xl border border-periwinkle-200 bg-periwinkle-50 p-6">
         <h2 className="text-lg font-bold text-text-primary">
@@ -102,10 +102,10 @@ export default function AkuteHilfePage() {
         </ul>
       </Prose>
 
-      <Prose heading="Was Evi hier nicht leisten kann">
+      <Prose heading="Was evi hier nicht leisten kann">
         <p>
-          Evi ist als digitaler Begleiter für Orientierung gedacht — nicht als
-          Notfallhilfe. Evi ersetzt keine Psychotherapie und keine medizinische
+          evi ist als digitaler Begleiter für Orientierung gedacht — nicht als
+          Notfallhilfe. evi ersetzt keine Psychotherapie und keine medizinische
           Behandlung, stellt keine Diagnose und kann nicht garantieren, dass
           eine akute Situation erkannt wird. Es gibt auch keine Zusage, dass ein
           Mensch mitliest oder sich bei dir meldet.

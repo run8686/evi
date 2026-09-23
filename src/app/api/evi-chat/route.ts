@@ -13,7 +13,7 @@ import {
 import { validateChatRequest } from "@/lib/evi-chat/validation";
 
 /**
- * Backs the "Frag Evi selbst" widget on the landing page.
+ * Backs the "Frag evi selbst" widget on the landing page.
  *
  * Stateless: the client resends the (capped) conversation every turn, and
  * nothing here is written to a database or a log. On any failure — missing

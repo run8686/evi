@@ -7,14 +7,14 @@ import { SiteHeader } from "@/components/layout/site-header";
 import { Container } from "@/components/ui/container";
 
 export const metadata: Metadata = {
-  title: "Frag Evi selbst",
+  title: "Frag evi selbst",
   description:
-    "Frag Evi direkt, wofür sie da ist und wie sie antwortet — bevor du dich für den Early Access einträgst.",
+    "Frag evi direkt, wofür sie da ist und wie sie antwortet — bevor du dich für den Early Access einträgst.",
   robots: { index: true, follow: true },
 };
 
 /**
- * Standalone page for the live chat demo, reached from the nav ("Frag Evi")
+ * Standalone page for the live chat demo, reached from the nav ("Frag evi")
  * rather than embedded inline on the homepage — keeps the marketing scroll
  * short and gives the widget its own room.
  */

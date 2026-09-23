@@ -63,12 +63,12 @@ export function confirmWaitlistMail({
   const unsubscribeUrl = `${SITE.url}${UNSUBSCRIBE_PATH}?token=${encodeURIComponent(unsubscribeToken)}`;
   const greeting = firstName ? `Hallo ${firstName},` : "Hallo,";
 
-  const subject = "Bestätige deinen Platz auf der Evi-Warteliste";
+  const subject = "Bestätige deinen Platz auf der evi-Warteliste";
 
   const text = [
     greeting,
     "",
-    "du hast dich für den Early Access von Evi vorgemerkt. Bestätige bitte kurz,",
+    "du hast dich für den Early Access von evi vorgemerkt. Bestätige bitte kurz,",
     "dass diese E-Mail-Adresse dir gehört:",
     "",
     url,
@@ -83,7 +83,7 @@ export function confirmWaitlistMail({
     unsubscribeUrl,
     "",
     "---",
-    "Evi ersetzt keine Psychotherapie oder medizinische Behandlung und stellt",
+    "evi ersetzt keine Psychotherapie oder medizinische Behandlung und stellt",
     "keine Diagnose.",
     "",
     `Datenschutz: ${SITE.url}/datenschutz`,
@@ -110,7 +110,7 @@ export function confirmWaitlistMail({
                 <img src="${SITE.url}/assets/evi-logo-email.png" width="125" height="50" border="0" alt="" style="display:block;width:125px;height:50px;border:0;outline:none;text-decoration:none;margin:0 0 28px;" />
                 <p style="margin:0 0 16px;">${escapeHtml(greeting)}</p>
                 <p style="margin:0 0 16px;">
-                  du hast dich für den Early Access von Evi vorgemerkt. Bestätige
+                  du hast dich für den Early Access von evi vorgemerkt. Bestätige
                   bitte kurz, dass diese E-Mail-Adresse dir gehört.
                 </p>
                 <p style="margin:0 0 28px;">
@@ -132,7 +132,7 @@ export function confirmWaitlistMail({
                 </p>
                 <hr style="border:none;border-top:1px solid #ebe7e6;margin:0 0 20px;" />
                 <p style="margin:0 0 12px;font-size:13px;line-height:1.6;color:${MUTED};">
-                  Evi ersetzt keine Psychotherapie oder medizinische Behandlung
+                  evi ersetzt keine Psychotherapie oder medizinische Behandlung
                   und stellt keine Diagnose.
                 </p>
                 <p style="margin:0;font-size:13px;color:${MUTED};">

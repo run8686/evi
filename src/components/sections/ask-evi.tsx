@@ -20,7 +20,7 @@ type ChatMessage = {
 const GREETING: ChatMessage = {
   role: "assistant",
   content:
-    "Frag mich, was du über Evi wissen willst — zum Beispiel, wofür Evi da ist oder wie die Warteliste funktioniert.",
+    "Frag mich, was du über evi wissen willst — zum Beispiel, wofür evi da ist oder wie die Warteliste funktioniert.",
 };
 
 function networkFallback(): string {
@@ -30,7 +30,7 @@ function networkFallback(): string {
 }
 
 /**
- * Live demo of how Evi answers, grounded in the master document read by
+ * Live demo of how evi answers, grounded in the master document read by
  * src/app/api/evi-chat/route.ts. Deliberately scoped to product Q&A — see the
  * disclaimer below the widget and the system prompt in
  * src/lib/evi-chat/system-prompt.server.ts for the actual boundaries.
@@ -103,10 +103,10 @@ export function AskEvi() {
             Live-Vorschau
           </p>
           <h2 className="mt-4 text-[2.1rem] leading-[1.1] font-extrabold tracking-[-0.025em] text-balance text-text-primary sm:text-5xl">
-            Frag Evi selbst…
+            Frag evi selbst…
           </h2>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-text-tertiary">
-            Bevor du dich einträgst, kannst du Evi direkt fragen, was sie kann
+            Bevor du dich einträgst, kannst du evi direkt fragen, was sie kann
             und wie sie antwortet.
           </p>
         </Reveal>
@@ -117,7 +117,7 @@ export function AskEvi() {
               <Mascot className="h-9 w-auto" />
               <div>
                 <p className="text-[0.9375rem] font-bold text-text-primary">
-                  Evi
+                  evi
                 </p>
                 <p className="text-[0.8125rem] text-text-secondary">
                   Automatisierte Vorschau
@@ -145,7 +145,7 @@ export function AskEvi() {
               ))}
               {pending ? (
                 <p className="max-w-[90%] rounded-[20px] rounded-bl-md bg-orange-50 px-4 py-3 text-[0.9375rem] text-text-secondary">
-                  Evi tippt …
+                  evi tippt …
                 </p>
               ) : null}
             </div>
@@ -158,7 +158,7 @@ export function AskEvi() {
               }}
             >
               <label htmlFor={inputId} className="sr-only">
-                Deine Frage an Evi
+                Deine Frage an evi
               </label>
               <input
                 id={inputId}
@@ -167,7 +167,7 @@ export function AskEvi() {
                 onChange={(event) => setDraft(event.target.value.slice(0, MAX_MESSAGE_LENGTH))}
                 maxLength={MAX_MESSAGE_LENGTH}
                 disabled={pending}
-                placeholder="z. B. Was kann Evi eigentlich?"
+                placeholder="z. B. Was kann evi eigentlich?"
                 autoComplete="off"
                 className="min-h-12 w-full rounded-2xl border border-border bg-surface px-4 text-base text-text-primary placeholder:text-text-secondary focus:border-accent focus:outline-none disabled:opacity-60"
               />
@@ -184,7 +184,7 @@ export function AskEvi() {
 
         <Reveal delay={160}>
           <p className="mx-auto mt-5 max-w-2xl text-center text-[0.8125rem] leading-relaxed text-text-secondary">
-            Automatisiert und nur zum Produkt Evi — keine Beratung und keine
+            Automatisiert und nur zum Produkt evi — keine Beratung und keine
             Nothilfe.{" "}
             <Link
               href="/akute-hilfe"

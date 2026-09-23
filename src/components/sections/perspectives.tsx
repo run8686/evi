@@ -20,7 +20,7 @@ const OTHERS = [
  *
  * It is a structural copy pattern across the whole page, and this is the one
  * section where it is the subject. The second card carries the boundary that
- * makes it defensible: Evi does not assess people who are not in the room.
+ * makes it defensible: evi does not assess people who are not in the room.
  */
 export function Perspectives() {
   return (

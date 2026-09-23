@@ -91,7 +91,7 @@ export function WhyEvi() {
               </Reveal>
             ))}
 
-            {/* Evi's own line, last and elevated — the answer to the three above. */}
+            {/* evi's own line, last and elevated — the answer to the three above. */}
             <Reveal as="li" delay={340}>
               <div className="flex flex-wrap items-baseline gap-4 rounded-[40px] border border-periwinkle-200 bg-surface p-7 shadow-md sm:gap-10 sm:p-9">
                 <p className="min-w-[240px] flex-[1_1_300px] text-[clamp(1.3125rem,2.9vw,1.9375rem)] leading-[1.18] font-extrabold tracking-[-0.03em] text-pretty">
