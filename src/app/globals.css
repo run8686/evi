@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "./evi-additions.css";
 @import "./landing.css";
+@import "./landing-v3.css";
 
 /*
   evi design tokens — implements Design.md.

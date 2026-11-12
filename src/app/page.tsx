@@ -1,36 +1,26 @@
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
-import { Hero } from "@/components/sections/hero";
-import { SupportContinuum } from "@/components/sections/support-continuum";
-import {
-  ProductApproach,
-  Mission,
-  AudienceAndBoundaries,
-  ResearchAndPartners,
-} from "@/components/sections/landing-story";
-import { EarlyAccess } from "@/components/sections/early-access";
-import { LandingMotion } from "@/components/ui/landing-motion";
-import { Faq } from "@/components/sections/faq";
+import { FactsStrip } from "@/components/landing/facts-strip";
+import { FaqCards } from "@/components/landing/faq-cards";
+import { Features } from "@/components/landing/features";
+import { Hero } from "@/components/landing/hero";
+import { HowItWorks } from "@/components/landing/how-it-works";
+import { ReadyStrip } from "@/components/landing/ready-strip";
+import { TopicsCarousel } from "@/components/landing/topics-carousel";
 
 export default function Home() {
   return (
     <>
-      <SiteHeader floating />
-      <main id="inhalt" className="evi-landing flex-1">
-        <LandingMotion />
+      <SiteHeader />
+      <main id="inhalt" className="lp flex-1">
         <Hero />
-        <SupportContinuum />
-        <ProductApproach />
-        <Mission />
-        <AudienceAndBoundaries />
-        <ResearchAndPartners />
-        <EarlyAccess />
-        <Faq />
-        <aside
-          id="akuthilfe"
-          className="evi-acute-strip"
-          aria-label="Akute Hilfe"
-        >
+        <FactsStrip />
+        <TopicsCarousel />
+        <Features />
+        <HowItWorks />
+        <ReadyStrip />
+        <FaqCards />
+        <aside id="akuthilfe" className="lp-acute" aria-label="Akute Hilfe">
           <p>
             <strong>Es ist gerade akut?</strong> evi ist kein Krisendienst. Bei
             unmittelbarer Gefahr: <a href="tel:112">112</a>.
