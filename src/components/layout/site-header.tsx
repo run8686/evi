@@ -7,8 +7,8 @@ import { NAV_LINKS } from "@/lib/constants";
 
 /** The four destinations that get a slot in the desktop bar. */
 const DESKTOP_LINKS = [
-  { href: "/#themen", label: "Wobei evi begleitet" },
-  { href: "/#so-funktioniert", label: "So funktioniert evi" },
+  { href: "/#themen", label: "Wofür evi geplant ist" },
+  { href: "/#so-funktioniert", label: "So merkst du dich vor" },
   { href: "/#faq", label: "FAQ" },
   { href: "/frag-evi", label: "Frag evi" },
 ] as const;
@@ -67,7 +67,7 @@ export function SiteHeader() {
             className="lp-pill lp-pill-soft lp-header-cta"
             onClick={() => void track(ANALYTICS_EVENTS.navbarEarlyAccessClick)}
           >
-            Early Access
+            Vormerken
           </Link>
           <Link
             href="/akute-hilfe"
@@ -126,7 +126,7 @@ export function SiteHeader() {
               setMenuOpen(false);
             }}
           >
-            Early Access sichern
+            Vormerken
           </Link>
         </nav>
       ) : null}

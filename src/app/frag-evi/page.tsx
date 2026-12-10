@@ -9,7 +9,7 @@ import { Container } from "@/components/ui/container";
 export const metadata: Metadata = {
   title: "Frag evi selbst",
   description:
-    "Frag evi direkt, wofür sie da ist und wie sie antwortet — bevor du dich für den Early Access einträgst.",
+    "Stelle Fragen zum geplanten Angebot von evi und zur Warteliste. Die KI beantwortet Produktfragen.",
   robots: { index: true, follow: true },
 };
 

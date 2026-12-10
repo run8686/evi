@@ -10,16 +10,16 @@ const COLUMNS = [
   {
     title: "evi",
     links: [
-      { href: "/#themen", label: "Wobei evi begleitet" },
+      { href: "/#themen", label: "Wofür evi geplant ist" },
       { href: "/#funktionen", label: "Was evi tun soll" },
-      { href: "/#so-funktioniert", label: "So funktioniert evi" },
+      { href: "/#so-funktioniert", label: "So merkst du dich vor" },
       { href: "/#faq", label: "FAQ" },
     ],
   },
   {
     title: "Mitmachen",
     links: [
-      { href: "/#early-access", label: "Early Access" },
+      { href: "/#early-access", label: "Vormerken" },
       { href: "/frag-evi", label: "Frag evi" },
       {
         href: `mailto:${SUPPORT_EMAIL}?subject=Austausch%20zu%20evi`,
@@ -54,7 +54,7 @@ export function SiteFooter() {
       <div className="lp-footer-main">
         <div className="lp-footer-claim">
           <p className="lp-footer-headline">
-            Mehr Klarheit für deinen nächsten Schritt
+            Ein Raum für deine Gedanken
           </p>
           <CtaLink
             href="/#early-access"
@@ -62,7 +62,7 @@ export function SiteFooter() {
             location="footer"
             className="lp-pill lp-pill-soft"
           >
-            Early Access sichern
+            Vormerken
           </CtaLink>
           <p className="lp-footer-disclaimer">
             evi ersetzt keine Therapie, Diagnose oder ärztliche Behandlung und

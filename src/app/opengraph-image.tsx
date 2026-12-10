@@ -6,7 +6,7 @@ import { ImageResponse } from "next/og";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 export const alt =
-  "evi — Verstehen, was gerade in dir los ist. Jetzt für Early Access vormerken.";
+  "evi – Ein Raum für deine Gedanken. Für eine spätere Testeinladung vormerken.";
 
 /**
  * Share preview.
@@ -69,7 +69,6 @@ export default async function Image() {
                 fontSize: 21,
                 fontWeight: 700,
                 letterSpacing: 3.4,
-                textTransform: "uppercase",
                 color: "rgba(255,255,255,0.62)",
               }}
             >
@@ -82,7 +81,7 @@ export default async function Image() {
                     "linear-gradient(135deg, #e94fb0 0%, #ff7a45 100%)",
                 }}
               />
-              evi Early Access
+              evi – Vormerken
             </div>
 
             <div
@@ -95,7 +94,7 @@ export default async function Image() {
                 color: "#ffffff",
               }}
             >
-              Verstehen, was gerade in dir los ist.
+              Ein Raum für deine Gedanken.
             </div>
 
             <div
@@ -106,8 +105,8 @@ export default async function Image() {
                 color: "rgba(255,255,255,0.7)",
               }}
             >
-              Gedanken sortieren, Belastungen besser verstehen und einen
-              passenden nächsten Schritt finden.
+              Ein digitaler Begleiter mit KI in Entwicklung.
+              Für dich kostenlos, über deinen Arbeitgeber.
             </div>
           </div>
 

@@ -1,40 +1,14 @@
 export type FaqItem = { question: string; answer: string };
 export type FaqGroup = { title: string; items: readonly FaqItem[] };
 
-export const FAQ_GROUPS: readonly FaqGroup[] = [
-  {
-    title: "Gut zu wissen",
-    items: [
-      {
-        question: "Was genau ist evi – und kann ich es schon nutzen?",
-        answer:
-          "evi ist ein digitaler Begleiter mit KI in Entwicklung. Er soll dir helfen, Gedanken zu sortieren, persönliche Situationen besser zu verstehen und nächste Schritte zu finden. Die App ist noch nicht öffentlich nutzbar. Auf der Early-Access-Liste kannst du dich für eine spätere Testeinladung vormerken.",
-      },
-      {
-        question: "Bleibt evi wirklich kostenlos?",
-        answer:
-          "Ja. Für Endnutzer soll evi dauerhaft kostenlos bleiben, nicht nur während des Tests. Das ist unsere langfristige Produktentscheidung. Die Finanzierung über mögliche Partner und Förderung ist noch im Aufbau; deine Anmeldung schließt kein kostenpflichtiges Abo ab.",
-      },
-      {
-        question: "Ist evi auch für mich, wenn ich keine Therapie brauche?",
-        answer:
-          "Ja. Du musst weder erkrankt noch auf der Suche nach Behandlung sein. evi soll Erwachsenen ab 18 helfen, auf Deutsch über Alltag, Beziehungen, Entscheidungen oder Sorgen um andere nachzudenken. Es soll auch Raum für solche Themen bieten, wenn du bereits professionelle Unterstützung erhältst – ohne Therapie oder ärztliche Versorgung zu ersetzen.",
-      },
-      {
-        question: "Sind EVI Guides und Memory schon verfügbar?",
-        answer:
-          "Nein, eine Verfügbarkeit sagen wir noch nicht zu. EVI Guides, ein steuerbarer persönlicher Kontext und ein Erinnerungstagebuch sind Teil der Produktplanung und noch nicht nutzbar. Eine ständige Erreichbarkeit von EVI Guides sagen wir nicht zu, und es gibt keine garantierte menschliche Übernahme in einer Krise. Welche Funktionen du tatsächlich testen kannst, beschreiben wir in deiner Einladung.",
-      },
-      {
-        question: "Was passiert nach der Anmeldung?",
-        answer:
-          "Du erhältst eine E-Mail, um deine Adresse zu bestätigen. Falls du sie noch nicht bestätigt hast, kann eine einmalige Erinnerung folgen. Danach melden wir uns, wenn eine passende Testwelle öffnet. Zusätzliche Entwicklungsneuigkeiten bekommst du nur, wenn du sie im Formular ausdrücklich auswählst. Jede Mail enthält eine Abmeldemöglichkeit.",
-      },
-      {
-        question: "Was passiert mit meinen Daten?",
-        answer:
-          "Für die Vormerkung brauchen wir deine E-Mail-Adresse; ein Vorname und Entwicklungsneuigkeiten sind optional. Im Formular fragen wir keine Gesundheitsdaten ab. Die Datenschutzerklärung erläutert die Verarbeitung auf dieser Website einschließlich „Frag evi“. Wie persönliche Gespräche in der späteren App verarbeitet werden, muss vor ihrer Nutzung verständlich beschrieben sein.",
-      },
-    ],
-  },
-];
+export const FAQ_GROUPS: readonly FaqGroup[] = [{
+  title: "Gut zu wissen",
+  items: [
+    { question: "Was ist evi – und kann ich es schon nutzen?", answer: "evi ist ein digitaler Begleiter mit KI in Entwicklung. Geplant ist Raum für Gespräche über Alltag, Beziehungen und Entscheidungen. Die App ist noch nicht öffentlich nutzbar. Du kannst dich für eine spätere Testeinladung vormerken." },
+    { question: "Was kostet evi?", answer: "Für dich kostenlos, über deinen Arbeitgeber. So planen wir das Angebot. Deine Vormerkung schließt kein kostenpflichtiges Abo ab." },
+    { question: "Für wen ist evi geplant?", answer: "Für Erwachsene ab 18, die auf Deutsch über ihren Alltag nachdenken möchten. Dafür muss keine Erkrankung vorliegen. evi bietet keine Psychotherapie und ersetzt keine ärztliche Behandlung." },
+    { question: "Sind menschliche Begleitung und Erinnerungen schon verfügbar?", answer: "Nein. Menschliche Begleitung und Erinnerungen über Gespräche hinweg sind geplant. Welche Funktionen du testen kannst, steht später in deiner Einladung. evi ist kein Krisendienst." },
+    { question: "Was passiert nach der Anmeldung?", answer: "Du erhältst eine E-Mail, um deine Adresse zu bestätigen. Falls du sie noch nicht bestätigt hast, kann eine einmalige Erinnerung folgen. Danach melden wir uns, wenn eine passende Testwelle öffnet. Zusätzliche Entwicklungsneuigkeiten bekommst du nur, wenn du sie im Formular ausdrücklich auswählst. Jede Mail enthält eine Abmeldemöglichkeit." },
+    { question: "Was passiert mit meinen Daten?", answer: "Im Formular brauchen wir deine E-Mail-Adresse und eine Auswahl dazu, wie du von evi erfahren hast. Du kannst Keine Angabe wählen. Vorname und Neuigkeiten sind freiwillig. Das Formular fragt keine Gesundheitsdaten ab. Wie die Website und Frag evi Daten verarbeiten, steht im Datenschutz." },
+  ],
+}];

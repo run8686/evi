@@ -3,7 +3,7 @@
 import {
   getWaitlistClient,
   isWaitlistConfigured,
-} from "@/lib/supabase/waitlist-client.server";
+} from "@/lib/supabase/waitlist-rpc.server";
 import {
   normalizeAttributionValue,
   normalizeFirstName,
@@ -24,6 +24,7 @@ import { confirmWaitlistMail } from "@/lib/mail/templates/confirm-waitlist";
 import { remindWaitlistMail } from "@/lib/mail/templates/remind-waitlist";
 import { SITE } from "@/lib/constants";
 import type { WaitlistState } from "./state";
+import { isReferralSource } from "./referral-source";
 
 const REMINDER_DELAY_MS = 24 * 60 * 60 * 1000;
 
@@ -32,7 +33,9 @@ type ConfirmationRequestRow = {
   previous_reminder_email_id: string | null;
 };
 
-function readConfirmationRequest(value: unknown): ConfirmationRequestRow | null {
+function readConfirmationRequest(
+  value: unknown,
+): ConfirmationRequestRow | null {
   if (!Array.isArray(value) || value.length === 0) return null;
   const row: unknown = value[0];
   if (!row || typeof row !== "object") return null;
@@ -87,8 +90,8 @@ const MAIL_FAILED: WaitlistState = {
  * mental-health waiting list.
  *
  * Storing and confirming both go through `security definer` functions rather
- * than direct table access: the anon key this app holds has no read access to
- * the waitlist and must not gain any (see migration 0003).
+ * than direct table access: the dedicated server role has no direct table access. Public RPC callers
+ * cannot issue tokens or observe whether an address exists.
  *
  * Never stores anything about a person's mental health — the form does not
  * ask, and the table has nowhere to put it.
@@ -111,6 +114,15 @@ export async function joinWaitlist(
       status: "error",
       code: "invalid_email",
       message: EMAIL_ERRORS[emailResult.reason] ?? EMAIL_ERRORS.invalid,
+    };
+  }
+
+  const referralSource = formData.get("referral_source");
+  if (!isReferralSource(referralSource)) {
+    return {
+      status: "error",
+      code: "invalid_referral_source",
+      message: "Bitte wähle aus, wie du von evi erfahren hast. Du kannst auch Keine Angabe wählen.",
     };
   }
 
@@ -141,7 +153,7 @@ export async function joinWaitlist(
   try {
     const tokenHash = hashToken(confirmationToken);
     const { data, error } = await client.rpc(
-      "waitlist_request_confirmation_with_reminder",
+      "waitlist_request_confirmation_with_referral",
       {
         p_email: emailResult.email,
         p_first_name: firstName,
@@ -156,6 +168,7 @@ export async function joinWaitlist(
         p_marketing_consent: formData.get("marketing_consent") === "on",
         p_confirmation_token_hash: tokenHash,
         p_unsubscribe_token_hash: hashToken(unsubscribeToken),
+        p_referral_source: referralSource,
       },
     );
 
@@ -163,7 +176,6 @@ export async function joinWaitlist(
       // Log the reason, never the address.
       console.error("[waitlist] request failed", {
         code: error.code,
-        message: error.message,
       });
       return UNKNOWN;
     }
@@ -263,7 +275,7 @@ export async function joinWaitlist(
     return { status: "success" };
   } catch (cause) {
     console.error("[waitlist] unexpected failure", {
-      message: cause instanceof Error ? cause.message : "unknown",
+      reason: cause instanceof Error ? "exception" : "unknown",
     });
     return UNKNOWN;
   }

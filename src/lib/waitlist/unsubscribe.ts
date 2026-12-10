@@ -2,7 +2,7 @@
 
 import { redirect } from "next/navigation";
 
-import { getWaitlistClient } from "@/lib/supabase/waitlist-client.server";
+import { getWaitlistClient } from "@/lib/supabase/waitlist-rpc.server";
 import { hashToken } from "./tokens.server";
 import { UNSUBSCRIBE_PATH } from "@/lib/mail/templates/confirm-waitlist";
 
@@ -44,7 +44,7 @@ export async function unsubscribeFromWaitlist(
         }
       } catch (cause) {
         console.error("[waitlist] unsubscribe crashed", {
-          message: cause instanceof Error ? cause.message : "unknown",
+          reason: cause instanceof Error ? "exception" : "unknown",
         });
         outcome = "unavailable";
       }

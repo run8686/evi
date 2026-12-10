@@ -73,9 +73,9 @@ export const COMPANY = {
  * feature words.
  */
 export const NAV_LINKS = [
-  { href: "/#themen", label: "Wobei evi begleitet" },
+  { href: "/#themen", label: "Wofür evi geplant ist" },
   { href: "/#funktionen", label: "Was evi für dich tun soll" },
-  { href: "/#so-funktioniert", label: "So funktioniert evi" },
+  { href: "/#so-funktioniert", label: "So merkst du dich vor" },
   { href: "/#faq", label: "FAQ" },
   { href: "/frag-evi", label: "Frag evi" },
 ] as const;

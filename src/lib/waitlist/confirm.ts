@@ -4,8 +4,8 @@ import { redirect } from "next/navigation";
 
 import { cancelScheduledMail, sendMail } from "@/lib/mail/send.server";
 import { confirmedWaitlistMail } from "@/lib/mail/templates/confirmed-waitlist";
-import { getWaitlistClient } from "@/lib/supabase/waitlist-client.server";
-import { hashToken } from "./tokens.server";
+import { getWaitlistClient } from "@/lib/supabase/waitlist-rpc.server";
+import { hashToken, unsubscribeTokenFor } from "./tokens.server";
 import { CONFIRM_PATH } from "@/lib/mail/templates/confirm-waitlist";
 
 type ConfirmReceiptRow = {
@@ -115,12 +115,13 @@ export async function confirmWaitlist(formData: FormData): Promise<void> {
             receipt.recipient_email &&
             (outcome === "confirmed" || outcome === "already")
           ) {
-            const mail = confirmedWaitlistMail();
+            const mail = confirmedWaitlistMail({ unsubscribeToken: unsubscribeTokenFor(receipt.recipient_email) });
             const sent = await sendMail({
               to: receipt.recipient_email,
               subject: mail.subject,
               html: mail.html,
               text: mail.text,
+              headers: mail.headers,
               idempotencyKey: `waitlist-confirmed/${tokenHash}`,
             });
 
@@ -150,7 +151,7 @@ export async function confirmWaitlist(formData: FormData): Promise<void> {
         }
       } catch (cause) {
         console.error("[waitlist] confirm crashed", {
-          message: cause instanceof Error ? cause.message : "unknown",
+          reason: cause instanceof Error ? "exception" : "unknown",
         });
         outcome = "unavailable";
       }

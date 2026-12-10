@@ -6,12 +6,12 @@ import { CheckIcon } from "@/components/landing/features";
 const ITEMS: { title: string; text: string; icon: ReactNode }[] = [
   {
     title: "Kostenlos",
-    text: "Heute und auch in Zukunft",
+    text: "Über deinen Arbeitgeber",
     icon: <path d="M17.5 6.6A6.6 6.6 0 0 0 7 12a6.6 6.6 0 0 0 10.5 5.4M4.5 10.5h8M4.5 13.5h8" />,
   },
   {
     title: "Kein Abo",
-    text: "Eine E-Mail-Adresse genügt",
+    text: "Vormerkung ohne Abo",
     icon: (
       <>
         <rect x="3.5" y="5.5" width="17" height="13" rx="2.5" />

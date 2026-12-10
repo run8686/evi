@@ -24,7 +24,7 @@ const GREETING: ChatMessage = {
 };
 
 function networkFallback(): string {
-  const channels = [`eine Instagram-DM an ${SOCIAL.instagram}`];
+  const channels = [`eine Nachricht auf Instagram an ${SOCIAL.instagram}`];
   if (SUPPORT_EMAIL) channels.push(`eine E-Mail an ${SUPPORT_EMAIL}`);
   return `Gerade komme ich nicht durch. Schreib uns stattdessen ${channels.join(" oder ")}.`;
 }
@@ -100,14 +100,14 @@ export function AskEvi() {
       <Container>
         <Reveal className="max-w-2xl">
           <p className="text-sm font-bold tracking-[0.14em] text-link uppercase">
-            Live-Vorschau
+            Fragen zu evi
           </p>
           <h2 className="mt-4 text-[2.1rem] leading-[1.1] font-extrabold tracking-[-0.025em] text-balance text-text-primary sm:text-5xl">
             Frag evi selbst…
           </h2>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-text-tertiary">
-            Bevor du dich einträgst, kannst du evi direkt fragen, was sie kann
-            und wie sie antwortet.
+            Hier beantwortet eine KI Fragen zum geplanten Angebot von evi und
+            zur Warteliste.
           </p>
         </Reveal>
 
@@ -120,7 +120,7 @@ export function AskEvi() {
                   evi
                 </p>
                 <p className="text-[0.8125rem] text-text-secondary">
-                  Automatisierte Vorschau
+                  KI für Produktfragen
                 </p>
               </div>
             </div>

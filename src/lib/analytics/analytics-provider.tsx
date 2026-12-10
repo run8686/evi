@@ -9,6 +9,8 @@ import {
   useSyncExternalStore,
   type ReactNode,
 } from "react";
+import { usePathname } from "next/navigation";
+import type { PostHog } from "posthog-js";
 
 import {
   getConsentServerSnapshot,
@@ -19,6 +21,7 @@ import {
 } from "./consent";
 import { ANALYTICS_EVENTS, track } from "./events";
 import { captureAttribution } from "@/lib/utm";
+import { beforeSend, isPrivateWaitlistPath } from "./privacy";
 
 type AnalyticsContextValue = {
   consent: ConsentState;
@@ -41,6 +44,15 @@ const POSTHOG_HOST =
   process.env.NEXT_PUBLIC_POSTHOG_HOST ?? "https://eu.i.posthog.com";
 
 let initStarted = false;
+let loadedPostHog: PostHog | null = null;
+
+function mayStartAnalytics(): boolean {
+  return (
+    typeof window !== "undefined" &&
+    !isPrivateWaitlistPath(window.location.pathname) &&
+    getConsentSnapshot() === "granted"
+  );
+}
 
 /**
  * Loads and configures PostHog. Runs at most once, and only with consent.
@@ -51,12 +63,25 @@ let initStarted = false;
  * property allowlist in events.ts, only the explicit funnel events are sent.
  */
 async function initPostHog(): Promise<void> {
-  if (initStarted || !POSTHOG_KEY) return;
+  if (!mayStartAnalytics() || !POSTHOG_KEY) return;
+  if (loadedPostHog) {
+    loadedPostHog.opt_in_capturing();
+    return;
+  }
+  if (initStarted) return;
   initStarted = true;
 
   try {
     const { default: posthog } = await import("posthog-js");
-    if (posthog.__loaded) return;
+    // Consent or route can change while the chunk is loading.
+    if (!mayStartAnalytics()) {
+      initStarted = false;
+      return;
+    }
+    if (posthog.__loaded) {
+      loadedPostHog = posthog;
+      return;
+    }
 
     posthog.init(POSTHOG_KEY, {
       api_host: POSTHOG_HOST,
@@ -64,10 +89,13 @@ async function initPostHog(): Promise<void> {
       disable_session_recording: true,
       disable_surveys: true,
       capture_pageview: false,
-      capture_pageleave: true,
+      capture_pageleave: false,
+      before_send: beforeSend,
+      advanced_disable_feature_flags: true,
       person_profiles: "identified_only",
       persistence: "localStorage+cookie",
     });
+    loadedPostHog = posthog;
 
     const attribution = captureAttribution();
     void track(ANALYTICS_EVENTS.landingPageView, {
@@ -85,8 +113,9 @@ async function initPostHog(): Promise<void> {
 
 async function stopPostHog(): Promise<void> {
   try {
-    const { default: posthog } = await import("posthog-js");
-    if (!posthog.__loaded) return;
+    // Never even import the SDK when a token route is the entry page.
+    const posthog = loadedPostHog;
+    if (!posthog) return;
     posthog.opt_out_capturing();
     posthog.reset(true);
   } catch {
@@ -95,6 +124,7 @@ async function stopPostHog(): Promise<void> {
 }
 
 export function AnalyticsProvider({ children }: { children: ReactNode }) {
+  const pathname = usePathname();
   const consent = useSyncExternalStore(
     subscribeConsent,
     getConsentSnapshot,
@@ -102,13 +132,18 @@ export function AnalyticsProvider({ children }: { children: ReactNode }) {
   );
 
   useEffect(() => {
+    if (isPrivateWaitlistPath(pathname)) {
+      void stopPostHog();
+      return;
+    }
     // Attribution is captured regardless of consent: it stays in this
     // browser's sessionStorage and only leaves the device attached to a form
     // the person actively submits.
     captureAttribution();
 
     if (consent === "granted") void initPostHog();
-  }, [consent]);
+    else void stopPostHog();
+  }, [consent, pathname]);
 
   const grant = useCallback(() => setConsent("granted"), []);
   const deny = useCallback(() => {

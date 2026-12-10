@@ -11,7 +11,7 @@ export type WaitlistState =
   | {
       status: "error";
       /** Machine-readable reason, also used as an analytics property. */
-      code: "invalid_email" | "unavailable" | "unknown";
+      code: "invalid_email" | "invalid_referral_source" | "unavailable" | "unknown";
       /** Message shown to the person, in German. */
       message: string;
     };

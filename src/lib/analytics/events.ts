@@ -1,3 +1,6 @@
+import { getConsentSnapshot } from "./consent";
+import { isPrivateWaitlistPath } from "./privacy";
+
 /**
  * The complete set of events this page is allowed to send.
  *
@@ -76,8 +79,18 @@ export async function track(
   properties?: AnalyticsProperties,
 ): Promise<void> {
   if (typeof window === "undefined") return;
+  if (
+    isPrivateWaitlistPath(window.location.pathname) ||
+    getConsentSnapshot() !== "granted"
+  )
+    return;
   try {
     const { default: posthog } = await import("posthog-js");
+    if (
+      isPrivateWaitlistPath(window.location.pathname) ||
+      getConsentSnapshot() !== "granted"
+    )
+      return;
     if (!posthog.__loaded) return;
     posthog.capture(event, sanitize(properties));
   } catch {

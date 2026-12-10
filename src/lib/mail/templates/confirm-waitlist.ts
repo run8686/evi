@@ -68,7 +68,7 @@ export function confirmWaitlistMail({
   const text = [
     greeting,
     "",
-    "du hast dich für den Early Access von evi vorgemerkt. Bestätige bitte kurz,",
+    "du hast dich für eine spätere Testeinladung von evi vorgemerkt. Bestätige bitte kurz,",
     "dass diese E-Mail-Adresse dir gehört:",
     "",
     url,
@@ -110,7 +110,7 @@ export function confirmWaitlistMail({
                 <img src="${SITE.url}/assets/evi-logo-email.png" width="125" height="50" border="0" alt="" style="display:block;width:125px;height:50px;border:0;outline:none;text-decoration:none;margin:0 0 28px;" />
                 <p style="margin:0 0 16px;">${escapeHtml(greeting)}</p>
                 <p style="margin:0 0 16px;">
-                  du hast dich für den Early Access von evi vorgemerkt. Bestätige
+                  du hast dich für eine spätere Testeinladung von evi vorgemerkt. Bestätige
                   bitte kurz, dass diese E-Mail-Adresse dir gehört.
                 </p>
                 <p style="margin:0 0 28px;">

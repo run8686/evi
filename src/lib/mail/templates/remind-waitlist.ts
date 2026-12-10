@@ -34,7 +34,7 @@ export function remindWaitlistMail({
   const text = [
     greeting,
     "",
-    "du hast dich vor Kurzem für den Early Access von evi vorgemerkt.",
+    "du hast dich vor Kurzem für eine spätere Testeinladung von evi vorgemerkt.",
     "Deine E-Mail-Adresse ist noch nicht bestätigt.",
     "",
     "Wenn du auf die Liste möchtest, bestätige sie bitte hier:",
@@ -72,7 +72,7 @@ export function remindWaitlistMail({
                 <img src="https://www.evi-health.eu/assets/evi-logo-email.png" width="125" height="50" border="0" alt="evi" style="display:block;width:125px;height:50px;border:0;outline:none;text-decoration:none;">
                 <h1 style="margin-top:44px;margin-right:0;margin-bottom:24px;margin-left:0;font-family:'Plus Jakarta Sans','Avenir Next',Avenir,'Segoe UI',Arial,Helvetica,sans-serif;font-size:30px;line-height:38px;font-weight:700;letter-spacing:-0.5px;color:#1c1b1b;">Noch kurz bestätigen.</h1>
                 <p style="margin-top:0;margin-right:0;margin-bottom:20px;margin-left:0;font-family:'Plus Jakarta Sans','Avenir Next',Avenir,'Segoe UI',Arial,Helvetica,sans-serif;font-size:17px;line-height:28px;font-weight:400;color:#444748;">${escapeHtml(greeting)}</p>
-                <p style="margin-top:0;margin-right:0;margin-bottom:24px;margin-left:0;font-family:'Plus Jakarta Sans','Avenir Next',Avenir,'Segoe UI',Arial,Helvetica,sans-serif;font-size:17px;line-height:28px;font-weight:400;color:#444748;">du hast dich vor Kurzem für den Early Access von evi vorgemerkt. Deine E-Mail-Adresse ist noch nicht bestätigt.</p>
+                <p style="margin-top:0;margin-right:0;margin-bottom:24px;margin-left:0;font-family:'Plus Jakarta Sans','Avenir Next',Avenir,'Segoe UI',Arial,Helvetica,sans-serif;font-size:17px;line-height:28px;font-weight:400;color:#444748;">du hast dich vor Kurzem für eine spätere Testeinladung von evi vorgemerkt. Deine E-Mail-Adresse ist noch nicht bestätigt.</p>
                 <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;margin-bottom:24px;">
                   <tr>
                     <td align="center" bgcolor="#1c1b1b" style="background-color:#1c1b1b;border-radius:999px;padding-top:0;padding-right:0;padding-bottom:0;padding-left:0;">

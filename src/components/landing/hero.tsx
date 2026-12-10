@@ -19,15 +19,16 @@ export function Hero() {
         <h1 id="hero-title">
           evi möchte nicht, dass du auf ewig bleibst.
         </h1>
+        <p className="lp-hero-note">In Entwicklung · Für eine spätere Testeinladung vormerken</p>
         <CtaLink
           href="#early-access"
           event={ANALYTICS_EVENTS.heroEarlyAccessClick}
           className="lp-pill lp-pill-soft"
         >
-          Early Access sichern
+          Vormerken
         </CtaLink>
         <p className="lp-hero-note">
-          Für dich kostenlos. Heute und auch in Zukunft.
+          Für dich kostenlos, über deinen Arbeitgeber
         </p>
       </div>
     </section>

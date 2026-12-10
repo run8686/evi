@@ -48,7 +48,7 @@ const ui = Inter({
 
 const TITLE = "evi — Dein Begleiter für mentale Orientierung";
 const DESCRIPTION =
-  "evi entsteht als kostenloser digitaler Begleiter mit KI: Gedanken sortieren, mehr Klarheit finden und den nächsten Schritt selbst gehen. Für Early Access vormerken.";
+  "evi entsteht als digitaler Begleiter mit KI für Erwachsene. Für dich kostenlos, über deinen Arbeitgeber. Jetzt für eine spätere Testeinladung vormerken.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),

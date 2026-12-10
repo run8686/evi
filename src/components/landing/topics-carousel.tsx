@@ -14,27 +14,27 @@ import { ANALYTICS_EVENTS } from "@/lib/analytics/events";
 const TOPICS = [
   {
     title: "Stress",
-    text: "Wenn alles gleichzeitig zu viel wird. evi hilft dir zu sortieren, was gerade wirklich drängt.",
+    text: "Wenn alles gleichzeitig zu viel wird. Was beschäftigt dich gerade?",
     orb: "a",
   },
   {
     title: "Konflikte",
-    text: "Ein Streit, der nachhallt. Gemeinsam schaut ihr, was passiert ist und was dir daran wichtig ist.",
+    text: "Ein Streit, der nachhallt. Was ist passiert und was ist dir daran wichtig?",
     orb: "b",
   },
   {
     title: "Entscheidungen",
-    text: "Hin- und hergerissen? evi fragt nach, damit du klarer siehst, was für dich passt.",
+    text: "Hin- und hergerissen? Welche Möglichkeiten siehst du und was spricht dafür?",
     orb: "c",
   },
   {
     title: "Eigene Reaktionen",
-    text: "Warum hat mich das so getroffen? Verstehen, was in dir vorgeht – ohne Urteil.",
+    text: "Warum hat mich das so getroffen? Eine Frage, für die hier Raum sein soll.",
     orb: "d",
   },
   {
     title: "Sorge um jemanden",
-    text: "Du machst dir Sorgen um einen Menschen? Sortiere deine Beobachtungen und mögliche nächste Schritte.",
+    text: "Du machst dir Sorgen um einen Menschen? Was hast du beobachtet und welche Fragen hast du?",
     orb: "e",
   },
 ] as const;
@@ -75,17 +75,17 @@ export function TopicsCarousel() {
     <section id="themen" className="lp-topics" aria-labelledby="themen-titel">
       <div className="lp-topics-head">
         <h2 id="themen-titel" className="lp-display">
-          Wobei evi begleitet
+          Wofür evi geplant ist
         </h2>
         <p>
           Es muss keine Erkrankung dahinterstecken. evi ist für Erwachsene ab
-          18, die auf Deutsch über Stress, Konflikte, Entscheidungen oder ihre
+          18 geplant, die auf Deutsch über Stress, Konflikte, Entscheidungen oder ihre
           eigenen Reaktionen nachdenken möchten – auch wenn du dir um jemanden
           Sorgen machst.
         </p>
         <div className="lp-topics-actions">
           <a href="#so-funktioniert" className="lp-pill lp-pill-soft">
-            So funktioniert evi
+            So merkst du dich vor
           </a>
           <CtaLink
             href="#early-access"
@@ -93,7 +93,7 @@ export function TopicsCarousel() {
             location="topics"
             className="lp-pill lp-pill-outline"
           >
-            Early Access sichern
+            Vormerken
           </CtaLink>
         </div>
       </div>

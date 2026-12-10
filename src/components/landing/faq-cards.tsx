@@ -36,7 +36,7 @@ export function FaqCards() {
           location="faq"
           className="lp-pill lp-pill-soft"
         >
-          Early Access sichern
+          Vormerken
         </CtaLink>
       </div>
     </section>

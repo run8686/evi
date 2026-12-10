@@ -27,9 +27,9 @@ export function WaitlistSuccess() {
       </h3>
 
       <p className="mx-auto mt-4 max-w-md text-[1.05rem] leading-relaxed text-text-tertiary">
-        Wir haben dir eine E-Mail geschickt. Ein Klick auf den Button darin
-        bestätigt deinen Platz — danach melden wir uns, sobald ein Platz für
-        dich frei ist.
+        Wenn deine Adresse noch nicht bestätigt ist, erhältst du eine
+        Bestätigungsmail. Öffne den Link und bestätige die Anmeldung auf der
+        Seite. Danach melden wir uns, wenn eine passende Testwelle öffnet.
       </p>
 
       <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-text-secondary">

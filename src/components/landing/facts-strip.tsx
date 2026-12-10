@@ -23,7 +23,7 @@ export function FactsStrip() {
           location="facts_strip"
           className="lp-pill lp-pill-dark lp-facts-cta"
         >
-          Early Access sichern
+          Vormerken
         </CtaLink>
       </div>
     </section>

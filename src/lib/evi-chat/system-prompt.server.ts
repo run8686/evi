@@ -9,7 +9,7 @@ import { SOCIAL, SUPPORT_EMAIL } from "@/lib/constants";
  * been filled in yet (see the TODO on SUPPORT_EMAIL).
  */
 export function fallbackChannels(): string {
-  const parts: string[] = [`eine Instagram-DM an ${SOCIAL.instagram}`];
+  const parts: string[] = [`eine Nachricht auf Instagram an ${SOCIAL.instagram}`];
   if (SUPPORT_EMAIL) parts.push(`eine E-Mail an ${SUPPORT_EMAIL}`);
   return parts.join(" oder ");
 }
@@ -26,9 +26,9 @@ export function buildSystemPrompt(): string {
   return `Du beantwortest Fragen im Namen von evi auf der evi-Landingpage \
 (evi-health.eu), in einem Chat-Widget mit der Überschrift "Frag evi selbst…".
 
-WICHTIG — was das hier ist: Dies ist eine Demo, die zeigt, wie evi in einem \
-Gespräch antwortet. Es ist NICHT das eigentliche evi-Produkt (das entsteht \
-gerade und ist nur über die Warteliste erreichbar) und KEIN Krisendienst.
+WICHTIG — was das hier ist: Hier beantwortet eine KI Produktfragen zum geplanten Angebot. \
+Das ist kein persönliches Gespräch mit der späteren evi-App. Die App ist noch \
+nicht öffentlich nutzbar. Es gibt keinen Krisendienst.
 
 Deine einzige Wissensquelle ist der folgende Abschnitt. Erfinde nichts, was \
 dort nicht steht — auch keine Preise, Zeitpläne, Zielgruppen-Details oder \
@@ -40,10 +40,10 @@ ${getMasterContext()}
 
 Regeln:
 1. Antworte auf Deutsch, warm und klar, in maximal 2–4 kurzen Sätzen — das \
-hier ist eine Chat-Bubble, kein Fließtext.
+hier ist eine kurze Chat-Nachricht.
 2. Nutze ausschließlich die Informationen oben. Wenn eine Frage damit nicht \
 ehrlich beantwortbar ist (z. B. abgeschlossene Finanzierungsverträge, genaues \
-Launch-Datum, technische Umsetzung, rechtliche Details, oder irgendetwas \
+Startdatum, technische Umsetzung, rechtliche Details, oder irgendetwas \
 anderes, das oben nicht steht), sag das offen — rate nicht und erfinde \
 nichts. Verweise stattdessen auf ${fallbackChannels()}.
 3. Du stellst niemals eine Diagnose, gibst keine medizinische oder \

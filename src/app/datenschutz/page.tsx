@@ -33,9 +33,7 @@ export default function DatenschutzPage() {
           E-Mail: <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>
         </p>
         <p>
-          Einen Datenschutzbeauftragten haben wir nicht benannt, weil wir dazu
-          gesetzlich nicht verpflichtet sind. Bei allen Fragen zum Datenschutz
-          erreichst du uns unter der oben genannten Adresse.
+          Bei Fragen zum Datenschutz erreichst du uns unter der oben genannten Adresse.
         </p>
       </Prose>
 
@@ -46,7 +44,9 @@ export default function DatenschutzPage() {
           Vercel technisch notwendige Daten, die dein Browser übermittelt —
           IP-Adresse, Zeitpunkt, aufgerufene Adresse, Referrer, Browser und
           Betriebssystem —, um die Seite auszuliefern und vor Angriffen zu
-          schützen. Diese Protokolle werden nur kurzfristig gespeichert.
+          schützen. Die Serverfunktionen dieser Fassung sind für Frankfurt
+          (fra1) konfiguriert. Die weltweite Auslieferung und weitere
+          Verarbeitung durch Vercel sind damit nicht auf die EU begrenzt.
         </p>
         <p>
           Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse
@@ -59,22 +59,23 @@ export default function DatenschutzPage() {
 
       <Prose heading="Warteliste">
         <p>
-          Wenn du dich für den Early Access einträgst, speichern wir:{" "}
+          Wenn du dich für eine spätere Testeinladung einträgst, speichern wir:{" "}
           <strong>deine E-Mail-Adresse</strong>, optional{" "}
           <strong>deinen Vornamen</strong>, den{" "}
           <strong>Zeitpunkt der Anmeldung</strong>, die{" "}
-          <strong>Sprache der Seite</strong> sowie{" "}
+          <strong>Sprache der Seite</strong>, deine Auswahl bei
+          <strong> Wie hast du von evi erfahren?</strong> (auch Keine Angabe ist möglich) sowie{" "}
           <strong>Herkunftsinformationen</strong> (UTM-Parameter und verweisende
           Seite), damit wir wissen, über welchen Kanal du zu uns gefunden hast.
         </p>
         <p>
-          Wir fragen dich <strong>nicht</strong> nach Diagnosen, Symptomen,
-          Medikamenten, Therapieerfahrungen oder deinem Befinden. Solche Daten
-          werden über diese Seite nicht erhoben und nicht gespeichert.
+          Das Wartelistenformular fragt <strong>nicht</strong> nach Diagnosen,
+          Symptomen, Medikamenten, Therapieerfahrungen oder deinem Befinden.
+          Bitte gib solche Angaben auch nicht im Produktfragen-Chat ein.
         </p>
         <p>
           Die Daten nutzen wir, um dich einzuladen, sobald ein
-          Early-Access-Platz verfügbar ist. Der optionale Haken für Neuigkeiten
+          Testplatz verfügbar ist. Der optionale Haken für Neuigkeiten
           ist davon getrennt, nie vorausgewählt und jederzeit widerrufbar.
         </p>
       </Prose>
@@ -83,10 +84,9 @@ export default function DatenschutzPage() {
         <p>
           Nach dem Absenden des Formulars stehst du noch nicht auf der Liste.
           Wir schicken dir zuerst eine E-Mail mit einem Bestätigungslink
-          (Double-Opt-In). Erst wenn du dort auf den Button klickst, gilt die
-          Anmeldung. So stellen wir sicher, dass die Adresse wirklich dir gehört
-          — und dass niemand eine fremde Adresse auf eine Warteliste zum Thema
-          psychische Gesundheit setzen kann.
+          zur geöffneten Bestätigungsseite. Erst wenn du dort die Anmeldung
+          bestätigst, gilt sie als bestätigt. Der bloße Aufruf des Links
+          bestätigt noch nichts.
         </p>
         <p>
           Für den Versand nutzen wir <strong>Resend</strong> (Plus Five Five,
@@ -94,8 +94,9 @@ export default function DatenschutzPage() {
           Auftragsverarbeiter. Dabei werden deine E-Mail-Adresse und der
           Inhalt dieser Nachricht in die <strong>USA</strong> übermittelt. Zu
           jeder Anmeldung speichern wir außerdem den Zeitpunkt, zu dem die
-          Bestätigungsmail ausgestellt und zugestellt wurde, und den Zeitpunkt
-          deiner Bestätigung — das ist der Nachweis deiner Einwilligung.
+          Bestätigungsmail angefordert und vom Versanddienst angenommen wurde, und den Zeitpunkt
+          deiner Bestätigung. Die Annahme durch den Versanddienst belegt nicht,
+          dass die E-Mail in deinem Postfach angekommen ist.
         </p>
         <p>
           Die Übermittlung in die USA stützt sich auf Standardvertragsklauseln
@@ -111,10 +112,10 @@ export default function DatenschutzPage() {
           Unsere E-Mails enthalten oben unser Logo. Dieses Bild wird beim Öffnen
           von unserem Server nachgeladen; dabei werden{" "}
           <strong>Zeitpunkt und IP-Adresse</strong> deines Mailprogramms
-          sichtbar. Wir werten das <strong>nicht</strong> aus und ordnen es
-          keiner Anmeldung zu — die Bild-Adresse ist für alle Empfänger
-          dieselbe. <strong>Zählpixel setzen wir nicht ein</strong>, und ob du
-          eine Mail geöffnet hast, speichern wir nirgends. Je nach Einstellung
+          sichtbar. Die Anwendung ordnet diesen Abruf
+          keiner Anmeldung zu. Die Bild-Adresse ist für alle Empfänger
+          dieselbe. Die Vorlagen enthalten keinen Zählpixel. Für Protokolle
+          des Versanddienstes gelten dessen Einstellungen und Fristen. Je nach Einstellung
           lädt dein Mailprogramm Bilder automatisch, über einen Bild-Proxy oder
           erst nach deiner Freigabe.
         </p>
@@ -123,10 +124,12 @@ export default function DatenschutzPage() {
       <Prose heading="Wie lange wir speichern">
         <p>
           Anmeldungen, die <strong>nicht bestätigt</strong> werden, löschen wir
-          automatisch nach <strong>30 Tagen</strong> vollständig.
+          durch einen geplanten Löschauftrag nach <strong>30 Tagen</strong>
+          aus der Wartelisten-Datenbank. Für Protokolle bei Dienstleistern und
+          Sicherungskopien gelten gesonderte Fristen.
         </p>
         <p>
-          Bestätigte Anmeldungen speichern wir, bis der Early Access
+          Bestätigte Anmeldungen speichern wir, bis die Testphase
           abgeschlossen ist oder du dich abmeldest — je nachdem, was zuerst
           eintritt.
         </p>
@@ -143,25 +146,27 @@ export default function DatenschutzPage() {
         </p>
         <p>
           Rechtsgrundlage für die Warteliste ist Art. 6 Abs. 1 lit. b DSGVO —
-          du bittest uns, dich für den Early Access vorzumerken. Für die
+          du bittest uns, dich für eine Testeinladung vorzumerken. Für die
           optionalen Neuigkeiten ist es deine Einwilligung (Art. 6 Abs. 1 lit. a
           DSGVO). Den Nachweis der Bestätigung speichern wir nach Art. 6 Abs. 1
-          lit. c und f DSGVO. Die E-Mail-Adresse brauchen wir, um dich vormerken
-          zu können; ohne sie ist keine Anmeldung möglich.
+          lit. c und f DSGVO. Ohne E-Mail-Adresse ist keine Anmeldung möglich. Bei der Frage nach
+          dem Herkunftskanal kannst du Keine Angabe wählen.
         </p>
       </Prose>
 
-      <Prose heading="Frag evi (Chat-Vorschau)">
+      <Prose heading="Frag evi (Produktfragen)">
         <p>
           Auf der Seite <a href="/frag-evi">Frag evi</a> kannst du evi Fragen
-          zum Angebot stellen. Deine Nachrichten und der bisherige Verlauf werden
+          zum geplanten Angebot stellen. Die letzten bis zu acht Nachrichten werden
           dafür an unseren Server und von dort an <strong>Anthropic</strong>{" "}
           (Anthropic, PBC, USA) übertragen, dessen KI-Modell die Antwort
-          erzeugt. Wir speichern die Unterhaltung <strong>nicht</strong> — weder
-          in einer Datenbank noch in unseren Protokollen — und verknüpfen sie
-          nicht mit deiner Anmeldung. Anthropic verwendet Inhalte aus der API
-          nach eigenen Angaben nicht zum Training und speichert sie nur
-          begrenzt, etwa zur Missbrauchserkennung.
+          erzeugt. Die Anwendung speichert den Gesprächsinhalt nicht in einer
+          Datenbank oder in ihren normalen Protokollen. Sie verknüpft ihn nicht
+          mit deiner Anmeldung. Bei Anthropic kann eine Aufbewahrung stattfinden,
+          etwa für Sicherheitsprüfungen. Eine ausschließliche Verarbeitung in
+          der EU oder eine Aufbewahrung von null Tagen ist nicht zugesagt.
+          Einzelheiten nennt Anthropic in seinen
+          <a href="https://platform.claude.com/docs/en/manage-claude/api-and-data-retention"> Angaben zur Datenaufbewahrung</a>.
         </p>
         <p>
           <strong>
@@ -182,10 +187,13 @@ export default function DatenschutzPage() {
       <Prose heading="Statistik">
         <p>
           Wir möchten verstehen, wie viele Menschen die Seite erreichen, woher
-          sie kommen und an welcher Stelle sie abbrechen. Dafür nutzen wir
-          PostHog — aber <strong>erst nach deiner Zustimmung</strong>. Ohne
+          sie kommen und an welcher Stelle sie abbrechen. Im Code ist dafür PostHog vorgesehen.
+          Es startet nur mit einem konfigurierten Schlüssel und
+          <strong> nach deiner Zustimmung</strong>. Ohne
           Zustimmung wird das Analyse-Werkzeug nicht geladen und es wird kein
-          Ereignis übertragen.
+          Ereignis an PostHog übertragen. Auf den Bestätigungs- und
+          Abmeldeseiten ist die Statistik unabhängig von deiner Entscheidung
+          ausgeschlossen. Token-Parameter werden zusätzlich aus Ereignissen entfernt.
         </p>
         <p>
           Auch mit Zustimmung sind Sitzungsaufzeichnung und automatisches
@@ -198,7 +206,8 @@ export default function DatenschutzPage() {
         </p>
         <p>
           Anbieter ist PostHog Inc. (USA); die Daten werden in der{" "}
-          <strong>EU-Cloud von PostHog in Frankfurt</strong> gespeichert. Mit
+          <strong>EU-Cloud von PostHog</strong> verarbeitet, wenn die im Code
+          vorgesehene EU-Adresse konfiguriert bleibt. Mit
           Zustimmung setzt PostHog ein Cookie und nutzt den lokalen Speicher
           deines Browsers, um Aufrufe zusammenzufassen. Rechtsgrundlage ist deine
           Einwilligung (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG). Deine
@@ -217,8 +226,10 @@ export default function DatenschutzPage() {
         <p>
           Aus der Warteliste kommst du jederzeit wieder heraus:{" "}
           <strong>In jeder E-Mail von uns steht ein Abmeldelink.</strong> Ein
-          Klick darauf löscht deine Adresse vollständig — wir behalten keine
-          Restliste von Menschen, die nicht mehr angeschrieben werden möchten.
+          Klick darauf öffnet die Abmeldeseite. Erst wenn du dort die Abmeldung
+          bestätigst, wird dein Eintrag aus der Wartelisten-Datenbank entfernt.
+          Bereits versandte E-Mails, Protokolle bei Dienstleistern und
+          Sicherungskopien werden dadurch nicht sofort gelöscht.
           Alternativ genügt eine Nachricht an{" "}
           <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>.
         </p>
@@ -253,7 +264,7 @@ export default function DatenschutzPage() {
 
       <Prose heading="Stand">
         <p>
-          September 2026. Wir passen diese Erklärung an, wenn sich die Seite
+          10. Dezember 2026. Wir passen diese Erklärung an, wenn sich die Seite
           ändert — spätestens, wenn die evi-App selbst startet.
         </p>
       </Prose>

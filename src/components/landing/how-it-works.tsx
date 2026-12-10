@@ -13,7 +13,7 @@ import { ANALYTICS_EVENTS } from "@/lib/analytics/events";
 const STEPS = [
   {
     title: "Vormerken",
-    text: "Trag deine E-Mail-Adresse ein. Mehr brauchen wir nicht – keine Gesundheitsdaten, kein Abo.",
+    text: "Trag deine E-Mail-Adresse ein und wähle, wie du von evi erfahren hast. Auch Keine Angabe ist möglich. Der Vorname ist freiwillig.",
   },
   {
     title: "Adresse bestätigen",
@@ -31,7 +31,7 @@ export function HowItWorks() {
       <div className="lp-how-steps">
         <div className="lp-how-heading">
           <h2 id="so-titel" className="lp-display">
-            So funktioniert evi
+            So merkst du dich vor
           </h2>
           <Loop />
         </div>
