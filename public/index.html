@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="de"><head><script>window.__resources={"https://unpkg.com/react@18.3.1/umd/react.production.min.js":"/assets/react.production.min.js","https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js":"/assets/react-dom.production.min.js","../../styles.css":"/assets/eviv3/styles.css","../../_ds_bundle.js":"/_ds_bundle.js"};</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="/assets/dc-runtime.js"></script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<x-dc>
+<!-- @template name="EVI Landing Page" description="German mental-health companion landing page: editorial/calm hero, pain points, process, safety pathways, mission stats, trust, FAQ, early-access waitlist" -->
+<helmet>
+<script src="/assets/ds-base.js"></script>
+<script src="/assets/lucide.min.js"></script>
+<title>evi — Dein Begleiter für mentale Orientierung</title>
+<meta name="description" content="evi entsteht als kostenloser digitaler Begleiter mit KI: Gedanken sortieren, mehr Klarheit finden und den nächsten Schritt selbst gehen.">
+<meta name="theme-color" content="#fff8f3">
+<link rel="icon" href="/assets/eviv3/737b5ecf-034c-4ba5-8887-2b9dad211ecc.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:title" content="evi — Dein Begleiter für mentale Orientierung">
+<meta property="og:description" content="evi entsteht als kostenloser digitaler Begleiter mit KI: Gedanken sortieren, mehr Klarheit finden und den nächsten Schritt selbst gehen.">
+<meta property="og:image" content="/assets/gespraech.jpg">
+<meta property="og:locale" content="de_DE">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<style>/* cyrillic-ext */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/assets/eviv3/e9bc1e4c-cfdb-47ac-aad5-66bc1d4d06f9.woff2") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/assets/eviv3/fbb4ca8d-eb3b-4564-b4d4-9eefe7b67f72.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/assets/eviv3/b36e4855-748c-434b-9d4f-dff8af41f084.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/assets/eviv3/f3413677-332f-4608-b9ce-f90c705450b6.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: italic;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/assets/eviv3/e9bc1e4c-cfdb-47ac-aad5-66bc1d4d06f9.woff2") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: italic;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/assets/eviv3/fbb4ca8d-eb3b-4564-b4d4-9eefe7b67f72.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: italic;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/assets/eviv3/b36e4855-748c-434b-9d4f-dff8af41f084.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: italic;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/assets/eviv3/f3413677-332f-4608-b9ce-f90c705450b6.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/assets/eviv3/e9bc1e4c-cfdb-47ac-aad5-66bc1d4d06f9.woff2") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/assets/eviv3/fbb4ca8d-eb3b-4564-b4d4-9eefe7b67f72.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/assets/eviv3/b36e4855-748c-434b-9d4f-dff8af41f084.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/assets/eviv3/f3413677-332f-4608-b9ce-f90c705450b6.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: italic;
+  font-weight: 800;
+  font-display: swap;
+  src: url("/assets/eviv3/e9bc1e4c-cfdb-47ac-aad5-66bc1d4d06f9.woff2") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: italic;
+  font-weight: 800;
+  font-display: swap;
+  src: url("/assets/eviv3/fbb4ca8d-eb3b-4564-b4d4-9eefe7b67f72.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: italic;
+  font-weight: 800;
+  font-display: swap;
+  src: url("/assets/eviv3/b36e4855-748c-434b-9d4f-dff8af41f084.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: italic;
+  font-weight: 800;
+  font-display: swap;
+  src: url("/assets/eviv3/f3413677-332f-4608-b9ce-f90c705450b6.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/assets/eviv3/25ea91de-96a8-4777-8c7c-9b0e5fe6f30b.woff2") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/assets/eviv3/39b77af2-ffeb-4723-aed1-5e503cccf8e3.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/assets/eviv3/15ae6feb-2232-4eae-a8d5-ed6d65bca1a5.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/assets/eviv3/00e55352-519a-499c-b103-8b59476cee32.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/assets/eviv3/25ea91de-96a8-4777-8c7c-9b0e5fe6f30b.woff2") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/assets/eviv3/39b77af2-ffeb-4723-aed1-5e503cccf8e3.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/assets/eviv3/15ae6feb-2232-4eae-a8d5-ed6d65bca1a5.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/assets/eviv3/00e55352-519a-499c-b103-8b59476cee32.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/assets/eviv3/25ea91de-96a8-4777-8c7c-9b0e5fe6f30b.woff2") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/assets/eviv3/39b77af2-ffeb-4723-aed1-5e503cccf8e3.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/assets/eviv3/15ae6feb-2232-4eae-a8d5-ed6d65bca1a5.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/assets/eviv3/00e55352-519a-499c-b103-8b59476cee32.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/assets/eviv3/25ea91de-96a8-4777-8c7c-9b0e5fe6f30b.woff2") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/assets/eviv3/39b77af2-ffeb-4723-aed1-5e503cccf8e3.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/assets/eviv3/15ae6feb-2232-4eae-a8d5-ed6d65bca1a5.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/assets/eviv3/00e55352-519a-499c-b103-8b59476cee32.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("/assets/eviv3/25ea91de-96a8-4777-8c7c-9b0e5fe6f30b.woff2") format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("/assets/eviv3/39b77af2-ffeb-4723-aed1-5e503cccf8e3.woff2") format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("/assets/eviv3/15ae6feb-2232-4eae-a8d5-ed6d65bca1a5.woff2") format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("/assets/eviv3/00e55352-519a-499c-b103-8b59476cee32.woff2") format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+</style>
+<style>
+html{scroll-behavior:smooth}section[id]{scroll-margin-top:96px}
+.evi-serif{font-family:var(--font-display);font-weight:700!important;letter-spacing:-0.028em!important}h1.evi-serif,h2.evi-serif{font-weight:700!important}.evi-serif span[style*='italic']{font-weight:inherit;font-style:italic}
+.reveal{opacity:0;transform:translateY(16px);transition:opacity 700ms cubic-bezier(0.16,1,0.3,1),transform 700ms cubic-bezier(0.16,1,0.3,1)}
+.reveal.is-visible{opacity:1;transform:translateY(0)}
+.hero-chip{transition:opacity 900ms cubic-bezier(0.16,1,0.3,1),translate 900ms cubic-bezier(0.16,1,0.3,1)}.hero-chip.off{opacity:0;translate:0 10px}.hero-bob{transition:translate 1100ms cubic-bezier(0.16,1,0.3,1),rotate 1100ms cubic-bezier(0.16,1,0.3,1),transform 2400ms ease-in-out}.bob-up{transform:translateY(-4.5%)}.bob-dn{transform:translateY(0)}.bob-land{transform:translateY(8.5%);transition-duration:1100ms,1100ms,1300ms}.look-0 .hero-bob{translate:-14px -6px;rotate:-5deg}.look-1 .hero-bob{translate:14px -2px;rotate:5deg}.look-2 .hero-bob{translate:-12px 8px;rotate:-3deg}.look-3 .hero-bob{translate:0 0;rotate:0deg}.hero-shadow{transition:transform 1300ms ease-in-out,opacity 1300ms ease-in-out}.fold .hero-shadow{transform:scale(0.78);opacity:1}.pupil{transition:translate 900ms cubic-bezier(0.16,1,0.3,1)}.look-0 .pupil{translate:-24% -22%}.look-1 .pupil{translate:24% -20%}.look-2 .pupil{translate:-22% 22%}.look-3 .pupil{translate:0 0}.read-0 .pupil{translate:26% 26%}.read-1 .pupil{translate:-6% 28%}.read-2 .pupil{translate:26% 30%}.read-3 .pupil{translate:-12% 30%}.read-evi{transition:transform 1500ms cubic-bezier(0.16,1,0.3,1);transform-origin:50% 90%}.read-evi.p0{transform:scaleX(-1) perspective(520px) rotateY(26deg)}.read-evi.p1{transform:perspective(520px) rotateY(0deg) rotate(-2deg)}.read-evi.p2{transform:perspective(520px) rotateY(-26deg)}.read-evi.p3{transform:perspective(520px) rotateX(14deg) scale(1.05)}.read-evi.p1 .evi-body,.read-evi.p1 .pupils{transform:rotate(-8deg) scale(1.03,0.97)}.read-evi.p2 .wing-r{transform:translate(-5%,-1%) rotate(-16deg)}.read-evi.p2 .evi-body,.read-evi.p2 .pupils{transform:rotate(3deg) scale(1.03,0.97)}.read-evi.p3 .wing-l{transform:translate(4%,0) rotate(-10deg)}.read-evi.p3 .wing-r{transform:translate(-4%,0) rotate(10deg)}.read-evi.p3 .evi-body,.read-evi.p3 .pupils{transform:scale(1.02,1.02)}.gp-row{display:flex;align-items:center}.gp-stone{flex:1 1 0;min-width:0;overflow-wrap:normal;hyphens:manual;font-size:12px!important;padding:16px 8px!important}.gp-tag i{flex-shrink:0}.gp-gap{flex:1.3 1 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-width:0;padding:0 6px;text-align:center}.gp-gap .gp-dash:first-child{display:none}.gp-dash{align-self:stretch;border-top:2px dashed #e9a79f;min-width:6px}.gp-gap span.gp-tag{white-space:normal}.gp-phases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}@media(max-width:760px){.gp-row{flex-direction:column}.gp-gap{padding:8px 0}.gp-dash{align-self:center;border-top:none;border-left:2px dashed #e9a79f;height:14px;min-width:0}.gp-phases{grid-template-columns:1fr}.gp-bar{display:none}}.pain-card{transition:background 600ms,box-shadow 600ms,transform 600ms cubic-bezier(0.16,1,0.3,1)}.pain-card.on{background:#fff!important;box-shadow:0 14px 34px rgba(70,20,40,0.10);transform:translateY(-3px)}.wing,.evi-body,.pupils{transition:transform 1400ms cubic-bezier(0.16,1,0.3,1)}.wing-l{transform-origin:27% 42%}.wing-r{transform-origin:81% 40%}.fold .wing-l{transform:translate(15%,5%) rotate(-30deg)}.fold .wing-r{transform:translate(-15%,5%) rotate(30deg)}.fold .evi-body,.fold .pupils{transform:scale(1.03,0.97);transform-origin:50% 92%}
+@keyframes heroFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}.hero-float{animation:heroFloat 6s ease-in-out infinite}
+@keyframes heroGlow{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(1.08);opacity:1}}.hero-glow{animation:heroGlow 7s ease-in-out infinite}
+@keyframes heroBreath{0%,100%{transform:scale(0.92);opacity:.55}50%{transform:scale(1.04);opacity:1}}.hero-breath{animation:heroBreath 8s ease-in-out infinite}.hero-breath-2{animation-delay:-4s}
+@media (prefers-reduced-motion:reduce){.hero-float,.hero-glow,.hero-breath{animation:none}.pain-card.on{transform:none}.read-evi .wing,.read-evi .evi-body,.read-evi .pupils,.read-evi{transform:none!important;transition:none!important}.hero-bob,.pupil{translate:none!important;rotate:none!important;transform:none!important;transition:none!important}.wing,.evi-body,.pupils{transition:none}.fold .wing-l,.fold .wing-r,.fold .evi-body,.fold .pupils{transform:none}}
+@media(max-width:860px){.hero-grid,.v-head{grid-template-columns:1fr!important}.v-head{margin-bottom:110px!important}.nav-links{display:none!important}.hero-art{min-height:300px!important;padding:44px 0 80px!important}}@media(max-width:860px){section[data-screen-label=Hero]{min-height:0!important;padding-top:40px!important;padding-bottom:56px!important}.hero-grid>div:first-child{gap:18px!important}.hero-badge{margin-bottom:6px}.hero-grid h1{font-size:clamp(30px,8.4vw,40px)!important;line-height:1.12!important}.hero-grid p{font-size:15.5px!important;line-height:1.55!important}.hero-grid{gap:44px!important}}@media(max-width:480px){.nav-cta{padding:9px 14px!important;font-size:13px!important}nav[data-screen-label=Navigation]{padding:8px 12px!important}}.pain-card{min-width:0;padding:26px 22px!important}.pain-card h3{letter-spacing:0!important;line-height:1.3!important;text-wrap:balance}.pain-card p{text-wrap:pretty}@media(max-width:1100px){.pain-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}@media(max-width:600px){.pain-grid{grid-template-columns:1fr!important;gap:14px!important}.pain-card{padding:22px 20px!important}}.faq-icon{transform:rotate(0deg)}.faq-icon.open{transform:rotate(45deg)}.faq-panel{max-height:0}.faq-panel.open{max-height:700px}
+</style>
+</helmet>
+<template id="__bundler_thumbnail" data-bg-color="#fdf3f4"><svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg"><text x="600" y="460" text-anchor="middle" font-family="Georgia,serif" font-size="220" fill="#463e9e">evi</text></svg></template>
+<div id="top" data-x="1" style="--pink-500:#e0629f;--pink-600:#bf4a86;--pink-700:#95396b;--orange-500:#f48a5e;--orange-600:#d4693f;--periwinkle-50:#fdf2f6;--periwinkle-100:#f9e2ec;--periwinkle-200:#f1c6d8;--periwinkle-300:#e5a0bc;--periwinkle-400:#d27a9f;--periwinkle-500:#b9567f;--periwinkle-600:#a14470;--periwinkle-700:#80365a;--gradient-brand:linear-gradient(135deg,#e0629f 0%,#f48a5e 100%);font-family:var(--font-body);color:var(--color-text-primary);background:#fbf6f2;overflow-x:clip;background:#fff8f5">
+
+<div style="position:sticky;top:12px;z-index:100;display:flex;justify-content:center;padding:0 clamp(12px,5vw,64px)">
+<nav data-screen-label="Navigation" style="width:100%;max-width:var(--container-max);display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 20px;border-radius:var(--radius-pill);background:rgba(255,250,247,0.88);backdrop-filter:blur(var(--glass-blur));-webkit-backdrop-filter:blur(var(--glass-blur));border:1px solid var(--glass-border);box-shadow:var(--glass-shadow)">
+<div style="position:relative;display:flex;align-items:center;gap:8px;flex-shrink:0">
+<button type="button" sc-camel-on-click="{{ toggleMenu }}" aria-label="Menü öffnen" style="display:flex;align-items:center;gap:4px;padding:2px 6px 2px 2px;border:none;border-radius:999px;background:transparent;cursor:pointer" style-hover="background:rgba(255,255,255,0.6)"><img src="/assets/eviv3/6f53f24f-10ec-4011-82c6-9e7723f39f1e.png" alt="evi" style="height:46px;width:auto;mix-blend-mode:multiply;display:block"><i data-lucide="chevron-down" style="width:14px;height:14px;color:var(--color-text-secondary)"></i></button>
+<sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;top:calc(100% + 14px);left:0;min-width:240px;padding:10px;border-radius:20px;background:rgba(255,255,255,0.96);backdrop-filter:blur(16px);border:1px solid var(--glass-border);box-shadow:0 18px 40px rgba(60,20,40,0.14);display:flex;flex-direction:column;gap:2px">
+<a href="#verstehen" sc-camel-on-click="{{ closeMenu }}" style="padding:10px 14px;border-radius:12px;font-size:var(--text-sm);font-weight:var(--weight-medium);color:var(--color-text-primary);text-decoration:none" style-hover="background:var(--pink-50)">Warum evi</a>
+<a href="#so-funktioniert" sc-camel-on-click="{{ closeMenu }}" style="padding:10px 14px;border-radius:12px;font-size:var(--text-sm);font-weight:var(--weight-medium);color:var(--color-text-primary);text-decoration:none" style-hover="background:var(--pink-50)">So funktioniert evi</a>
+<a href="#warum-evi" sc-camel-on-click="{{ closeMenu }}" style="padding:10px 14px;border-radius:12px;font-size:var(--text-sm);font-weight:var(--weight-medium);color:var(--color-text-primary);text-decoration:none" style-hover="background:var(--pink-50)">Unsere Mission</a>
+<a href="#vertrauen" sc-camel-on-click="{{ closeMenu }}" style="padding:10px 14px;border-radius:12px;font-size:var(--text-sm);font-weight:var(--weight-medium);color:var(--color-text-primary);text-decoration:none" style-hover="background:var(--pink-50)">Vertrauen &amp; Grenzen</a>
+<a href="#faq" sc-camel-on-click="{{ closeMenu }}" style="padding:10px 14px;border-radius:12px;font-size:var(--text-sm);font-weight:var(--weight-medium);color:var(--color-text-primary);text-decoration:none" style-hover="background:var(--pink-50)">FAQ</a>
+<a href="#early-access" sc-camel-on-click="{{ closeMenu }}" style="padding:10px 14px;border-radius:12px;font-size:var(--text-sm);font-weight:var(--weight-semibold);color:var(--pink-700);text-decoration:none" style-hover="background:var(--pink-50)">Early Access</a>
+<div style="height:1px;margin:6px 8px;background:var(--color-border)"></div>
+<a href="tel:112" style="padding:10px 14px;border-radius:12px;font-size:var(--text-sm);font-weight:var(--weight-semibold);color:var(--danger-700);text-decoration:none" style-hover="background:var(--danger-50)">Akute Hilfe · 112</a>
+</div>
+</sc-if>
+</div>
+<div class="nav-links" style="display:flex;align-items:center;gap:22px;flex-wrap:nowrap;flex-shrink:0">
+<a href="#so-funktioniert" style="color:var(--color-text-primary);font-weight:var(--weight-medium);font-size:var(--text-sm);white-space:nowrap">So funktioniert evi</a>
+<a href="#warum-evi" style="color:var(--color-text-primary);font-weight:var(--weight-medium);font-size:var(--text-sm);white-space:nowrap">Mission</a>
+<a href="#vertrauen" style="color:var(--color-text-primary);font-weight:var(--weight-medium);font-size:var(--text-sm);white-space:nowrap">Vertrauen</a>
+<a href="#faq" style="color:var(--color-text-primary);font-weight:var(--weight-medium);font-size:var(--text-sm)">FAQ</a>
+</div>
+<a class="nav-cta" href="#early-access" style="display:inline-flex;align-items:center;padding:10px 22px;border-radius:var(--radius-pill);background:linear-gradient(135deg,#7d7ff0 0%,#b27ae6 100%);color:#fff;font-weight:var(--weight-semibold);font-size:var(--text-sm);text-decoration:none;box-shadow:0 10px 26px rgba(150,115,235,0.36);white-space:nowrap;transition:transform var(--duration-fast) var(--ease-standard)" style-hover="transform:scale(1.04)">Early Access sichern</a>
+</nav>
+</div>
+
+<section data-screen-label="Hero" style="position:relative;min-height:calc(100vh - 88px);box-sizing:border-box;display:flex;align-items:center;padding:clamp(16px,3vw,32px) clamp(20px,5vw,64px);background:linear-gradient(180deg,#fff8f3 0%,#ffeee8 55%,#fff3ef 100%);overflow:hidden">
+<div style="position:absolute;top:90px;right:-140px;width:560px;height:560px;border-radius:50%;background:#ffc2a8;opacity:0.6;filter:blur(90px)"></div>
+<div style="position:absolute;bottom:90px;left:-160px;width:520px;height:520px;border-radius:50%;background:#ffdccb;opacity:0.45;filter:blur(100px)"></div>
+<div style="position:relative;max-width:var(--container-max);margin:0 auto;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,0.85fr);gap:clamp(32px,6vw,64px);align-items:center" class="hero-grid">
+<div style="display:flex;flex-direction:column;gap:clamp(8px,1.2vw,14px);min-width:0">
+<div class="hero-badge" style="align-self:flex-start;padding:0;font-size:clamp(16px,1.6vw,20px);font-weight:var(--weight-bold);line-height:1.3;color:var(--pink-700);letter-spacing:-0.01em">Dein persönlicher Begleiter für mentale Gesundheit</div>
+<h1 class="evi-serif" style="margin:0;font-weight:400;letter-spacing:0;line-height:1.05;font-size:clamp(26px,4vw,46px);color:var(--color-text-primary)">evi möchte nicht, dass du <span style="font-style:italic;color:var(--pink-700)">auf ewig</span> bleibst.</h1>
+<p style="margin:0;max-width:54ch;font-size:var(--text-sm);font-weight:500;line-height:1.55;color:var(--color-text-primary)">Wir wollen dich begleiten, bis aus Chaos wieder Klarheit und aus Unsicherheit wieder Richtung wird. Irgendwann soll evi in den Hintergrund rücken — weil du deinen Weg wieder selbst siehst.</p>
+<p class="evi-serif" style="margin:0;font-size:clamp(14px,1.3vw,17px);font-weight:600;font-style:italic;line-height:1.25;color:var(--color-text-secondary)">Du musst nichts erklären können. Du darfst einfach anfangen.</p>
+<div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:2px">
+<a href="#early-access" style="display:inline-flex;align-items:center;padding:10px 22px;border-radius:var(--radius-pill);background:linear-gradient(135deg,#7d7ff0 0%,#b27ae6 100%);color:#fff;font-weight:var(--weight-semibold);text-decoration:none;box-shadow:var(--shadow-glow-brand);transition:transform var(--duration-fast) var(--ease-standard)" style-hover="transform:scale(1.03)">Early Access sichern</a>
+<a href="#so-funktioniert" style="display:inline-flex;align-items:center;padding:10px 22px;border-radius:var(--radius-pill);background:rgba(255,255,255,0.6);border:1px solid var(--glass-border);color:var(--color-text-primary);font-weight:var(--weight-semibold);text-decoration:none;transition:background var(--duration-fast) var(--ease-standard)" style-hover="background:rgba(255,255,255,0.85)">evi kennenlernen</a>
+</div>
+<div style="display:flex;flex-direction:column;gap:0;margin-top:0">
+<span style="font-size:var(--text-xs);font-weight:var(--weight-bold);color:var(--color-text-primary)">Für dich kostenlos. Heute und auch in Zukunft.</span>
+<span style="font-size:12px;font-weight:500;color:var(--color-text-secondary)">In Entwicklung. Jetzt vormerken. Später wird evi in kleinen Testwellen gestartet.</span>
+</div>
+</div>
+<div class="hero-art" style="position:relative;display:flex;justify-content:center;align-items:center;min-width:0;min-height:clamp(340px,36vw,420px);padding:56px 0 84px;box-sizing:border-box">
+<div class="hero-breath" style="position:absolute;width:400px;height:400px;border-radius:50%;border:1px solid rgba(233,79,176,0.08);background:none"></div>
+<div class="hero-breath hero-breath-2" style="position:absolute;width:480px;height:480px;border-radius:50%;border:1px solid rgba(255,122,69,0.06)"></div>
+<div class="hero-glow" style="position:absolute;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,rgba(255,200,180,0.28) 0%,rgba(245,185,215,0.16) 45%,rgba(255,255,255,0) 72%);filter:blur(14px)"></div>
+<div class="{{ lookClass }}" style="position:relative;width:100%;max-width:230px;aspect-ratio:1251/993;filter:drop-shadow(0 18px 34px rgba(70,20,30,0.10))"><img class="hero-shadow" src="/assets/eviv3/737b5ecf-034c-4ba5-8887-2b9dad211ecc.png" alt="" style="position:absolute;inset:0;width:100%;height:100%;display:block;clip-path:inset(84% 0 0 0);transform-origin:50% 91%"><div class="hero-bob {{ bobClass }}" style="position:absolute;inset:0"><img class="wing wing-l" src="/assets/eviv3/00986961-4145-4ce5-9ae4-d7d3fd4ba432.png" alt="" style="position:absolute;inset:0;width:100%;height:100%;display:block"><img class="wing wing-r" src="/assets/eviv3/135b3bca-a940-42a2-86f4-287431e1a8ac.png" alt="" style="position:absolute;inset:0;width:100%;height:100%;display:block"><img class="evi-body" src="/assets/eviv3/5cb94845-0bc4-4171-8144-3171a6c3c077.png" alt="evi Mascot" style="position:absolute;inset:0;width:100%;height:100%;display:block"><div class="pupils" style="position:absolute;inset:0"><span class="pupil" style="position:absolute;left:45.96%;top:41.8%;width:9.9%;aspect-ratio:1;margin:-4.95% 0 0 -4.95%;border-radius:50%;background:#262626"><span style="position:absolute;left:18%;top:16%;width:26%;height:26%;border-radius:50%;background:#fff"></span></span><span class="pupil" style="position:absolute;left:66.6%;top:37.5%;width:9.9%;aspect-ratio:1;margin:-4.95% 0 0 -4.95%;border-radius:50%;background:#262626"><span style="position:absolute;left:18%;top:16%;width:26%;height:26%;border-radius:50%;background:#fff"></span></span></div></div></div>
+<span class="hero-chip {{ chip1Class }}" style="position:absolute;top:0;left:0;padding:8px 14px;border-radius:18px;background:rgba(255,255,255,0.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 10px 30px rgba(70,20,40,0.10);font-size:14px;font-weight:500;color:var(--color-text-secondary);white-space:nowrap;transform:rotate(-4deg)">Alles ist gerade zu viel.</span>
+<span class="hero-chip {{ chip2Class }}" style="position:absolute;top:34px;right:0;padding:8px 14px;border-radius:18px;background:rgba(255,255,255,0.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 10px 30px rgba(70,20,40,0.10);font-size:14px;font-weight:500;color:var(--color-text-secondary);white-space:nowrap;transform:rotate(3deg)">Was soll ich jetzt tun?</span>
+<span class="hero-chip {{ chip3Class }}" style="position:absolute;bottom:0;left:0;padding:8px 14px;border-radius:18px;background:rgba(255,255,255,0.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 10px 30px rgba(70,20,40,0.10);font-size:14px;font-weight:500;color:var(--color-text-secondary);white-space:nowrap;transform:rotate(2deg)">Wo fange ich überhaupt an?</span>
+<span class="hero-chip {{ clarityClass }}" style="position:absolute;bottom:0;left:10px;right:10px;margin:0 auto;width:auto;line-height:1.45;white-space:normal;text-align:center;padding:10px 16px;border-radius:18px;background:rgba(255,255,255,0.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 10px 30px rgba(70,20,40,0.10);font-size:14px;font-weight:500;color:var(--color-text-secondary);white-space:normal;box-sizing:border-box;max-width:360px;color:var(--color-text-primary);font-weight:600;border:1px solid var(--pink-100)"><span style="color:var(--pink-600);font-weight:700">evi</span> · Hey, schön, dass du da bist. Wir schauen uns das gemeinsam an – ganz in deinem Tempo.</span>
+</div>
+</div>
+</section>
+
+<section id="verstehen" data-screen-label="Pain Points" ref="{{ registerReveal }}" class="reveal" style="padding:clamp(64px,10vw,100px) clamp(20px,5vw,64px);background:linear-gradient(180deg,#fff3ef 0%,#fff7f4 100%);">
+<div style="max-width: var(--container-max); margin: 0 auto; position: relative">
+<div style="display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,0.8fr);gap:40px;align-items:start;margin-bottom:104px" class="v-head">
+<div>
+<span style="display:block;font-size:var(--text-xs);font-weight:var(--weight-semibold);letter-spacing:var(--tracking-wide);text-transform:uppercase;color:var(--orange-600);margin-bottom:14px">Unterstützung, die ihre Grenzen kennt</span>
+<h2 class="evi-serif" style="margin:0 0 18px;font-weight:400;letter-spacing:0;line-height:1.15;font-size:clamp(32px,4.4vw,52px);max-width:18ch">Du musst noch nicht wissen, was los ist.</h2>
+<p style="margin:0;max-width:60ch;font-size:var(--text-lg);line-height:var(--leading-relaxed);color:var(--color-text-secondary)">evi ist ein Ort, an dem du aussprichst, was dich beschäftigt, herausfindest, was gerade hilfreich ist — und nicht allein weitersuchen musst, wenn ein Mensch, professionelle Unterstützung oder akute Hilfe der bessere Weg ist.</p>
+</div>
+<img src="/assets/eviv3/3bc359f3-8fc9-4e12-9a89-bd9ffc94e793.jpg" alt="Eine Joggerin im Wald, evi läuft neben ihr" style="width:100%;height:340px;object-fit:cover;object-position:55% 50%;border-radius:var(--radius-lg)">
+</div>
+<div style="position:relative"><div class="pain-grid" style="position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px"><div class="read-evi {{ readLook }} fold" aria-hidden="true" style="position:absolute;top:-92px;right:clamp(16px,6vw,72px);width:124px;aspect-ratio:1251/993;z-index:2;filter:drop-shadow(0 10px 18px rgba(70,20,30,0.14))"><img class="hero-shadow" src="/assets/eviv3/737b5ecf-034c-4ba5-8887-2b9dad211ecc.png" alt="" style="position:absolute;inset:0;width:100%;height:100%;display:block;clip-path:inset(84% 0 0 0);transform-origin:50% 91%"><div class="hero-bob bob-land" style="position:absolute;inset:0"></div></div>
+<div class="pain-card {{ c1 }}" style="padding:24px;border-radius:var(--radius-lg);background:rgba(255,255,255,0.55);border:1px solid rgba(120,90,80,0.08);display:flex;flex-direction:column;gap:8px"><h3 style="margin:0;font-size:var(--text-base);font-weight:var(--weight-bold)">„Dann red doch einfach mit deinen Freunden.“</h3><p style="margin:0;color:var(--color-text-secondary);line-height:var(--leading-relaxed);font-size:var(--text-sm)">Um etwas zu erzählen, muss man erst wissen, was man erzählen will.</p></div>
+<div class="pain-card {{ c2 }}" style="padding:24px;border-radius:var(--radius-lg);background:rgba(255,255,255,0.55);border:1px solid rgba(120,90,80,0.08);display:flex;flex-direction:column;gap:8px"><h3 style="margin:0;font-size:var(--text-base);font-weight:var(--weight-bold)">Manchmal ist niemand da — oder die falsche Person.</h3><p style="margin:0;color:var(--color-text-secondary);line-height:var(--leading-relaxed);font-size:var(--text-sm)">Nachts um drei, neu in der Stadt, oder es geht um genau die Person, mit der du sonst reden würdest.</p></div>
+<div class="pain-card {{ c3 }}" style="padding:24px;border-radius:var(--radius-lg);background:rgba(255,255,255,0.55);border:1px solid rgba(120,90,80,0.08);display:flex;flex-direction:column;gap:8px"><h3 style="margin:0;font-size:var(--text-base);font-weight:var(--weight-bold)">Es reicht nicht für einen Termin, geht aber auch nicht weg.</h3><p style="margin:0;color:var(--color-text-secondary);line-height:var(--leading-relaxed);font-size:var(--text-sm)">Für dieses Dazwischen gibt es kaum ein Angebot.</p></div>
+<div class="pain-card {{ c4 }}" style="padding:24px;border-radius:var(--radius-lg);background:rgba(255,255,255,0.55);border:1px solid rgba(120,90,80,0.08);display:flex;flex-direction:column;gap:8px"><h3 style="margin:0;font-size:var(--text-base);font-weight:var(--weight-bold)">Man müsste jedes Mal wieder von vorne anfangen.</h3><p style="margin:0;color:var(--color-text-secondary);line-height:var(--leading-relaxed);font-size:var(--text-sm)">Die Vorgeschichte erneut zu erzählen kostet Kraft.</p></div>
+</div></div>
+</div>
+</section>
+
+<section id="so-funktioniert" data-screen-label="So funktioniert evi" ref="{{ registerReveal }}" class="reveal" style="position:relative;overflow:hidden;padding:clamp(72px,11vw,120px) clamp(20px,5vw,64px);background:linear-gradient(180deg,#fff7f4 0%,#ffe9e1 50%,#fff1ed 100%);">
+
+<div style="position:relative;max-width:var(--container-max);margin:0 auto">
+<span style="display:block;font-size:var(--text-xs);font-weight:var(--weight-semibold);letter-spacing:var(--tracking-wide);text-transform:uppercase;color:#6a74ee;margin-bottom:14px">So soll evi arbeiten</span>
+<h2 class="evi-serif" style="margin:0 0 56px;font-weight:400;letter-spacing:0;line-height:1.12;font-size:clamp(34px,4.8vw,58px);max-width:18ch">Aus Durcheinander wird ein <span style="font-style:italic;color:var(--pink-600)">nächster passender Schritt.</span></h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:clamp(32px,6vw,72px);align-items:center;margin-bottom:56px">
+<div style="display:flex;flex-direction:column;gap:32px">
+<div style="display: flex; flex-direction: column; gap: 10px; position: relative"><span class="evi-serif" style="font-size:40px;color:var(--pink-300)">01</span><h3 style="margin:0;font-size:var(--text-xl);font-weight:var(--weight-bold)">Erst verstehen.</h3><p style="margin:0;color:var(--color-text-secondary);line-height:var(--leading-relaxed)">Was ist passiert? Was beschäftigt dich daran?</p></div>
+<div style="display: flex; flex-direction: column; gap: 10px; position: relative"><span class="evi-serif" style="font-size:40px;color:var(--orange-300)">02</span><h3 style="margin:0;font-size:var(--text-xl);font-weight:var(--weight-bold)">Gemeinsam sortieren.</h3><p style="margin:0;color:var(--color-text-secondary);line-height:var(--leading-relaxed)">Was weißt du, was vermutest du und was brauchst du?</p></div>
+<div style="display:flex;flex-direction:column;gap:10px"><span class="evi-serif" style="font-size:40px;color:#9aa2f5">03</span><h3 style="margin:0;font-size:var(--text-xl);font-weight:var(--weight-bold)">In deinem Tempo weitergehen.</h3><p style="margin:0;color:var(--color-text-secondary);line-height:var(--leading-relaxed)">Ein Gedanke, ein Gespräch oder der Weg zu passender Hilfe.</p></div>
+</div>
+<div style="display:flex;flex-direction:column;align-items:center;gap:12px">
+<div style="width:100%;max-width:300px;padding:10px;border-radius:44px;background:#2a1c2e;box-shadow:0 30px 60px rgba(60,20,40,0.22)">
+<div style="border-radius:34px;overflow:hidden;background:linear-gradient(180deg,#fff8f4 0%,#fbf1f3 100%);display:flex;flex-direction:column">
+<div style="display:flex;justify-content:space-between;padding:12px 22px 6px;font-size:12px;font-weight:var(--weight-semibold);color:var(--color-text-primary)"><span>9:41</span><span>● ▰</span></div>
+<div style="padding:8px 18px 18px;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;align-items:center;gap:8px;align-self:flex-start;padding:5px 10px 5px 6px;border-radius:999px;background:rgba(255,255,255,0.8);font-size:11px;font-weight:var(--weight-semibold);color:var(--color-text-secondary)"><img src="/assets/eviv3/737b5ecf-034c-4ba5-8887-2b9dad211ecc.png" alt="" style="width:20px;height:20px;object-fit:contain">Persönlicher Modus</div>
+<div><h3 class="evi-serif" style="margin:0;font-weight:400;font-size:24px;letter-spacing:0">Hallo, Lena</h3><p style="margin:4px 0 0;font-size:13px;color:var(--color-text-secondary)">Was beschäftigt dich gerade?</p></div>
+<div style="display:flex;gap:6px"><span style="padding:6px 12px;border-radius:999px;background:var(--pink-500);color:#fff;font-size:12px;font-weight:var(--weight-semibold)">Reden</span><span style="padding:6px 12px;border-radius:999px;background:#fff;color:var(--color-text-secondary);font-size:12px">Inkognito</span><span style="padding:6px 12px;border-radius:999px;background:#fff;color:var(--color-text-secondary);font-size:12px">Check-in</span></div>
+<div style="padding:14px;border-radius:18px;background:#fff;box-shadow:0 4px 14px rgba(60,20,40,0.06);display:flex;flex-direction:column;gap:4px"><span style="font-size:13px;font-weight:var(--weight-bold)">Gespräch fortsetzen</span><span style="font-size:12px;line-height:1.45;color:var(--color-text-secondary)">Wir hatten zuletzt über deine Entscheidung gesprochen.</span><span style="font-size:11px;color:#6a74ee;margin-top:2px">vor 2 Tagen · Memory aktiv</span></div>
+<div style="padding:14px;border-radius:18px;background:#fff6f1;display:flex;flex-direction:column;gap:4px"><span style="font-size:11px;font-weight:var(--weight-semibold);letter-spacing:var(--tracking-wide);text-transform:uppercase;color:var(--periwinkle-700)">Offener Gedanke</span><span class="evi-serif" style="font-size:14px;line-height:1.4;color:var(--color-text-primary)">„Ich möchte mit meiner Schwester reden, weiß aber nicht, wie ich anfange.“</span><span style="font-size:11px;color:var(--color-text-secondary)">von dir gespeichert am 12. März</span></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><span style="padding:10px;border-radius:14px;background:#fff;font-size:12px;font-weight:var(--weight-semibold);text-align:center">Journal</span><span style="padding:10px;border-radius:14px;background:#fff;font-size:12px;font-weight:var(--weight-semibold);text-align:center">Erinnerungen</span></div>
+</div>
+<div style="display:flex;justify-content:space-around;align-items:center;padding:10px 12px 14px;border-top:1px solid rgba(60,20,40,0.06);background:rgba(255,255,255,0.7);font-size:10px;color:var(--color-text-secondary)"><span style="color:var(--pink-600);font-weight:var(--weight-semibold)">Start</span><span>Gespräche</span><img src="/assets/eviv3/737b5ecf-034c-4ba5-8887-2b9dad211ecc.png" alt="" style="width:28px;height:28px;object-fit:contain"><span>Memory</span><span>Mehr</span></div>
+</div>
+</div>
+<span style="font-size:var(--text-xs);font-style:italic;color:var(--color-text-secondary)">Produktvorschau – beispielhafter Auszug</span>
+</div>
+</div>
+<div><div style="display:flex;flex-direction:column;gap:clamp(20px,3vw,30px)">
+<div><h3 class="evi-serif" style="margin:0 0 8px;font-weight:400;letter-spacing:0;line-height:1.15;font-size:clamp(28px,3.6vw,42px)">evi schließt die <span style="font-style:italic;color:var(--pink-600)">Orientierungslücke</span></h3>
+<p style="margin:0;max-width:56ch;font-size:var(--text-base);line-height:var(--leading-relaxed);color:var(--color-text-secondary)">Vor, während und nach professioneller Unterstützung bietet evi einen sicheren ersten Schritt.</p></div>
+<div>
+<p style="margin:0 0 12px;font-size:11px;font-weight:var(--weight-bold);letter-spacing:var(--tracking-wide);text-transform:uppercase;color:var(--color-text-tertiary)">Bestehende Anlaufstellen — mit Lücken dazwischen</p>
+<div class="gp-row"><div class="gp-stone" style="padding:16px 14px;border-radius:20px;background:#fff;box-shadow:0 8px 22px rgba(120,60,70,0.08);text-align:center;font-size:13px;font-weight:var(--weight-semibold);color:var(--color-text-primary)">Hausarzt / Allgemein­medizin</div><div class="gp-gap"><span class="gp-dash"></span><span class="gp-tag" style="display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:14px;background:#fde3df;color:var(--danger-700);border:none;font-size:11px;font-weight:var(--weight-bold);line-height:1.25"><i data-lucide="alert-circle" style="width:12px;height:12px"></i>Wartezeiten</span><span class="gp-dash"></span></div><div class="gp-stone" style="padding:16px 14px;border-radius:20px;background:#fff;box-shadow:0 8px 22px rgba(120,60,70,0.08);text-align:center;font-size:13px;font-weight:var(--weight-semibold);color:var(--color-text-primary)">Beratungs­stellen</div><div class="gp-gap"><span class="gp-dash"></span><span class="gp-tag" style="display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:14px;background:#fde3df;color:var(--danger-700);border:none;font-size:11px;font-weight:var(--weight-bold);line-height:1.25"><i data-lucide="alert-circle" style="width:12px;height:12px"></i>Keine Kapazität</span><span class="gp-dash"></span></div><div class="gp-stone" style="padding:16px 14px;border-radius:20px;background:#fff;box-shadow:0 8px 22px rgba(120,60,70,0.08);text-align:center;font-size:13px;font-weight:var(--weight-semibold);color:var(--color-text-primary)">Psychotherapie</div><div class="gp-gap"><span class="gp-dash"></span><span class="gp-tag" style="display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:14px;background:#fde3df;color:var(--danger-700);border:none;font-size:11px;font-weight:var(--weight-bold);line-height:1.25"><i data-lucide="alert-circle" style="width:12px;height:12px"></i>Unklare Zuständigkeit</span><span class="gp-dash"></span></div><div class="gp-stone" style="padding:16px 14px;border-radius:20px;background:#fff;box-shadow:0 8px 22px rgba(120,60,70,0.08);text-align:center;font-size:13px;font-weight:var(--weight-semibold);color:var(--color-text-primary)">Psychiatrie / Fachstellen</div></div>
+</div>
+<div style="position:relative;padding-top:20px">
+<div class="gp-bar" style="position:absolute;left:0;right:0;top:34px;height:12px;border-radius:999px;background:var(--gradient-brand);box-shadow:0 6px 18px rgba(233,79,176,0.22)"></div>
+<div class="gp-phases" style="position:relative;padding-top:3px"><div style="display:flex;flex-direction:column;align-items:center;text-align:center"><span style="width:34px;height:34px;border-radius:50%;background:var(--gradient-brand);color:#fff;font-weight:var(--weight-bold);font-size:14px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 6px rgba(255,255,255,0.85)">1</span><div style="margin-top:12px;font-size:14px;font-weight:var(--weight-bold);color:var(--color-text-primary)">Vor therapeutischer Unterstützung</div><div style="margin-top:8px;display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:18px;background:rgba(255,255,255,0.7);border:1px dashed rgba(120,90,110,0.35);font-size:12.5px;font-weight:var(--weight-semibold);color:var(--color-text-secondary);line-height:1.3"><i data-lucide="map-pin" style="width:13px;height:13px;flex-shrink:0;color:var(--pink-600)"></i>Unsicherheit, Abklärung, Wartezeit</div><span style="width:0;height:36px;border-left:2px dotted var(--pink-400)"></span><div style="position:relative;width:100%;padding:26px 16px 18px;border-radius:22px 22px 22px 6px;background:#fff;border:1.5px solid var(--pink-300,#f3a6cc);box-shadow:0 12px 28px rgba(120,60,90,0.10);text-align:left"><span style="position:absolute;top:-20px;left:14px;display:flex;align-items:center;gap:7px;padding:3px 12px 3px 3px;border-radius:999px;background:#fff;border:1.5px solid var(--pink-300,#f3a6cc);box-shadow:0 6px 14px rgba(120,60,90,0.12)"><img src="/assets/eviv3/737b5ecf-034c-4ba5-8887-2b9dad211ecc.png" alt="" style="width:28px;height:22px;object-fit:contain"><span style="font-size:11px;font-weight:var(--weight-bold);color:var(--pink-600)">evi ist deine erste Anlaufstelle</span></span><div class="evi-serif" style="font-size:clamp(19px,2vw,23px);line-height:1.2;color:var(--color-text-primary)">Ein sicherer nächster Schritt</div></div></div><div style="display:flex;flex-direction:column;align-items:center;text-align:center"><span style="width:34px;height:34px;border-radius:50%;background:var(--gradient-brand);color:#fff;font-weight:var(--weight-bold);font-size:14px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 6px rgba(255,255,255,0.85)">2</span><div style="margin-top:12px;font-size:14px;font-weight:var(--weight-bold);color:var(--color-text-primary)">Während therapeutischer Unterstützung</div><div style="margin-top:8px;display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:18px;background:rgba(255,255,255,0.7);border:1px dashed rgba(120,90,110,0.35);font-size:12.5px;font-weight:var(--weight-semibold);color:var(--color-text-secondary);line-height:1.3"><i data-lucide="map-pin" style="width:13px;height:13px;flex-shrink:0;color:var(--pink-600)"></i>Therapiegespräche, Reflexion zwischen den Terminen</div><span style="width:0;height:36px;border-left:2px dotted var(--pink-400)"></span><div style="position:relative;width:100%;padding:26px 16px 18px;border-radius:22px 22px 22px 6px;background:#fff;border:1.5px solid var(--pink-300,#f3a6cc);box-shadow:0 12px 28px rgba(120,60,90,0.10);text-align:left"><span style="position:absolute;top:-20px;left:14px;display:flex;align-items:center;gap:7px;padding:3px 12px 3px 3px;border-radius:999px;background:#fff;border:1.5px solid var(--pink-300,#f3a6cc);box-shadow:0 6px 14px rgba(120,60,90,0.12)"><img src="/assets/eviv3/737b5ecf-034c-4ba5-8887-2b9dad211ecc.png" alt="" style="width:28px;height:22px;object-fit:contain"><span style="font-size:11px;font-weight:var(--weight-bold);color:var(--pink-600)">evi begleitet dich in der Therapie</span></span><div class="evi-serif" style="font-size:clamp(19px,2vw,23px);line-height:1.2;color:var(--color-text-primary)">Besprochenes verstehen und vertiefen</div></div></div><div style="display:flex;flex-direction:column;align-items:center;text-align:center"><span style="width:34px;height:34px;border-radius:50%;background:var(--gradient-brand);color:#fff;font-weight:var(--weight-bold);font-size:14px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 6px rgba(255,255,255,0.85)">3</span><div style="margin-top:12px;font-size:14px;font-weight:var(--weight-bold);color:var(--color-text-primary)">Nach therapeutischer Unterstützung</div><div style="margin-top:8px;display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:18px;background:rgba(255,255,255,0.7);border:1px dashed rgba(120,90,110,0.35);font-size:12.5px;font-weight:var(--weight-semibold);color:var(--color-text-secondary);line-height:1.3"><i data-lucide="map-pin" style="width:13px;height:13px;flex-shrink:0;color:var(--pink-600)"></i>Im Alltag, Stabilisierung</div><span style="width:0;height:36px;border-left:2px dotted var(--pink-400)"></span><div style="position:relative;width:100%;padding:26px 16px 18px;border-radius:22px 22px 22px 6px;background:#fff;border:1.5px solid var(--pink-300,#f3a6cc);box-shadow:0 12px 28px rgba(120,60,90,0.10);text-align:left"><span style="position:absolute;top:-20px;left:14px;display:flex;align-items:center;gap:7px;padding:3px 12px 3px 3px;border-radius:999px;background:#fff;border:1.5px solid var(--pink-300,#f3a6cc);box-shadow:0 6px 14px rgba(120,60,90,0.12)"><img src="/assets/eviv3/737b5ecf-034c-4ba5-8887-2b9dad211ecc.png" alt="" style="width:28px;height:22px;object-fit:contain"><span style="font-size:11px;font-weight:var(--weight-bold);color:var(--pink-600)">evi bleibt bei dir im Alltag</span></span><div class="evi-serif" style="font-size:clamp(19px,2vw,23px);line-height:1.2;color:var(--color-text-primary)">Begleitung auch zwischen bestehenden Angeboten</div></div></div></div></div>
+</div>
+</div>
+<div style="display:flex;align-items:flex-start;gap:14px;margin-top:26px;padding:18px 20px;border-radius:18px;background:#fdf1ef">
+<i data-lucide="shield-alert" style="width:22px;height:22px;color:var(--danger-500);flex-shrink:0;margin-top:2px"></i>
+<div style="display:flex;flex-direction:column;gap:8px">
+<p style="margin:0;font-size:var(--text-sm);font-weight:var(--weight-semibold);color:var(--color-text-primary)">Wenn es mehr braucht als evi</p>
+<p style="margin:0;font-size:var(--text-sm);line-height:var(--leading-relaxed);color:var(--color-text-secondary)">Dann soll evi menschliche, professionelle oder Krisenhilfe stärker priorisieren — garantieren kann evi das nicht.</p>
+<p style="margin:0;font-size:var(--text-sm);font-weight:var(--weight-bold);color:var(--danger-700)">Akute Gefahr: 112 · Telefonseelsorge: 0800 111 0 111</p>
+</div>
+</div>
+</div>
+</section>
+
+
+<section id="warum-evi" data-screen-label="Mission" ref="{{ registerReveal }}" class="reveal" style="position:relative;overflow:hidden;padding:clamp(72px,11vw,120px) clamp(20px,5vw,64px);background:linear-gradient(180deg,#fff1ed 0%,#ffe2d6 55%,#ffece6 100%);">
+<div style="position:absolute;top:90px;right:-100px;width:420px;height:420px;border-radius:50%;background:#f5b9a6;opacity:0.35;filter:blur(90px)"></div>
+<div style="position:absolute;bottom:90px;left:-80px;width:420px;height:420px;border-radius:50%;background:#ffd9c7;opacity:0.4;filter:blur(90px)"></div>
+<div style="position:relative;max-width:var(--container-max);margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(36px,6vw,80px);align-items:center">
+<div style="display:flex;flex-direction:column;gap:20px">
+<span style="font-size:var(--text-xs);font-weight:var(--weight-semibold);letter-spacing:var(--tracking-wide);text-transform:uppercase;color:var(--orange-600)">Unsere Mission</span>
+<h2 class="evi-serif" style="margin:0;font-weight:400;letter-spacing:0;line-height:1.12;font-size:clamp(34px,4.8vw,58px);max-width:16ch">Du musst nicht erst am Limit sein, um <span style="font-style:italic;color:var(--pink-600)">Unterstützung</span> zu verdienen.</h2>
+<p style="margin:0;max-width:52ch;font-size:var(--text-lg);line-height:var(--leading-relaxed);color:var(--color-text-secondary)">Über sich nachzudenken sollte so selbstverständlich sein wie auf den eigenen Körper zu achten — ohne Scham, ohne die Frage, ob es schon „schlimm genug“ ist.</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:18px">
+<div style="padding:28px 30px;border-radius:28px;background:rgba(255,255,255,0.78);box-shadow:0 18px 44px rgba(120,60,70,0.09);display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center"><span class="evi-serif" style="font-size:clamp(56px,7vw,76px);line-height:1;white-space:nowrap;font-variant-numeric:lining-nums;background:var(--gradient-brand);-webkit-background-clip:text;background-clip:text;color:transparent">66%</span><span style="font-size:var(--text-sm);font-weight:var(--weight-semibold);color:var(--color-text-primary)">fühlen sich gestresst und mental belastet</span></div>
+<div style="height:8px;border-radius:999px;background:#f3e4e6;overflow:hidden"><div style="width:66%;height:100%;border-radius:999px;background:var(--gradient-brand)"></div></div>
+<p style="margin:0;text-align:center;font-size:var(--text-sm);line-height:var(--leading-relaxed);color:var(--color-text-secondary)">Die Menschen in Deutschland fühlen sich in ihrem Alltag oder Berufsleben häufig oder manchmal gestresst und mental belastet. <span style="color:var(--color-text-tertiary)">(TK-Stressreport 2025)</span></p>
+</div>
+<div style="position:relative;padding:28px 30px;border-radius:28px;background:linear-gradient(135deg,rgba(255,255,255,0.85),rgba(255,240,232,0.85));box-shadow:0 18px 44px rgba(90,80,160,0.09);display:flex;align-items:center;gap:20px">
+<div style="display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center"><span class="evi-serif" style="font-size:clamp(56px,7vw,76px);line-height:1;white-space:nowrap;font-variant-numeric:lining-nums;color:#5e6ff2">0€</span><p style="margin:0;font-size:var(--text-sm);line-height:var(--leading-relaxed);color:var(--color-text-secondary)">Für dich kostenlos — heute und auch in Zukunft. Die Finanzierung über Partner und Förderung ist noch im Aufbau.</p></div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="vertrauen" data-screen-label="Vertrauen" ref="{{ registerReveal }}" class="reveal" style="position:relative;overflow:hidden;padding:clamp(64px,10vw,100px) clamp(20px,5vw,64px);background:linear-gradient(180deg,#ffece6 0%,#fde6ea 50%,#fff0f1 100%);"><div style="position:absolute;top:90px;right:-100px;width:420px;height:420px;border-radius:50%;background:#f5b9a6;opacity:0.3;filter:blur(90px)"></div><div style="position:absolute;bottom:90px;left:-100px;width:440px;height:440px;border-radius:50%;background:#ffd9c7;opacity:0.4;filter:blur(90px)"></div>
+<div style="position:relative;max-width:980px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:22px;text-align:center">
+<img src="/assets/eviv3/db762d6e-54aa-47a6-9124-c8b4f01bf86b.jpg" alt="Ein Radfahrer in der Stadt, evi fährt hinten mit" style="width:100%;max-width:600px;height:340px;object-fit:cover;object-position:40% 45%;border-radius:var(--radius-lg)">
+<span style="display:block;font-size:var(--text-xs);font-weight:var(--weight-semibold);letter-spacing:var(--tracking-wide);text-transform:uppercase;color:#6a74ee;margin-bottom:-4px">Für wen evi da sein soll</span>
+<h2 class="evi-serif" style="margin:0;font-weight:400;letter-spacing:0;font-size:clamp(32px,4.4vw,52px);line-height:1.15">Für das, was dich beschäftigt. Mit Klarheit über die Grenzen.</h2>
+<div style="width:100%;text-align:left;margin-top:4px;padding:clamp(24px,4vw,40px);border-radius:28px;background:rgba(255,255,255,0.85);box-shadow:0 18px 44px rgba(120,60,90,0.10);border:1.5px solid var(--pink-200,#f7c6df)">
+<span style="display:block;font-size:var(--text-xs);font-weight:var(--weight-semibold);letter-spacing:var(--tracking-wide);text-transform:uppercase;color:var(--pink-600);margin-bottom:10px">Fachlich fundiert</span>
+<h3 class="evi-serif" style="margin:0 0 10px;font-weight:400;letter-spacing:0;line-height:1.15;font-size:clamp(26px,3.4vw,40px)">Mit Psycholog:innen und Therapeut:innen entwickelt — <span style="font-style:italic;color:var(--pink-600)">nicht aus dem Bauch heraus.</span></h3>
+<p style="margin:0 0 24px;max-width:62ch;font-size:var(--text-base);line-height:var(--leading-relaxed);color:var(--color-text-secondary)">evi antwortet nicht generisch oder zufällig. Jede Antwort folgt festen Regeln und fachlichen Normen, die gemeinsam mit Expert:innen erarbeitet werden.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:22px"><div style="display:flex;flex-direction:column;gap:8px"><span style="width:40px;height:40px;border-radius:12px;background:var(--gradient-brand);display:flex;align-items:center;justify-content:center"><i data-lucide="stethoscope" style="width:20px;height:20px;color:#fff"></i></span><h4 style="margin:0;font-size:var(--text-base);font-weight:var(--weight-bold)">Fachgerecht begleitet</h4><p style="margin:0;font-size:var(--text-sm);line-height:var(--leading-relaxed);color:var(--color-text-secondary)">Psycholog:innen und Therapeut:innen sind von Anfang an in die Entwicklung eingebunden.</p></div><div style="display:flex;flex-direction:column;gap:8px"><span style="width:40px;height:40px;border-radius:12px;background:var(--gradient-brand);display:flex;align-items:center;justify-content:center"><i data-lucide="list-checks" style="width:20px;height:20px;color:#fff"></i></span><h4 style="margin:0;font-size:var(--text-base);font-weight:var(--weight-bold)">Feste Regeln statt Zufall</h4><p style="margin:0;font-size:var(--text-sm);line-height:var(--leading-relaxed);color:var(--color-text-secondary)">evi hält sich an definierte Normen und Leitplanken, nicht an willkürliche Antworten.</p></div><div style="display:flex;flex-direction:column;gap:8px"><span style="width:40px;height:40px;border-radius:12px;background:var(--gradient-brand);display:flex;align-items:center;justify-content:center"><i data-lucide="scale" style="width:20px;height:20px;color:#fff"></i></span><h4 style="margin:0;font-size:var(--text-base);font-weight:var(--weight-bold)">Rechtlich bedacht</h4><p style="margin:0;font-size:var(--text-sm);line-height:var(--leading-relaxed);color:var(--color-text-secondary)">Datenschutz, Haftung und rechtliche Rahmenbedingungen werden von Beginn an mitgedacht.</p></div></div>
+</div>
+<div style="width:100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));text-align:left;margin-top:8px;border-radius:28px;background:rgba(255,255,255,0.6);border:1px solid rgba(255,255,255,0.9);box-shadow:0 18px 44px rgba(120,60,90,0.08);overflow:hidden">
+<div style="padding:clamp(24px,4vw,40px);display:flex;flex-direction:column;gap:18px"><div><span style="font-size:var(--text-xs);font-weight:var(--weight-semibold);letter-spacing:var(--tracking-wide);text-transform:uppercase;color:var(--pink-600)">Für wen evi da ist</span><h3 class="evi-serif" style="margin:6px 0 0;font-weight:400;letter-spacing:0;line-height:1.15;font-size:clamp(24px,2.8vw,32px)">Für dich, wenn dich etwas beschäftigt.</h3></div>
+<ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px"><li style="display:flex;gap:12px;align-items:flex-start"><span style="flex-shrink:0;width:26px;height:26px;border-radius:50%;background:var(--pink-500);display:flex;align-items:center;justify-content:center"><i data-lucide="user-check" style="width:14px;height:14px;color:#fff"></i></span><span style="font-size:var(--text-base);line-height:1.5;color:var(--color-text-primary)">Für Erwachsene ab 18</span></li><li style="display:flex;gap:12px;align-items:flex-start"><span style="flex-shrink:0;width:26px;height:26px;border-radius:50%;background:var(--pink-500);display:flex;align-items:center;justify-content:center"><i data-lucide="message-circle" style="width:14px;height:14px;color:#fff"></i></span><span style="font-size:var(--text-base);line-height:1.5;color:var(--color-text-primary)">Bei Stress, Konflikten, Entscheidungen oder Sorgen um jemanden</span></li><li style="display:flex;gap:12px;align-items:flex-start"><span style="flex-shrink:0;width:26px;height:26px;border-radius:50%;background:var(--pink-500);display:flex;align-items:center;justify-content:center"><i data-lucide="heart" style="width:14px;height:14px;color:#fff"></i></span><span style="font-size:var(--text-base);line-height:1.5;color:var(--color-text-primary)">Es muss keine Erkrankung dahinterstecken</span></li></ul></div>
+<div style="padding:clamp(24px,4vw,40px);display:flex;flex-direction:column;gap:18px;background:linear-gradient(160deg,rgba(255,250,247,0.55),rgba(255,243,240,0.35))"><div><span style="font-size:var(--text-xs);font-weight:var(--weight-semibold);letter-spacing:var(--tracking-wide);text-transform:uppercase;color:#5560e0">Wo die Grenzen liegen</span><h3 class="evi-serif" style="margin:6px 0 0;font-weight:400;letter-spacing:0;line-height:1.15;font-size:clamp(24px,2.8vw,32px);color:var(--color-text-primary)">Offen benannt, was evi nicht ersetzt.</h3></div><ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px"><li style="display:flex;gap:12px;align-items:flex-start"><span style="flex-shrink:0;width:26px;height:26px;border-radius:50%;background:#6a74ee;display:flex;align-items:center;justify-content:center"><i data-lucide="bot" style="width:14px;height:14px;color:#fff"></i></span><span style="font-size:var(--text-base);line-height:1.5;color:var(--color-text-primary)">evi ist KI, kein Mensch, und kann sich irren</span></li><li style="display:flex;gap:12px;align-items:flex-start"><span style="flex-shrink:0;width:26px;height:26px;border-radius:50%;background:#6a74ee;display:flex;align-items:center;justify-content:center"><i data-lucide="users" style="width:14px;height:14px;color:#fff"></i></span><span style="font-size:var(--text-base);line-height:1.5;color:var(--color-text-primary)">Kein Ersatz für Freundschaften</span></li><li style="display:flex;gap:12px;align-items:flex-start"><span style="flex-shrink:0;width:26px;height:26px;border-radius:50%;background:#6a74ee;display:flex;align-items:center;justify-content:center"><i data-lucide="stethoscope" style="width:14px;height:14px;color:#fff"></i></span><span style="font-size:var(--text-base);line-height:1.5;color:var(--color-text-primary)">Kein Ersatz für Therapie, Diagnostik oder medizinische Behandlung</span></li></ul></div>
+</div>
+</div>
+</section>
+
+<section id="faq" data-screen-label="FAQ" ref="{{ registerReveal }}" class="reveal" style="padding:clamp(64px,10vw,100px) clamp(20px,5vw,64px);background:linear-gradient(180deg,#fff0f1 0%,#fff8f5 100%);">
+<div style="max-width:var(--container-narrow);margin:0 auto">
+<span style="display:block;text-align:center;font-size:var(--text-xs);font-weight:var(--weight-semibold);letter-spacing:var(--tracking-wide);text-transform:uppercase;color:#6a74ee;margin-bottom:14px">Noch eine Frage?</span>
+<h2 class="evi-serif" style="margin:0 0 36px;font-weight:400;letter-spacing:0;line-height:1.15;font-size:clamp(32px,4.4vw,52px);text-align:center">Bevor du dich entscheidest.</h2>
+<div style="display:flex;flex-direction:column;gap:2px">
+<sc-for list="{{ faqItems }}" as="item" hint-placeholder-count="5">
+<div style="border-bottom:1px solid var(--color-border)">
+<button type="button" sc-camel-on-click="{{ item.toggle }}" style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 4px;background:transparent;border:0;text-align:left;cursor:pointer;font-size:var(--text-base);font-weight:var(--weight-semibold);color:var(--color-text-primary)">
+<span>{{ item.question }}</span>
+<span class="{{ item.iconClass }}" style="flex-shrink:0;width:28px;height:28px;border-radius:50%;background:var(--orange-50);display:flex;align-items:center;justify-content:center;transition:transform var(--duration-base) var(--ease-standard)"><i data-lucide="plus" style="width:16px;height:16px;color:var(--orange-600)"></i></span>
+</button>
+<div class="{{ item.panelClass }}" style="overflow:hidden;transition:max-height var(--duration-slow) var(--ease-standard)">
+<p style="margin:0;padding:0 4px 20px;color:var(--color-text-secondary);line-height:var(--leading-relaxed)">{{ item.answer }}</p>
+</div>
+</div>
+</sc-for>
+</div>
+<p style="margin:32px 0 0;text-align:center;font-size:var(--text-sm);color:var(--color-text-tertiary)">Es ist gerade akut? evi ist kein Krisendienst. Bei unmittelbarer Gefahr: 112.</p>
+</div>
+</section>
+
+<section id="early-access" data-screen-label="Early Access" ref="{{ registerReveal }}" class="reveal" style="padding:clamp(64px,10vw,110px) clamp(20px,5vw,64px);background:linear-gradient(180deg,#fff8f5 0%,#ffe4d9 55%,#fde1e6 100%);position:relative;overflow:hidden">
+<div style="position:absolute;top:90px;left:10%;width:480px;height:480px;border-radius:50%;background:#e9a9b8;opacity:0.45;filter:blur(100px)"></div>
+<div style="position:absolute;bottom:90px;right:5%;width:460px;height:460px;border-radius:50%;background:#ffdccb;opacity:0.45;filter:blur(100px)"></div>
+<div style="position:relative;max-width:560px;margin:0 auto;text-align:center;display:flex;flex-direction:column;align-items:center;gap:16px">
+<img src="/assets/eviv3/737b5ecf-034c-4ba5-8887-2b9dad211ecc.png" alt="" style="width:130px;height:130px;object-fit:contain;filter:drop-shadow(0 14px 22px rgba(70,20,30,0.14))">
+<span style="display:block;font-size:var(--text-xs);font-weight:var(--weight-semibold);letter-spacing:var(--tracking-wide);text-transform:uppercase;color:#6a74ee;margin-bottom:-6px">Dein erster Schritt</span>
+<h2 class="evi-serif" style="margin:0;font-weight:400;line-height:1.2;font-size:clamp(28px,4.2vw,50px);text-wrap:balance">Ein bisschen mehr Klarheit.<br>Sei von Anfang an dabei.<br>Für dich bleibt evi <span style="font-style:italic;color:var(--pink-700)">kostenlos</span> –<br>heute, morgen und auch in Zukunft.</h2>
+<p style="margin:0;color:var(--color-text-secondary);font-size:var(--text-lg);line-height:var(--leading-relaxed)">Trag dich ein und erfahre, wenn du evi testen kannst. Wir laden schrittweise in kleine Testwellen ein.</p>
+<sc-if value="{{ submitted }}" hint-placeholder-val="{{ false }}">
+<div style="width:100%;padding:24px;border-radius:var(--radius-lg);background:var(--color-surface);box-shadow:var(--shadow-md);display:flex;flex-direction:column;gap:6px;margin-top:8px">
+<strong style="font-size:var(--text-lg)">{{ successTitle }}</strong>
+<span style="color:var(--color-text-secondary)">{{ successText }}</span>
+</div>
+</sc-if>
+<sc-if value="{{ notSubmitted }}" hint-placeholder-val="{{ true }}">
+<form sc-camel-on-submit="{{ handleSubmit }}" style="width:100%;padding:28px;border-radius:var(--radius-lg);background:#fdfbfc;box-shadow:var(--shadow-md);display:flex;flex-direction:column;gap:16px;margin-top:8px;text-align:left">
+<label style="display:flex;flex-direction:column;gap:6px"><span style="font-size:var(--text-sm);font-weight:var(--weight-semibold);color:var(--color-text-primary)">E-Mail</span><input type="email" value="{{ email }}" sc-camel-on-change="{{ onEmailChange }}" placeholder="du@beispiel.de" required="" style="padding:12px 16px;border-radius:var(--radius-sm);border:1px solid var(--color-border);font-size:var(--text-base);font-family:var(--font-body)"></label>
+<label style="display:flex;flex-direction:column;gap:6px"><span style="font-size:var(--text-sm);font-weight:var(--weight-semibold);color:var(--color-text-primary)">Vorname (optional)</span><input type="text" value="{{ firstName }}" sc-camel-on-change="{{ onFirstNameChange }}" placeholder="Wie dürfen wir dich nennen?" style="padding:12px 16px;border-radius:var(--radius-sm);border:1px solid var(--color-border);font-size:var(--text-base);font-family:var(--font-body)"></label>
+<label style="display:flex;flex-direction:column;gap:6px"><span style="font-size:var(--text-sm);font-weight:var(--weight-semibold);color:var(--color-text-primary)">Wie hast du von evi erfahren?</span><select name="referral_source" value="{{ referralSource }}" sc-camel-on-change="{{ onReferralSourceChange }}" required="{{ true }}" style="width:100%;min-width:0;min-height:48px;padding:12px 16px;border-radius:var(--radius-sm);border:1px solid var(--color-border);font-size:var(--text-base);font-family:var(--font-body);background:#fff;color:var(--color-text-primary)"><option value="" disabled="{{ true }}">Bitte auswählen</option><option value="instagram">Instagram</option><option value="tiktok">TikTok</option><option value="social_other">Andere soziale Medien</option><option value="search">Google / Suchmaschine</option><option value="friends_family">Freunde / Bekannte</option><option value="university">Hochschule / Uni</option><option value="event">Veranstaltung</option><option value="other">Sonstiges</option><option value="prefer_not_to_say">Keine Angabe</option></select><span style="font-size:var(--text-xs);color:var(--color-text-tertiary)">Du kannst auch „Keine Angabe“ wählen.</span></label>
+<label style="display:flex;align-items:flex-start;gap:10px;font-size:var(--text-sm);color:var(--color-text-secondary)"><input type="checkbox" checked="{{ consent }}" sc-camel-on-change="{{ onConsentChange }}" style="margin-top:3px"><span>Ich möchte zusätzlich gelegentlich Neuigkeiten zur Entwicklung von evi erhalten. (optional, jederzeit widerrufbar)</span></label>
+<sc-if value="{{ hasError }}" hint-placeholder-val="{{ false }}"><span style="color:var(--danger-500);font-size:var(--text-sm)">{{ errorMessage }}</span></sc-if>
+<input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" value="{{ hp }}" sc-camel-on-change="{{ onHpChange }}" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+<button type="submit" disabled="{{ submitting }}" style="padding:14px 28px;border-radius:var(--radius-pill);background:linear-gradient(135deg,#7d7ff0 0%,#b27ae6 100%);color:#fff;font-weight:var(--weight-semibold);border:0;cursor:pointer;box-shadow:var(--shadow-glow-brand);transition:transform var(--duration-fast) var(--ease-standard)" style-hover="transform:scale(1.02)">{{ buttonLabel }}</button>
+<span style="font-size:var(--text-xs);color:var(--color-text-tertiary)">Kein Spam. Nur relevante Informationen zu deinem evi Early Access. Details in der <a href="/datenschutz" style="color:inherit;text-decoration:underline">Datenschutzerklärung</a>.</span>
+</form>
+</sc-if>
+</div>
+</section>
+
+<footer data-screen-label="Footer" style="padding:40px clamp(20px,5vw,64px);border-top:1px solid var(--color-border);background:var(--color-surface)">
+<div style="max-width:var(--container-max);margin:0 auto;display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:24px">
+<div style="display:flex;flex-direction:column;gap:10px;max-width:320px">
+<img src="/assets/eviv3/6f53f24f-10ec-4011-82c6-9e7723f39f1e.png" alt="evi" style="height:64px;width:auto;align-self:flex-start;mix-blend-mode:multiply;display:block">
+<p style="margin:0;font-size:var(--text-sm);color:var(--color-text-secondary);line-height:var(--leading-relaxed)">Ein digitaler Begleiter mit KI. Für mehr Klarheit und deinen nächsten Schritt. Für dich dauerhaft kostenlos.</p>
+</div>
+<div style="display:flex;gap:20px;flex-wrap:wrap"><a href="/impressum" style="color:var(--color-text-secondary);font-size:var(--text-sm)">Impressum</a><a href="/datenschutz" style="color:var(--color-text-secondary);font-size:var(--text-sm)">Datenschutz</a><a href="/akute-hilfe" style="color:var(--color-text-secondary);font-size:var(--text-sm)">Akute Hilfe</a></div>
+<div style="display:flex;flex-direction:column;gap:6px;font-size:var(--text-sm);color:var(--color-text-secondary)"><a href="mailto:hello@evi-health.eu" style="color:var(--color-text-secondary)">hello@evi-health.eu</a></div>
+</div>
+<p style="max-width:var(--container-max);margin:24px auto 0;font-size:var(--text-xs);color:var(--color-text-tertiary)">evi health · ein Produkt der aytlab GmbH i.&nbsp;G. · Waldenserstr. 30 · 10551 Berlin · © 2026<br>evi ersetzt keine Therapie, Diagnose oder ärztliche Behandlung und ist kein Krisendienst. Für Erwachsene ab 18 Jahren.</p>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script="">
+class Component extends DCLogic {
+  state = {
+    email: '',
+    firstName: '',
+    referralSource: '',
+    consent: false,
+    submitted: false,
+    errorMessage: '',
+    submitting: false,
+    hp: '',
+    successTitle: 'Du bist vorgemerkt!',
+    successText: 'Wir melden uns, wenn deine Testwelle startet.',
+    openFaq: -1,
+    menuOpen: false,
+    heroStep: 0,
+    readStep: 0,
+  };
+  faqData = [
+    { question: "Was genau ist evi – und kann ich es schon nutzen?", answer: "evi ist ein digitaler Begleiter mit KI in Entwicklung. Er soll dir helfen, Gedanken zu sortieren, persönliche Situationen besser zu verstehen und nächste Schritte zu finden. Die App ist noch nicht öffentlich nutzbar — auf der Early-Access-Liste kannst du dich für eine spätere Testeinladung vormerken." },
+    { question: "Wie läuft ein Gespräch mit evi ab?", answer: "Du schreibst in deinen eigenen Worten, was dich beschäftigt — es muss nicht sortiert sein. evi fragt nach, hilft dir zu unterscheiden, was du weißt, was du vermutest und was du brauchst, und zeigt dir mögliche nächste Schritte. Was du daraus machst, entscheidest immer du." },
+    { question: "Bleibt evi wirklich kostenlos?", answer: "Ja. Für dich soll evi dauerhaft kostenlos bleiben, nicht nur während des Tests. Die Finanzierung über mögliche Partner und Förderung ist noch im Aufbau; deine Anmeldung schließt kein kostenpflichtiges Abo ab." },
+    { question: "Wer entwickelt evi – und woran hält sich evi?", answer: "evi wird gemeinsam mit Psycholog:innen und Therapeut:innen entwickelt. evi antwortet nicht zufällig oder generisch, sondern folgt festen Regeln und fachlichen Normen. Datenschutz und rechtliche Rahmenbedingungen werden von Beginn an mitgedacht." },
+    { question: "Ist evi auch für mich, wenn ich keine Therapie brauche?", answer: "Ja. Du musst weder erkrankt noch auf der Suche nach Behandlung sein. evi soll Erwachsenen ab 18 helfen, über Alltag, Beziehungen, Entscheidungen oder Sorgen um andere nachzudenken." },
+    { question: "Ersetzt evi eine Therapie oder einen Arzt?", answer: "Nein. evi ersetzt keine Therapie, Diagnose oder ärztliche Behandlung und ist kein Krisendienst. Wenn es mehr braucht, soll evi dich zu menschlicher, professioneller oder akuter Hilfe lenken — garantieren kann evi das allerdings nicht." },
+    { question: "Was tue ich, wenn es mir akut sehr schlecht geht?", answer: "Bei akuter Gefahr ruf bitte sofort die 112 an. Rund um die Uhr und kostenfrei erreichst du außerdem die Telefonseelsorge unter 0800 111 0 111. evi ist für solche Momente nicht gedacht." },
+    { question: "Kann evi sich irren?", answer: "Ja. evi ist eine KI, kein Mensch, und kann Fehler machen. Verstehe seine Antworten als Anregung zum Nachdenken und prüfe wichtige Entscheidungen im Zweifel mit einer vertrauten Person oder Fachperson." },
+    { question: "Was passiert nach der Anmeldung?", answer: "Du erhältst eine E-Mail, um deine Adresse zu bestätigen. Danach melden wir uns, wenn eine passende Testwelle öffnet. Entwicklungsneuigkeiten bekommst du nur, wenn du sie im Formular ausdrücklich auswählst." },
+    { question: "Was passiert mit meinen Daten?", answer: "Für die Vormerkung brauchen wir deine E-Mail-Adresse; Vorname und Entwicklungsneuigkeiten sind optional. Bei der Frage, wie du von evi erfahren hast, kannst du auch „Keine Angabe“ wählen. Im Formular fragen wir keine Gesundheitsdaten ab. Die Datenschutzerklärung erläutert die Verarbeitung auf dieser Website." },
+  ];
+  revealEls = [];
+  observer = null;
+
+  componentDidMount() {
+    const tick = () => { this.heroTimer = setTimeout(() => { this.setState({ heroStep: (this.state.heroStep + 1) % 5 }); tick(); }, this.state.heroStep === 4 ? 5400 : 2400); };
+    tick();
+    this.readTimer = setInterval(() => this.setState({ readStep: (this.state.readStep + 1) % 4 }), 2800);
+    if (window.lucide) window.lucide.createIcons();
+    this.observer = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-visible'); this.observer.unobserve(e.target); } });
+    }, { threshold: 0.15 });
+    this.revealEls.forEach((el) => el && this.observer.observe(el));
+  }
+
+  componentDidUpdate() {
+    if (window.lucide) window.lucide.createIcons();
+  }
+
+  componentWillUnmount() {
+    if (this.observer) this.observer.disconnect();
+    clearTimeout(this.heroTimer);
+    clearInterval(this.readTimer);
+  }
+
+  registerReveal = (el) => { if (el && !this.revealEls.includes(el)) this.revealEls.push(el); };
+
+  onEmailChange = (e) => this.setState({ email: e.target.value, errorMessage: '' });
+  onFirstNameChange = (e) => this.setState({ firstName: e.target.value });
+  onReferralSourceChange = (e) => this.setState({ referralSource: e.target.value, errorMessage: '' });
+  onConsentChange = (e) => this.setState({ consent: e.target.checked });
+
+  onHpChange = (e) => this.setState({ hp: e.target.value });
+
+  handleSubmit = async (e) => {
+    e.preventDefault();
+    if (this.state.submitting) return;
+    const email = this.state.email.trim();
+    const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    if (!emailOk) { this.setState({ errorMessage: 'Bitte gib eine gültige E-Mail-Adresse ein.' }); return; }
+    if (!this.state.referralSource) { this.setState({ errorMessage: 'Bitte wähle aus, wie du von evi erfahren hast, oder wähle Keine Angabe.' }); return; }
+    this.setState({ submitting: true, errorMessage: '' });
+    try {
+      const res = await fetch('/api/waitlist', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, firstName: this.state.firstName.trim(), referralSource: this.state.referralSource, marketingConsent: !!this.state.consent, website: this.state.hp }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || 'Anmeldung fehlgeschlagen');
+      this.setState(data.doubleOptIn
+        ? { submitted: true, submitting: false, successTitle: 'Fast geschafft!', successText: 'Bitte bestätige gleich deine E-Mail-Adresse. Danach melden wir uns, wenn deine Testwelle startet.' }
+        : { submitted: true, submitting: false });
+    } catch (err) {
+      this.setState({ submitting: false, errorMessage: 'Das hat leider nicht geklappt. Bitte versuch es gleich noch einmal oder schreib uns an hello@evi-health.eu.' });
+    }
+  };
+
+
+  renderVals() {
+    const faqItems = this.faqData.map((f, i) => ({
+      question: f.question,
+      answer: f.answer,
+      toggle: () => this.setState({ openFaq: this.state.openFaq === i ? -1 : i }),
+      iconClass: this.state.openFaq === i ? 'faq-icon open' : 'faq-icon',
+      panelClass: this.state.openFaq === i ? 'faq-panel open' : 'faq-panel',
+    }));
+    return {
+      menuOpen: this.state.menuOpen,
+      chip1Class: this.state.heroStep >= 1 && this.state.heroStep < 4 ? '' : 'off',
+      chip2Class: this.state.heroStep >= 2 && this.state.heroStep < 4 ? '' : 'off',
+      chip3Class: this.state.heroStep >= 3 && this.state.heroStep < 4 ? '' : 'off',
+      clarityClass: this.state.heroStep === 4 ? '' : 'off',
+      readLook: 'read-' + this.state.readStep + ' p0',
+      c1: this.state.readStep === 0 ? 'on' : '',
+      c2: this.state.readStep === 1 ? 'on' : '',
+      c3: this.state.readStep === 2 ? 'on' : '',
+      c4: this.state.readStep === 3 ? 'on' : '',
+      bobClass: this.state.heroStep === 4 ? 'bob-land' : (this.state.heroStep % 2 ? 'bob-dn' : 'bob-up'),
+      lookClass: 'look-' + Math.max(0, Math.min(3, (this.state.heroStep === 4 || this.state.heroStep === 0) ? 3 : this.state.heroStep - 1)) + (this.state.heroStep === 4 ? ' fold' : ''),
+      toggleMenu: () => this.setState({ menuOpen: !this.state.menuOpen }),
+      closeMenu: () => this.setState({ menuOpen: false }),
+      registerReveal: this.registerReveal,
+      faqItems,
+      email: this.state.email,
+      firstName: this.state.firstName,
+      referralSource: this.state.referralSource,
+      consent: this.state.consent,
+      onEmailChange: this.onEmailChange,
+      onFirstNameChange: this.onFirstNameChange,
+      onReferralSourceChange: this.onReferralSourceChange,
+      onConsentChange: this.onConsentChange,
+      handleSubmit: this.handleSubmit,
+      onHpChange: this.onHpChange,
+      hp: this.state.hp,
+      submitting: this.state.submitting,
+      buttonLabel: this.state.submitting ? 'Wird gesendet …' : 'Early Access sichern',
+      successTitle: this.state.successTitle,
+      successText: this.state.successText,
+      submitted: this.state.submitted,
+      notSubmitted: !this.state.submitted,
+      hasError: !!this.state.errorMessage,
+      errorMessage: this.state.errorMessage,
+    };
+  }
+}
+</script>
+</body>
+</html>
