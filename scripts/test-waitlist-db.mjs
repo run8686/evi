@@ -27,7 +27,7 @@ const files = (await readdir(new URL("supabase/migrations/", root)))
 const allowed = new Set([
   "waitlist_request_confirmation_with_referral",
   "waitlist_confirm_with_receipt_v2",
-  "waitlist_unsubscribe",
+  "waitlist_unsubscribe_with_reminder",
   "waitlist_mark_confirmation_delivery",
   "waitlist_mark_receipt_delivered",
   "waitlist_mark_reminder_cancelled",
@@ -198,7 +198,10 @@ for (const mode of ["fresh-0001-0006", "live-catalog-drift"]) {
         await readFile(new URL(`supabase/migrations/${file}`, root), "utf8"),
       );
     const preCutoverRights = await publicRights();
-    if (mode === "live-catalog-drift") assert.deepEqual(preCutoverRights, originalRights, "baseline and (a) must preserve live caller rights");
+    const newApiRights = preCutoverRights.filter((row) => row.name === "waitlist_unsubscribe_with_reminder");
+    assert.equal(newApiRights.length, 2);
+    assert.ok(newApiRights.every((row) => row.allowed === false), "new server-only API must never be public, even before (b)");
+    if (mode === "live-catalog-drift") assert.deepEqual(preCutoverRights.filter((row) => row.name !== "waitlist_unsubscribe_with_reminder"), originalRights, "baseline and (a) must preserve live caller rights");
     const revocation = files.find((x) => x.includes("phase0_waitlist_public_revocation"));
     assert.ok(revocation);
     const cutoverSql = await readFile(new URL(`supabase/migrations/${revocation}`, root), "utf8");
@@ -206,7 +209,7 @@ for (const mode of ["fresh-0001-0006", "live-catalog-drift"]) {
     const grants = await client.query(
       "SELECT proname,has_function_privilege('anon',p.oid,'execute') AS anon,has_function_privilege('authenticated',p.oid,'execute') AS authenticated,has_function_privilege('waitlist_server',p.oid,'execute') AS server FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace WHERE n.nspname='public' AND proname LIKE 'waitlist_%'",
     );
-    assert.equal(grants.rows.length, 13);
+    assert.equal(grants.rows.length, 14);
     for (const row of grants.rows) {
       assert.equal(row.anon, false);
       assert.equal(row.authenticated, false);
@@ -292,6 +295,19 @@ for (const mode of ["fresh-0001-0006", "live-catalog-drift"]) {
       assert.deepEqual(await publicRights(), preCutoverRights, "rollback must exactly restore live effective permissions");
       const restoredPublicTrigger = (await client.query("SELECT EXISTS (SELECT 1 FROM pg_proc p, LATERAL aclexplode(p.proacl) a WHERE p.proname='waitlist_stamp_invited_at' AND a.grantee=0 AND a.privilege_type='EXECUTE') AS restored")).rows[0].restored;
       assert.equal(restoredPublicTrigger, true);
+      // Legacy application compatibility: execute the legacy live site's exact RPC family as anon after rollback.
+      await client.query("SET ROLE anon");
+      const oldHash = "c".repeat(64), oldUnsubscribe = "d".repeat(64);
+      const request = await client.query("SELECT * FROM public.waitlist_request_confirmation_with_referral($1,NULL,'de-DE',NULL,NULL,NULL,NULL,NULL,NULL,false,$2,$3,'prefer_not_to_say')", ["legacy-local@example.invalid", oldHash, oldUnsubscribe]);
+      assert.equal(request.rows[0].result, "send");
+      assert.equal((await client.query("SELECT public.waitlist_mark_confirmation_delivery($1,NULL,NULL) AS result", [oldHash])).rows[0].result, "recorded");
+      const confirmed = (await client.query("SELECT * FROM public.waitlist_confirm_with_receipt_v2($1)", [oldHash])).rows[0];
+      assert.equal(confirmed.result, "confirmed");
+      assert.equal(confirmed.recipient_email, "legacy-local@example.invalid");
+      assert.equal((await client.query("SELECT public.waitlist_mark_receipt_delivered($1) AS result", [oldHash])).rows[0].result, "recorded");
+      assert.equal((await client.query("SELECT public.waitlist_unsubscribe($1) AS result", [oldUnsubscribe])).rows[0].result, "removed");
+      await client.query("RESET ROLE");
+      console.log("PASS legacy anon RPC flow after rollback: request, confirmation, receipt, unsubscribe; no mail or PostgREST test");
       await client.query(cutoverSql);
       assert.ok((await publicRights()).every((row) => row.allowed === false));
       const repeat = spawnSync(process.execPath, ["--conditions=react-server", "scripts/test-waitlist-adapter.mjs"], { cwd: root, encoding: "utf8", env: { ...process.env, WAITLIST_DATABASE_URL: `postgresql://waitlist_server:phase0-synthetic-password@127.0.0.1:${port}/postgres`, WAITLIST_DATABASE_CA: ca } });

@@ -24,7 +24,7 @@ const calls = {
     table: true,
   },
   waitlist_confirm_with_receipt_v2: { args: ["p_token_hash"], table: true },
-  waitlist_unsubscribe: { args: ["p_token_hash"], table: false },
+  waitlist_unsubscribe_with_reminder: { args: ["p_token_hash"], table: true },
   waitlist_mark_confirmation_delivery: {
     args: ["p_token_hash", "p_reminder_email_id", "p_reminder_scheduled_at"],
     table: false,
@@ -40,6 +40,10 @@ type CallName = keyof typeof calls;
 let pool: Pool | null = null;
 
 export function isWaitlistConfigured(): boolean {
+  if (!process.env.WAITLIST_DATABASE_CA?.trim()) {
+    console.error("[waitlist] WAITLIST_DATABASE_CA is required; database access disabled");
+    return false;
+  }
   const value = process.env.WAITLIST_DATABASE_URL;
   if (!value) return false;
   try {

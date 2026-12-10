@@ -1537,3 +1537,24 @@ Ein digitaler Begleiter mit KI in Entwicklung.
 - Empfangsbestätigung bisher ohne Abmeldung → zusätzlich: „Du möchtest dich abmelden? Öffne diesen Link und bestätige die Abmeldung:“ mit persönlichem Link; HTML „Abmeldung öffnen“ und „und dort bestätigen.“
 - Unverändert: „Jede Mail enthält eine Abmeldemöglichkeit.“
 - Nicht geändert: rechtliche Anbieteridentität und Anschriften im Impressum. Sie sind von Run inhaltlich zu bestätigen.
+
+
+## Review-Nacharbeit · 10.12.2026 (ersetzt entsprechende Neu-Fassungen oben)
+
+| Stelle | Alt (Code 148357a) | Neu |
+|---|---|---|
+| `src/components/landing/hero.tsx`, `features.tsx` | Für dich kostenlos, über deinen Arbeitgeber | Für dich kostenlos. Bezahlen sollen künftig Arbeitgeber. |
+| `src/components/landing/ready-strip.tsx` | Über deinen Arbeitgeber | Geplant über Arbeitgeber |
+| `src/app/opengraph-image.tsx` | Für dich kostenlos, über deinen Arbeitgeber. | Für dich kostenlos. Bezahlen sollen künftig Arbeitgeber. |
+| `src/lib/content/faq.ts` | Für dich kostenlos, über deinen Arbeitgeber. So planen wir das Angebot. | Für dich kostenlos. Bezahlen sollen künftig Arbeitgeber. |
+| `src/lib/evi-chat/master-context.md` | Für dich kostenlos, über deinen Arbeitgeber. So ist das Angebot geplant. | Für dich kostenlos. Bezahlen sollen künftig Arbeitgeber. |
+| `src/components/sections/ask-evi.tsx` | FRAGEN ZU EVI (CSS-Großschreibung) | Fragen zu evi |
+| Abmeldung erfolgreich | Wir haben deine E-Mail-Adresse vollständig aus der Warteliste entfernt und schreiben dir nicht mehr. Wenn du es dir anders überlegst, kannst du dich jederzeit wieder eintragen. | Deine Adresse ist aus der Warteliste gelöscht. Eine schon geplante oder versandte Erinnerung kann dich noch erreichen. Wenn du es dir anders überlegst, kannst du dich wieder eintragen. |
+| Abmeldung, Stornierung fehlgeschlagen (neu) | — | Deine Adresse ist gelöscht. Eine bereits geplante Erinnerung konnten wir nicht stoppen. Sie kann dich noch erreichen. Dein Eintrag in der Warteliste ist trotzdem gelöscht. |
+| Bestätigung, Stornierung fehlgeschlagen (neu) | — | Bestätigt. Du bist dabei. Dein Platz auf der Warteliste ist bestätigt. Eine bereits geplante Erinnerung konnten wir nicht stoppen. Sie kann dich noch erreichen. Du musst dich nicht erneut anmelden. |
+
+Die Finanzierung ist eine Absicht, kein vorhandener Arbeitgebervertrag. Die Vormerkung schließt weiterhin kein kostenpflichtiges Abo ab. Der Reminder-Stopp wird bei Fehlern nicht als erfolgreich behauptet. Angaben zu bereits versandten Mails, Dienstleisterprotokollen und Sicherungskopien im Datenschutz bleiben bestehen.
+
+| Weitere Stelle | Alt | Neu |
+|---|---|---|
+| Abmeldung, Eintrag bereits entfernt/unbekannt | Diese Adresse steht nicht auf der Warteliste. Entweder wurde sie bereits entfernt oder sie stand nie darauf. In beiden Fällen musst du nichts weiter tun — wir schreiben dir nicht. | Kein Eintrag zu diesem Link. Zu diesem Link finden wir keinen Eintrag in der Warteliste. Eine schon geplante oder versandte Erinnerung kann dich noch erreichen. |

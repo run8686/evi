@@ -16,7 +16,7 @@ const FEATURES = [
     points: [
       "Auf Deutsch, für Erwachsene ab 18",
       "Es muss keine Erkrankung dahinterstecken",
-      "Für dich kostenlos, über deinen Arbeitgeber",
+      "Für dich kostenlos. Bezahlen sollen künftig Arbeitgeber.",
     ],
     href: "/frag-evi",
   },

@@ -269,7 +269,14 @@ export async function joinWaitlist(
       console.error("[waitlist] could not record delivery", {
         code: markError?.code ?? "unexpected_result",
       });
-      if (scheduled.ok) await cancelScheduledMail(scheduled.id);
+      if (scheduled.ok) {
+        const cancelled = await cancelScheduledMail(scheduled.id);
+        if (!cancelled.ok) {
+          console.error("[waitlist] untracked reminder cancellation failed", {
+            reason: cancelled.reason,
+          });
+        }
+      }
     }
 
     return { status: "success" };

@@ -2,6 +2,7 @@
 
 import { redirect } from "next/navigation";
 
+import { cancelScheduledMail } from "@/lib/mail/send.server";
 import { getWaitlistClient } from "@/lib/supabase/waitlist-rpc.server";
 import { hashToken } from "./tokens.server";
 import { UNSUBSCRIBE_PATH } from "@/lib/mail/templates/confirm-waitlist";
@@ -31,7 +32,7 @@ export async function unsubscribeFromWaitlist(
       outcome = "unavailable";
     } else {
       try {
-        const { data, error } = await client.rpc("waitlist_unsubscribe", {
+        const { data, error } = await client.rpc("waitlist_unsubscribe_with_reminder", {
           p_token_hash: hashToken(token),
         });
 
@@ -39,8 +40,28 @@ export async function unsubscribeFromWaitlist(
           console.error("[waitlist] unsubscribe failed", { code: error.code });
           outcome = "unavailable";
         } else {
-          // 'removed' | 'not_listed' | 'invalid'
-          outcome = data === "removed" ? "removed" : "not_listed";
+          const row = Array.isArray(data) ? data[0] : null;
+          if (!row || typeof row.result !== "string" ||
+              (row.reminder_email_id !== null && typeof row.reminder_email_id !== "string")) {
+            console.error("[waitlist] unsubscribe returned an unexpected result");
+            outcome = "unavailable";
+          } else {
+            outcome = row.result === "removed" ? "removed" : "not_listed";
+            if (row.result === "removed" && row.reminder_email_id) {
+              // The DELETE returns the ID atomically. No address or message ID
+              // is exposed to the visitor, including when Resend is unavailable.
+              try {
+                const cancelled = await cancelScheduledMail(row.reminder_email_id);
+                if (!cancelled.ok) {
+                  console.error("[waitlist] unsubscribe reminder cancellation failed", { reason: cancelled.reason });
+                  outcome = "removed_reminder_pending";
+                }
+              } catch {
+                console.error("[waitlist] unsubscribe reminder cancellation failed", { reason: "exception" });
+                outcome = "removed_reminder_pending";
+              }
+            }
+          }
         }
       } catch (cause) {
         console.error("[waitlist] unsubscribe crashed", {

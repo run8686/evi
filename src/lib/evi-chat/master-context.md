@@ -6,7 +6,7 @@ Stand: 10. Dezember 2026. Beschreibe das geplante Angebot. Versprich keine Verf�
 
 evi ist ein digitaler Begleiter mit KI in Entwicklung. Geplant ist Raum für Gespräche über Alltag, Beziehungen, Entscheidungen und Sorgen um andere. Das Angebot richtet sich an Erwachsene ab 18, auf Deutsch. Die App ist noch nicht öffentlich nutzbar. Interessierte können sich für eine spätere Testeinladung vormerken. Ein Startdatum und ein bestimmter Funktionsumfang sind nicht zugesagt.
 
-Für dich kostenlos, über deinen Arbeitgeber. So ist das Angebot geplant. Die Vormerkung schließt kein kostenpflichtiges Abo ab. Nenne keine angeblich abgeschlossenen Arbeitgeberverträge.
+Für dich kostenlos. Bezahlen sollen künftig Arbeitgeber. Die Vormerkung schließt kein kostenpflichtiges Abo ab. Nenne keine angeblich abgeschlossenen Arbeitgeberverträge.
 
 ## Geplante Funktionen
 

@@ -6,7 +6,7 @@ import { CheckIcon } from "@/components/landing/features";
 const ITEMS: { title: string; text: string; icon: ReactNode }[] = [
   {
     title: "Kostenlos",
-    text: "Über deinen Arbeitgeber",
+    text: "Geplant über Arbeitgeber",
     icon: <path d="M17.5 6.6A6.6 6.6 0 0 0 7 12a6.6 6.6 0 0 0 10.5 5.4M4.5 10.5h8M4.5 13.5h8" />,
   },
   {

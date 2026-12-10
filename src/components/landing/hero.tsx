@@ -28,7 +28,7 @@ export function Hero() {
           Vormerken
         </CtaLink>
         <p className="lp-hero-note">
-          Für dich kostenlos, über deinen Arbeitgeber
+          Für dich kostenlos. Bezahlen sollen künftig Arbeitgeber.
         </p>
       </div>
     </section>

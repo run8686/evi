@@ -106,7 +106,7 @@ export default async function Image() {
               }}
             >
               Ein digitaler Begleiter mit KI in Entwicklung.
-              Für dich kostenlos, über deinen Arbeitgeber.
+              Für dich kostenlos. Bezahlen sollen künftig Arbeitgeber.
             </div>
           </div>
 

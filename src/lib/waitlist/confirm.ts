@@ -56,6 +56,7 @@ function readReceiptRow(value: unknown): ConfirmReceiptRow | null {
 export async function confirmWaitlist(formData: FormData): Promise<void> {
   const token = formData.get("token");
   let outcome = "invalid";
+  let reminderPending = false;
 
   if (typeof token === "string" && token.length > 0) {
     const client = getWaitlistClient();
@@ -86,7 +87,7 @@ export async function confirmWaitlist(formData: FormData): Promise<void> {
           ) {
             const cancelled = await cancelScheduledMail(
               receipt.reminder_email_id,
-            );
+            ).catch(() => ({ ok: false as const, reason: "exception" }));
             if (cancelled.ok) {
               const { error: cancelMarkError } = await client.rpc(
                 "waitlist_mark_reminder_cancelled",
@@ -107,6 +108,7 @@ export async function confirmWaitlist(formData: FormData): Promise<void> {
               console.error("[waitlist] reminder cancellation skipped", {
                 reason: cancelled.reason,
               });
+              reminderPending = true;
             }
           }
 
@@ -158,5 +160,8 @@ export async function confirmWaitlist(formData: FormData): Promise<void> {
     }
   }
 
+  if (reminderPending && (outcome === "confirmed" || outcome === "already")) {
+    outcome = "confirmed_reminder_pending";
+  }
   redirect(`${CONFIRM_PATH}?status=${outcome}`);
 }

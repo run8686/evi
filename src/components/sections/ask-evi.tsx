@@ -99,7 +99,7 @@ export function AskEvi() {
     <section id="frag-evi" className="bg-bg-subtle section-y">
       <Container>
         <Reveal className="max-w-2xl">
-          <p className="text-sm font-bold tracking-[0.14em] text-link uppercase">
+          <p className="text-sm font-bold tracking-[0.14em] text-link">
             Fragen zu evi
           </p>
           <h2 className="mt-4 text-[2.1rem] leading-[1.1] font-extrabold tracking-[-0.025em] text-balance text-text-primary sm:text-5xl">

@@ -176,11 +176,11 @@ describe("Bestaetigung und Abmeldung", () => {
     },
   );
   it("removes via POST action and redirects without token", async () => {
-    mock.rpc.mockResolvedValue({ data: "removed", error: null });
+    mock.rpc.mockResolvedValue({ data: [{ result: "removed", reminder_email_id: null }], error: null });
     await expect(
       unsubscribeFromWaitlist(form({ token: "synthetic" })),
     ).rejects.toThrow("REDIRECT /warteliste/abmelden?status=removed");
-    expect(mock.rpc).toHaveBeenCalledWith("waitlist_unsubscribe", {
+    expect(mock.rpc).toHaveBeenCalledWith("waitlist_unsubscribe_with_reminder", {
       p_token_hash: "hashed-synthetic",
     });
   });
@@ -200,4 +200,84 @@ describe("Bestaetigung und Abmeldung", () => {
       unsubscribeFromWaitlist(form({ token: "synthetic" })),
     ).rejects.toThrow("?status=unavailable");
   });
+});
+
+
+describe("planned reminder lifecycle", () => {
+  function pendingSignup() {
+    let removed = false;
+    let confirmed = false;
+    let reminder: string | null = null;
+    mock.send.mockResolvedValueOnce({ ok: true, id: "confirmation-mail" })
+      .mockResolvedValueOnce({ ok: true, id: "scheduled-reminder" });
+    mock.rpc.mockImplementation(async (name: string, args: Record<string, unknown>) => {
+      if (name === "waitlist_request_confirmation_with_referral")
+        return { data: [{ result: "send", previous_reminder_email_id: null }], error: null };
+      if (name === "waitlist_mark_confirmation_delivery") reminder = args.p_reminder_email_id as string;
+      if (name === "waitlist_unsubscribe_with_reminder") {
+        removed = true;
+        return { data: [{ result: "removed", reminder_email_id: reminder }], error: null };
+      }
+      if (name === "waitlist_confirm_with_receipt_v2") {
+        confirmed = true;
+        return { data: [{ result: "confirmed", recipient_email: "synthetic@example.invalid", should_send_receipt: true, reminder_email_id: reminder }], error: null };
+      }
+      if (name === "waitlist_mark_reminder_cancelled") reminder = null;
+      return { data: "recorded", error: null };
+    });
+    return { removed: () => removed, confirmed: () => confirmed };
+  }
+  async function signup() {
+    expect(await joinWaitlist({ status: "idle" }, form({ email: "synthetic@example.invalid", referral_source: "prefer_not_to_say" }))).toEqual({ status: "success" });
+    expect(mock.send.mock.calls[1][0].scheduledAt).toBeTruthy();
+  }
+  it("cancels the actual saved reminder when unsubscribing before it is due", async () => {
+    const state = pendingSignup();
+    await signup();
+    await expect(unsubscribeFromWaitlist(form({ token: "synthetic" }))).rejects.toThrow("?status=removed");
+    expect(state.removed()).toBe(true);
+    expect(mock.cancel).toHaveBeenCalledExactlyOnceWith("scheduled-reminder");
+  });
+  it("cancels the actual saved reminder when confirming before it is due", async () => {
+    const state = pendingSignup();
+    await signup();
+    await expect(confirmWaitlist(form({ token: "synthetic" }))).rejects.toThrow("?status=confirmed");
+    expect(state.confirmed()).toBe(true);
+    expect(mock.cancel).toHaveBeenCalledExactlyOnceWith("scheduled-reminder");
+    expect(mock.rpc).toHaveBeenCalledWith("waitlist_mark_reminder_cancelled", { p_token_hash: "hashed-synthetic", p_reminder_email_id: "scheduled-reminder" });
+  });
+  it.each(["http_401", "timeout"])("keeps deletion successful but warns when cancellation fails (%s)", async (reason) => {
+    const state = pendingSignup();
+    await signup();
+    mock.cancel.mockResolvedValue({ ok: false, reason });
+    await expect(unsubscribeFromWaitlist(form({ token: "synthetic" }))).rejects.toThrow("?status=removed_reminder_pending");
+    expect(state.removed()).toBe(true);
+    expect(console.error).toHaveBeenCalledWith("[waitlist] unsubscribe reminder cancellation failed", { reason });
+  });
+  it("warns after confirmation failure and retains the reminder for a later cancellation retry", async () => {
+    const state = pendingSignup();
+    await signup();
+    mock.cancel.mockResolvedValueOnce({ ok: false, reason: "http_401" });
+    await expect(confirmWaitlist(form({ token: "synthetic" }))).rejects.toThrow("?status=confirmed_reminder_pending");
+    expect(state.confirmed()).toBe(true);
+    expect(mock.rpc).not.toHaveBeenCalledWith("waitlist_mark_reminder_cancelled", expect.anything());
+    await expect(confirmWaitlist(form({ token: "synthetic" }))).rejects.toThrow("?status=confirmed");
+    expect(mock.cancel).toHaveBeenCalledTimes(2);
+    expect(mock.cancel).toHaveBeenLastCalledWith("scheduled-reminder");
+  });
+  it("keeps the warning if the cancellation unexpectedly throws", async () => {
+    pendingSignup();
+    await signup();
+    mock.cancel.mockRejectedValue(new Error("synthetic private failure"));
+    await expect(unsubscribeFromWaitlist(form({ token: "synthetic" }))).rejects.toThrow("?status=removed_reminder_pending");
+  });
+});
+
+it("cancels a reminder whose ID cannot be saved because confirmation/deletion won the race", async () => {
+  mock.rpc.mockResolvedValueOnce({ data: [{ result: "send", previous_reminder_email_id: null }], error: null })
+    .mockResolvedValueOnce({ data: "invalid", error: null });
+  mock.send.mockResolvedValueOnce({ ok: true, id: "confirmation" })
+    .mockResolvedValueOnce({ ok: true, id: "racing-reminder" });
+  await joinWaitlist({ status: "idle" }, form({ email: "synthetic@example.invalid", referral_source: "prefer_not_to_say" }));
+  expect(mock.cancel).toHaveBeenCalledExactlyOnceWith("racing-reminder");
 });

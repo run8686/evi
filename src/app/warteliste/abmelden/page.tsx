@@ -67,14 +67,18 @@ type ResultCopy = { title: string; body: string };
 const RESULTS: Record<string, ResultCopy> = {
   removed: {
     title: "Erledigt. Deine Adresse ist gelöscht.",
-    body: "Wir haben deine E-Mail-Adresse vollständig aus der Warteliste entfernt und schreiben dir nicht mehr. Wenn du es dir anders überlegst, kannst du dich jederzeit wieder eintragen.",
+    body: "Deine Adresse ist aus der Warteliste gelöscht. Eine schon geplante oder versandte Erinnerung kann dich noch erreichen. Wenn du es dir anders überlegst, kannst du dich wieder eintragen.",
+  },
+  removed_reminder_pending: {
+    title: "Deine Adresse ist gelöscht.",
+    body: "Eine bereits geplante Erinnerung konnten wir nicht stoppen. Sie kann dich noch erreichen. Dein Eintrag in der Warteliste ist trotzdem gelöscht.",
   },
   // Deliberately the same answer for an unknown token and an already-deleted
   // row: from where the person stands those are one state, and "your link is
   // broken" would be both alarming and untrue.
   not_listed: {
-    title: "Diese Adresse steht nicht auf der Warteliste.",
-    body: "Entweder wurde sie bereits entfernt oder sie stand nie darauf. In beiden Fällen musst du nichts weiter tun — wir schreiben dir nicht.",
+    title: "Kein Eintrag zu diesem Link.",
+    body: "Zu diesem Link finden wir keinen Eintrag in der Warteliste. Eine schon geplante oder versandte Erinnerung kann dich noch erreichen.",
   },
   unavailable: {
     title: "Das hat gerade nicht geklappt.",

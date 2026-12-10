@@ -69,6 +69,10 @@ type ResultCopy = {
 };
 
 const RESULTS: Record<string, ResultCopy> = {
+  confirmed_reminder_pending: {
+    title: "Bestätigt. Du bist dabei.",
+    body: "Dein Platz auf der Warteliste ist bestätigt. Eine bereits geplante Erinnerung konnten wir nicht stoppen. Sie kann dich noch erreichen. Du musst dich nicht erneut anmelden.",
+  },
   confirmed: {
     title: "Bestätigt. Du bist dabei.",
     body: "Wir öffnen evi schrittweise für erste Tester:innen und melden uns, sobald ein Platz für dich frei ist. Kein Abo, keine Kosten, keine Verpflichtung.",
