@@ -1,32 +1,32 @@
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
-import { EarlyAccess } from "@/components/sections/early-access";
-import { ForOthers } from "@/components/sections/for-others";
-import { Hero } from "@/components/sections/hero";
-import { HowItWorks } from "@/components/sections/how-it-works";
-import { Pillars } from "@/components/sections/pillars";
-import { Problem } from "@/components/sections/problem";
-import { Safety } from "@/components/sections/safety";
-import { Trust } from "@/components/sections/trust";
+import { FactsStrip } from "@/components/landing/facts-strip";
+import { FaqCards } from "@/components/landing/faq-cards";
+import { Features } from "@/components/landing/features";
+import { Hero } from "@/components/landing/hero";
+import { HowItWorks } from "@/components/landing/how-it-works";
+import { ReadyStrip } from "@/components/landing/ready-strip";
+import { TopicsCarousel } from "@/components/landing/topics-carousel";
 
-/**
- * Section order follows the trust ladder: understand the situation, then what
- * Evi does, then what it deliberately does not do, then privacy — and only
- * after all of that, the signup.
- */
 export default function Home() {
   return (
     <>
       <SiteHeader />
-      <main id="inhalt" className="flex-1">
+      <main id="inhalt" className="lp flex-1">
         <Hero />
-        <Problem />
-        <Pillars />
+        <FactsStrip />
+        <TopicsCarousel />
+        <Features />
         <HowItWorks />
-        <ForOthers />
-        <Safety />
-        <Trust />
-        <EarlyAccess />
+        <ReadyStrip />
+        <FaqCards />
+        <aside id="akuthilfe" className="lp-acute" aria-label="Akute Hilfe">
+          <p>
+            <strong>Es ist gerade akut?</strong> evi ist kein Krisendienst. Bei
+            unmittelbarer Gefahr: <a href="tel:112">112</a>.
+          </p>
+          <a href="/akute-hilfe">Direkt zu menschlicher Hilfe</a>
+        </aside>
       </main>
       <SiteFooter />
     </>

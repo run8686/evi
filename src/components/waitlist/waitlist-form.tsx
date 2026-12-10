@@ -18,6 +18,7 @@ import {
   subscribeAttribution,
 } from "@/lib/utm";
 import { joinWaitlist } from "@/lib/waitlist/actions";
+import { REFERRAL_SOURCES } from "@/lib/waitlist/referral-source";
 import { WAITLIST_INITIAL_STATE } from "@/lib/waitlist/state";
 
 /**
@@ -66,6 +67,7 @@ export function WaitlistForm() {
   }
 
   const emailInvalid = state.status === "error" && state.code === "invalid_email";
+  const referralInvalid = state.status === "error" && state.code === "invalid_referral_source";
   const hiddenFields = attributionFormFields(attribution);
 
   return (
@@ -144,6 +146,26 @@ export function WaitlistForm() {
         </div>
       </div>
 
+      <div className="mt-5">
+        <label htmlFor="referral_source" className="block text-sm font-semibold text-text-primary">
+          Wie hast du von evi erfahren?
+        </label>
+        <select
+          id="referral_source"
+          name="referral_source"
+          required
+          defaultValue=""
+          disabled={pending}
+          onFocus={onFirstInteraction}
+          aria-invalid={referralInvalid || undefined}
+          aria-describedby={referralInvalid ? "waitlist-error" : undefined}
+          className={`mt-2 min-h-12 w-full rounded-2xl border bg-surface px-4 text-base text-text-primary focus:outline-none disabled:opacity-60 ${referralInvalid ? "border-danger focus:border-danger" : "border-border focus:border-accent"}`}
+        >
+          <option value="" disabled>Bitte wählen</option>
+          {REFERRAL_SOURCES.map((item) => <option key={item.value} value={item.value}>{item.label}</option>)}
+        </select>
+      </div>
+
       {/*
         Marketing consent is separate from the Early-Access mail people are
         signing up for, and is never pre-selected.
@@ -162,7 +184,7 @@ export function WaitlistForm() {
           htmlFor="marketing_consent"
           className="text-sm leading-relaxed text-text-tertiary"
         >
-          Ich möchte zusätzlich gelegentlich Neuigkeiten zur Entwicklung von Evi
+          Ich möchte zusätzlich gelegentlich Neuigkeiten zur Entwicklung von evi
           erhalten. (optional, jederzeit widerrufbar)
         </label>
       </div>
@@ -190,12 +212,12 @@ export function WaitlistForm() {
             Wird gesendet …
           </>
         ) : (
-          "Early Access sichern"
+          "Vormerken"
         )}
       </button>
 
       <p className="mt-4 text-sm leading-relaxed text-text-secondary">
-        Kein Spam. Nur relevante Informationen zu deinem Evi Early Access. Wie
+        Wir schreiben dir zu deiner Vormerkung. Wie
         wir mit deinen Daten umgehen, steht in der{" "}
         <Link
           href="/datenschutz"

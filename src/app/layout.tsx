@@ -1,5 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { Plus_Jakarta_Sans } from "next/font/google";
+import {
+  Hanken_Grotesk,
+  Inter,
+  Newsreader,
+  Plus_Jakarta_Sans,
+} from "next/font/google";
 
 import { ConsentBanner } from "@/components/layout/consent-banner";
 import { AnalyticsProvider } from "@/lib/analytics/analytics-provider";
@@ -20,15 +25,36 @@ const jakarta = Plus_Jakarta_Sans({
   variable: "--font-jakarta",
 });
 
-const TITLE = "Evi — Dein Begleiter für mentale Orientierung";
+/*
+  Landing v3 type: a display serif for headlines, a grotesk for body copy and
+  Inter for interface labels (navigation, buttons). All three are open-licence
+  Google fonts, self-hosted through next/font for the same privacy reason.
+*/
+const serif = Newsreader({
+  subsets: ["latin", "latin-ext"],
+  display: "swap",
+  variable: "--font-serif",
+});
+const grotesk = Hanken_Grotesk({
+  subsets: ["latin", "latin-ext"],
+  display: "swap",
+  variable: "--font-grotesk",
+});
+const ui = Inter({
+  subsets: ["latin", "latin-ext"],
+  display: "swap",
+  variable: "--font-ui",
+});
+
+const TITLE = "evi — Dein Begleiter für mentale Orientierung";
 const DESCRIPTION =
-  "Evi hilft dir, Gedanken zu sortieren, mentale Belastungen besser zu verstehen und passende nächste Schritte zu finden. Jetzt für Early Access vormerken.";
+  "evi entsteht als digitaler Begleiter mit KI für Erwachsene. Für dich kostenlos, über deinen Arbeitgeber. Jetzt für eine spätere Testeinladung vormerken.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: {
     default: TITLE,
-    template: "%s — Evi",
+    template: "%s — evi",
   },
   description: DESCRIPTION,
   applicationName: SITE.name,
@@ -64,7 +90,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       // this attribute is present; without it, anchor smooth-scroll leaks into
       // route changes.
       data-scroll-behavior="smooth"
-      className={`${jakarta.variable} h-full`}
+      className={`${jakarta.variable} ${serif.variable} ${grotesk.variable} ${ui.variable} h-full`}
     >
       <head>
         {/*

@@ -7,12 +7,17 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "typecheck": "tsc --noEmit",
-    "lint:fix": "eslint --fix"
+    "typecheck": "next typegen && tsc --noEmit",
+    "lint:fix": "eslint --fix",
+    "verify:waitlist": "node --env-file-if-exists=.env.local scripts/verify-waitlist.mjs",
+    "verify:bimi": "node scripts/verify-bimi.mjs",
+    "test": "vitest run",
+    "test:db": "node scripts/test-waitlist-db.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.112.4",
-    "next": "16.3.2",
+    "next": "16.5.0",
+    "pg": "8.23.1",
     "posthog-js": "^1.418.13",
     "react": "19.2.8",
     "react-dom": "19.2.8",
@@ -20,13 +25,17 @@
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
+    "@testing-library/react": "16.3.3",
     "@types/node": "^20",
+    "@types/pg": "8.23.1",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
-    "eslint-config-next": "16.3.2",
+    "eslint-config-next": "16.5.0",
+    "jsdom": "31.0.1",
     "tailwindcss": "^4",
-    "typescript": "^5"
+    "typescript": "^5",
+    "vitest": "4.1.12"
   },
-  "description": "Evi Early Access Landingpage"
+  "description": "evi Early Access Landingpage"
 }

@@ -1,163 +1,159 @@
 "use client";
-
 import Link from "next/link";
-import { useEffect, useState } from "react";
-
+import { useEffect, useRef, useState } from "react";
 import { Logo } from "@/components/brand/logo";
-import { buttonStyles } from "@/components/ui/button";
 import { ANALYTICS_EVENTS, track } from "@/lib/analytics/events";
 import { NAV_LINKS } from "@/lib/constants";
 
+/** The four destinations that get a slot in the desktop bar. */
+const DESKTOP_LINKS = [
+  { href: "/#themen", label: "Wofür evi geplant ist" },
+  { href: "/#so-funktioniert", label: "So merkst du dich vor" },
+  { href: "/#faq", label: "FAQ" },
+  { href: "/frag-evi", label: "Frag evi" },
+] as const;
+
 /**
- * Floating glass navbar, per Design.md: a centred pill that sits 16px below the
- * top of the viewport rather than spanning the full width.
+ * Sticky translucent bar: logo left, links centred, Early Access pill and the
+ * acute-help link on the right. Below 1024px the links collapse into a
+ * full-width sheet that opens under the bar.
  */
 export function SiteHeader() {
-  const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
+  const toggleRef = useRef<HTMLButtonElement>(null);
 
-  // The pill gains a touch more presence once the page moves under it.
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  // While the mobile panel is open: Escape closes it and the page behind it
-  // cannot scroll away underneath.
   useEffect(() => {
     if (!menuOpen) return;
-
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setMenuOpen(false);
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setMenuOpen(false);
+        toggleRef.current?.focus();
+      }
     };
-    const previousOverflow = document.body.style.overflow;
-
-    document.addEventListener("keydown", onKeyDown);
-    document.body.style.overflow = "hidden";
-
+    const onPointer = (event: PointerEvent) => {
+      if (
+        event.target instanceof Node &&
+        !headerRef.current?.contains(event.target)
+      )
+        setMenuOpen(false);
+    };
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", onPointer);
     return () => {
-      document.removeEventListener("keydown", onKeyDown);
-      document.body.style.overflow = previousOverflow;
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", onPointer);
     };
   }, [menuOpen]);
 
-  const onCtaClick = () => {
-    void track(ANALYTICS_EVENTS.navbarEarlyAccessClick);
-    setMenuOpen(false);
-  };
-
   return (
-    <header className="fixed inset-x-0 top-4 z-50 px-4 sm:px-6">
-      <div className="mx-auto w-full max-w-[1200px]">
-        <div
-          className={`glass rounded-full px-4 py-2.5 sm:px-5 ${
-            scrolled || menuOpen ? "shadow-md" : ""
-          }`}
-        >
-          <div className="flex items-center justify-between gap-4">
-            <Link href="/" aria-label="Evi – zum Seitenanfang" className="shrink-0">
-              <Logo priority />
+    <header className="lp-header" ref={headerRef}>
+      <div className="lp-header-bar">
+        <Link href="/" aria-label="evi – zur Startseite" className="lp-header-logo">
+          <Logo priority />
+        </Link>
+
+        <nav className="lp-header-nav" aria-label="Hauptnavigation">
+          {DESKTOP_LINKS.map((link) => (
+            <Link key={link.href} href={link.href}>
+              {link.label}
             </Link>
+          ))}
+        </nav>
 
-            <nav aria-label="Hauptnavigation" className="hidden lg:block">
-              <ul className="flex items-center gap-1">
-                {NAV_LINKS.map((link) => (
-                  <li key={link.href}>
-                    <a
-                      href={link.href}
-                      className="rounded-full px-4 py-2 text-[0.9375rem] font-medium text-text-tertiary [transition:background_var(--duration-base)_var(--ease-standard),color_var(--duration-base)_var(--ease-standard)] hover:bg-white/60 hover:text-text-primary"
-                    >
-                      {link.label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-
-            <div className="flex items-center gap-2">
-              {/* Wrapper carries the visibility — see the note in button.tsx. */}
-              <span className="hidden sm:inline-flex">
-                <a
-                  href="#early-access"
-                  onClick={onCtaClick}
-                  className={buttonStyles({ size: "md" })}
-                >
-                  Early Access sichern
-                </a>
-              </span>
-
-              <button
-                type="button"
-                onClick={() => setMenuOpen((open) => !open)}
-                aria-expanded={menuOpen}
-                aria-controls="mobile-menu"
-                aria-label={menuOpen ? "Menü schließen" : "Menü öffnen"}
-                className="inline-flex size-11 items-center justify-center rounded-full text-text-primary [transition:background_var(--duration-base)_var(--ease-standard)] hover:bg-white/60 lg:hidden"
-              >
-                <MenuIcon open={menuOpen} />
-              </button>
-            </div>
-          </div>
-        </div>
-
-        {menuOpen ? (
-          <div
-            id="mobile-menu"
-            className="glass mt-2 rounded-[32px] p-4 lg:hidden"
+        <div className="lp-header-actions">
+          <Link
+            href="/#early-access"
+            className="lp-pill lp-pill-soft lp-header-cta"
+            onClick={() => void track(ANALYTICS_EVENTS.navbarEarlyAccessClick)}
           >
-            <nav aria-label="Hauptnavigation mobil">
-              <ul className="flex flex-col gap-1">
-                {NAV_LINKS.map((link) => (
-                  <li key={link.href}>
-                    <a
-                      href={link.href}
-                      onClick={() => setMenuOpen(false)}
-                      className="flex min-h-12 items-center rounded-full px-4 text-lg font-medium text-text-primary [transition:background_var(--duration-base)_var(--ease-standard)] hover:bg-white/60"
-                    >
-                      {link.label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-              <a
-                href="#early-access"
-                onClick={onCtaClick}
-                className={buttonStyles({ size: "lg", className: "mt-3 w-full" })}
-              >
-                Early Access sichern
-              </a>
-            </nav>
-          </div>
-        ) : null}
+            Vormerken
+          </Link>
+          <Link
+            href="/akute-hilfe"
+            className="lp-header-help"
+            aria-label="Akute Hilfe"
+          >
+            <HelpIcon />
+            <span className="lp-header-help-label" aria-hidden="true">
+              Akute Hilfe
+            </span>
+          </Link>
+          <button
+            ref={toggleRef}
+            type="button"
+            className="lp-header-toggle"
+            aria-expanded={menuOpen}
+            aria-controls="site-menu"
+            aria-label={menuOpen ? "Menü schließen" : "Menü öffnen"}
+            onClick={() => setMenuOpen(!menuOpen)}
+          >
+            {menuOpen ? <CloseIcon /> : <MenuIcon />}
+          </button>
+        </div>
       </div>
+
+      {menuOpen ? (
+        <nav id="site-menu" className="lp-menu" aria-label="Mobile Hauptnavigation">
+          <p className="lp-menu-label">Auf dieser Seite</p>
+          <ul>
+            {NAV_LINKS.filter((link) => link.href.startsWith("/#")).map((link) => (
+              <li key={link.href}>
+                <Link href={link.href} onClick={() => setMenuOpen(false)}>
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <p className="lp-menu-label">Mehr</p>
+          <ul>
+            <li>
+              <Link href="/frag-evi" onClick={() => setMenuOpen(false)}>
+                Frag evi
+              </Link>
+            </li>
+            <li>
+              <Link href="/akute-hilfe" onClick={() => setMenuOpen(false)}>
+                Akute Hilfe
+              </Link>
+            </li>
+          </ul>
+          <Link
+            href="/#early-access"
+            className="lp-pill lp-pill-soft lp-menu-cta"
+            onClick={() => {
+              void track(ANALYTICS_EVENTS.navbarEarlyAccessClick);
+              setMenuOpen(false);
+            }}
+          >
+            Vormerken
+          </Link>
+        </nav>
+      ) : null}
     </header>
   );
 }
 
-function MenuIcon({ open }: { open: boolean }) {
+function HelpIcon() {
   return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={1.9}
-      strokeLinecap="round"
-      aria-hidden="true"
-      className="size-6"
-    >
-      {open ? (
-        <>
-          <path d="M6 6l12 12" />
-          <path d="M18 6L6 18" />
-        </>
-      ) : (
-        <>
-          <path d="M3.5 7.5h17" />
-          <path d="M3.5 16.5h17" />
-        </>
-      )}
+    <svg viewBox="0 0 24 24" aria-hidden="true" className="lp-icon" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M12 20.5s-7.5-4.4-7.5-10.1A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.8c0 5.7-7.5 10.1-7.5 10.1Z" />
+    </svg>
+  );
+}
+
+function MenuIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" className="lp-icon lp-icon-lg" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
+      <path d="M3 6.5h18M3 12h18M3 17.5h18" />
+    </svg>
+  );
+}
+
+function CloseIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" className="lp-icon lp-icon-lg" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
+      <path d="M5 5l14 14M19 5L5 19" />
     </svg>
   );
 }

@@ -1,3 +1,6 @@
+import { getConsentSnapshot } from "./consent";
+import { isPrivateWaitlistPath } from "./privacy";
+
 /**
  * The complete set of events this page is allowed to send.
  *
@@ -20,6 +23,9 @@ export const ANALYTICS_EVENTS = {
   linkedinClick: "linkedin_click",
   /** Any Early-Access CTA outside the hero and navbar; carries `location`. */
   earlyAccessClick: "early_access_click",
+  /** "Frag evi selbst" widget. Counts only — never the message text itself. */
+  eviChatMessageSent: "evi_chat_message_sent",
+  eviChatFallbackShown: "evi_chat_fallback_shown",
 } as const;
 
 export type AnalyticsEvent =
@@ -73,8 +79,18 @@ export async function track(
   properties?: AnalyticsProperties,
 ): Promise<void> {
   if (typeof window === "undefined") return;
+  if (
+    isPrivateWaitlistPath(window.location.pathname) ||
+    getConsentSnapshot() !== "granted"
+  )
+    return;
   try {
     const { default: posthog } = await import("posthog-js");
+    if (
+      isPrivateWaitlistPath(window.location.pathname) ||
+      getConsentSnapshot() !== "granted"
+    )
+      return;
     if (!posthog.__loaded) return;
     posthog.capture(event, sanitize(properties));
   } catch {

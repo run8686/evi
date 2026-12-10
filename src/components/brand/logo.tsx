@@ -1,7 +1,7 @@
 import Image from "next/image";
 
 /**
- * The Evi logo lockup.
+ * The evi logo lockup.
  *
  * The mascot artwork is never recoloured, filtered, desaturated, inverted or
  * distorted — a drop-shadow is the only effect allowed on it. Only the
@@ -12,8 +12,8 @@ import Image from "next/image";
 
 const MASCOT = {
   src: "/assets/logo-mascot.png",
-  width: 877,
-  height: 830,
+  width: 994,
+  height: 834,
 } as const;
 
 const WORDMARK = {
@@ -66,7 +66,7 @@ export function Logo({
         }
         width={WORDMARK.width}
         height={WORDMARK.height}
-        alt="Evi"
+        alt="evi"
         priority={priority}
         className="h-[18px] w-auto"
       />

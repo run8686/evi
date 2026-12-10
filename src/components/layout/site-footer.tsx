@@ -1,79 +1,116 @@
+import Image from "next/image";
 import Link from "next/link";
 
-import { Logo } from "@/components/brand/logo";
 import { SocialLinks } from "@/components/layout/social-links";
-import { Container } from "@/components/ui/container";
+import { CtaLink } from "@/components/landing/cta-link";
+import { ANALYTICS_EVENTS } from "@/lib/analytics/events";
+import { COMPANY, SUPPORT_EMAIL } from "@/lib/constants";
 
-const LEGAL_LINKS = [
-  { href: "/datenschutz", label: "Datenschutz" },
-  { href: "/impressum", label: "Impressum" },
-  { href: "/#sicherheit", label: "Sicherheit & Grenzen" },
+const COLUMNS = [
+  {
+    title: "evi",
+    links: [
+      { href: "/#themen", label: "Wofür evi geplant ist" },
+      { href: "/#funktionen", label: "Was evi tun soll" },
+      { href: "/#so-funktioniert", label: "So merkst du dich vor" },
+      { href: "/#faq", label: "FAQ" },
+    ],
+  },
+  {
+    title: "Mitmachen",
+    links: [
+      { href: "/#early-access", label: "Vormerken" },
+      { href: "/frag-evi", label: "Frag evi" },
+      {
+        href: `mailto:${SUPPORT_EMAIL}?subject=Austausch%20zu%20evi`,
+        label: "Forschung & Partner",
+      },
+    ],
+  },
+  {
+    title: "Kontakt",
+    links: [{ href: `mailto:${SUPPORT_EMAIL}`, label: SUPPORT_EMAIL }],
+  },
+  {
+    title: "Hilfe",
+    links: [
+      { href: "/akute-hilfe", label: "Akute Hilfe" },
+      { href: "/impressum", label: "Impressum" },
+      { href: "/datenschutz", label: "Datenschutz" },
+    ],
+  },
 ] as const;
 
 /**
- * Transparent footer with a hairline top border, per Design.md — the page
- * background carries through rather than a dark slab closing it off.
+ * Deep plum footer: claim and CTA on the left, four link columns on the right,
+ * an oversized wordmark bleeding off the bottom and a black legal bar.
+ *
+ * The disclaimer stays in full contrast under the claim: it is the most
+ * consequential sentence on the page, not fine print.
  */
 export function SiteFooter() {
   return (
-    <footer className="border-t border-border">
-      <Container>
-        <div className="grid gap-10 py-14 md:grid-cols-[1.2fr_1fr_1fr] md:py-16">
-          <div>
-            {/* Light surface: mascot keeps its colours, wordmark stays black. */}
-            <Logo />
-            <p className="mt-4 max-w-xs text-[0.9375rem] leading-relaxed text-text-secondary">
-              Ein Ort, um Gedanken zu sortieren und einen passenden nächsten
-              Schritt zu finden.
-            </p>
-            <p className="mt-4 text-[0.8125rem] text-text-secondary">
-              Evi von Zenmind
-            </p>
-          </div>
-
-          <nav aria-label="Rechtliches">
-            <h2 className="text-[0.75rem] font-semibold tracking-[0.1em] text-text-secondary uppercase">
-              Rechtliches
-            </h2>
-            <ul className="mt-4 space-y-1">
-              {LEGAL_LINKS.map((link) => (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className="inline-flex min-h-10 items-center text-[0.9375rem] text-text-tertiary [transition:color_var(--duration-base)_var(--ease-standard)] hover:text-text-primary"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-              <li>
-                {/* Never buried: the route to real help stays one tap away. */}
-                <Link
-                  href="/akute-hilfe"
-                  className="inline-flex min-h-10 items-center text-[0.9375rem] font-semibold text-text-primary [transition:color_var(--duration-base)_var(--ease-standard)] hover:text-link"
-                >
-                  Akute Hilfe
-                </Link>
-              </li>
-            </ul>
-          </nav>
-
-          <div>
-            <h2 className="text-[0.75rem] font-semibold tracking-[0.1em] text-text-secondary uppercase">
-              Folgen
-            </h2>
-            <SocialLinks showLabels className="mt-4" />
-          </div>
-        </div>
-
-        <div className="flex flex-col gap-3 border-t border-border py-6 text-[0.8125rem] text-text-secondary sm:flex-row sm:items-center sm:justify-between">
-          <p>© {new Date().getFullYear()} Zenmind. Alle Rechte vorbehalten.</p>
-          <p>
-            Evi ersetzt keine Psychotherapie oder medizinische Behandlung und
-            stellt keine Diagnose.
+    <footer className="lp-footer">
+      <div className="lp-footer-main">
+        <div className="lp-footer-claim">
+          <p className="lp-footer-headline">
+            Ein Raum für deine Gedanken
+          </p>
+          <CtaLink
+            href="/#early-access"
+            event={ANALYTICS_EVENTS.earlyAccessClick}
+            location="footer"
+            className="lp-pill lp-pill-soft"
+          >
+            Vormerken
+          </CtaLink>
+          <p className="lp-footer-disclaimer">
+            evi ersetzt keine Therapie, Diagnose oder ärztliche Behandlung und
+            ist kein Krisendienst. Für Erwachsene ab 18 Jahren.
           </p>
         </div>
-      </Container>
+
+        <div className="lp-footer-columns">
+          {COLUMNS.map((column) => (
+            <nav key={column.title} aria-label={column.title}>
+              <h2>{column.title}</h2>
+              <ul>
+                {column.links.map((link) => (
+                  <li key={link.href}>
+                    {link.href.startsWith("/") && !link.href.startsWith("/#") ? (
+                      <Link href={link.href}>{link.label}</Link>
+                    ) : (
+                      <a href={link.href}>{link.label}</a>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ))}
+        </div>
+      </div>
+
+      <div className="lp-footer-wordmark" aria-hidden="true">
+        <Image
+          src="/assets/wordmark-white.png"
+          width={1001}
+          height={437}
+          alt=""
+          sizes="(min-width: 1024px) 76vw, 92vw"
+        />
+      </div>
+
+      <div className="lp-footer-bar">
+        <p>
+          © {new Date().getFullYear()} {COMPANY.legalName} · {COMPANY.street} ·{" "}
+          {COMPANY.city}
+        </p>
+        <div className="lp-footer-legal">
+          <Link href="/impressum">Impressum</Link>
+          <Link href="/datenschutz">Datenschutz</Link>
+        </div>
+        <SocialLinks background="dark" className="lp-footer-social" />
+      </div>
     </footer>
   );
 }
