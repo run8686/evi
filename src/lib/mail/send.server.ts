@@ -25,6 +25,9 @@ export type MailMessage = {
   subject: string;
   html: string;
   text: string;
+  /** Sender as "Name <address>". Defaults to WAITLIST_MAIL_FROM. */
+  from?: string;
+  replyTo?: string;
   /** ISO timestamp for a Resend-scheduled transactional message. */
   scheduledAt?: string;
   /**
@@ -51,7 +54,8 @@ export function isMailConfigured(): boolean {
 }
 
 export async function sendMail(message: MailMessage): Promise<MailResult> {
-  if (!API_KEY || !FROM) {
+  const from = message.from ?? FROM;
+  if (!API_KEY || !from) {
     // Callers must check isMailConfigured() first. Reaching here means a
     // signup would be stored with no way to confirm it, so it is a failure,
     // not a warning.
@@ -70,8 +74,9 @@ export async function sendMail(message: MailMessage): Promise<MailResult> {
           : {}),
       },
       body: JSON.stringify({
-        from: FROM,
+        from,
         to: [message.to],
+        ...(message.replyTo ? { reply_to: message.replyTo } : {}),
         subject: message.subject,
         html: message.html,
         text: message.text,
