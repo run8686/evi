@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 
-import { PageShell, Prose } from "@/components/layout/page-shell";
-import { buttonStyles } from "@/components/ui/button";
+import { Meldung } from "@/components/site/meldung";
+import { TextLink } from "@/components/ui/bausteine";
 import { unsubscribeFromWaitlist } from "@/lib/waitlist/unsubscribe";
 
 export const metadata: Metadata = {
@@ -40,25 +39,17 @@ export default async function UnsubscribePage({
 
 function UnsubscribePrompt({ token }: { token: string }) {
   return (
-    <PageShell title="Adresse entfernen">
-      <Prose>
-        <p>
-          Wir löschen deine E-Mail-Adresse dann vollständig aus der Warteliste.
-          Das lässt sich nicht rückgängig machen — du kannst dich aber jederzeit
-          wieder eintragen.
-        </p>
-      </Prose>
-
+    <Meldung
+      titel="Adresse entfernen"
+      text="Wir löschen deine E-Mail-Adresse dann vollständig aus der Warteliste. Das lässt sich nicht rückgängig machen."
+    >
       <form action={unsubscribeFromWaitlist}>
         <input type="hidden" name="token" value={token} />
-        <button
-          type="submit"
-          className={buttonStyles({ variant: "secondary", size: "lg" })}
-        >
+        <button type="submit" className="btn btn-o">
           Adresse endgültig löschen
         </button>
       </form>
-    </PageShell>
+    </Meldung>
   );
 }
 
@@ -67,7 +58,7 @@ type ResultCopy = { title: string; body: string };
 const RESULTS: Record<string, ResultCopy> = {
   removed: {
     title: "Erledigt. Deine Adresse ist gelöscht.",
-    body: "Deine Adresse ist aus der Warteliste gelöscht. Eine schon geplante oder versandte Erinnerung kann dich noch erreichen. Wenn du es dir anders überlegst, kannst du dich wieder eintragen.",
+    body: "Deine Adresse ist aus der Warteliste gelöscht. Eine schon geplante oder versandte Erinnerung kann dich noch erreichen.",
   },
   removed_reminder_pending: {
     title: "Deine Adresse ist gelöscht.",
@@ -90,16 +81,8 @@ function Result({ status }: { status: string }) {
   const copy = RESULTS[status] ?? RESULTS.not_listed;
 
   return (
-    <PageShell title={copy.title}>
-      <Prose>
-        <p>{copy.body}</p>
-      </Prose>
-      <Link
-        href="/"
-        className="font-medium text-link underline underline-offset-2"
-      >
-        Zurück zur Startseite
-      </Link>
-    </PageShell>
+    <Meldung titel={copy.title} text={copy.body}>
+      <TextLink href="/">Zurück zur Startseite</TextLink>
+    </Meldung>
   );
 }

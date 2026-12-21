@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 
-import { PageShell, Prose } from "@/components/layout/page-shell";
-import { buttonStyles } from "@/components/ui/button";
+import { Meldung } from "@/components/site/meldung";
+import { TextLink } from "@/components/ui/bausteine";
 import { confirmWaitlist } from "@/lib/waitlist/confirm";
 
 export const metadata: Metadata = {
@@ -42,30 +41,23 @@ export default async function ConfirmWaitlistPage({
 
 function ConfirmPrompt({ token }: { token: string }) {
   return (
-    <PageShell title="Fast geschafft">
-      <Prose>
-        <p>
-          Ein Klick noch: Bestätige, dass diese E-Mail-Adresse dir gehört.
-          Danach stehst du auf der Warteliste und wir melden uns, sobald ein
-          Platz für dich frei ist.
-        </p>
-      </Prose>
-
+    <Meldung
+      titel="Fast geschafft"
+      text="Ein Klick noch: Bestätige, dass diese E-Mail-Adresse dir gehört. Danach stehst du auf der Warteliste und wir melden uns, sobald ein Platz für dich frei ist."
+    >
       <form action={confirmWaitlist}>
         <input type="hidden" name="token" value={token} />
-        <button type="submit" className={buttonStyles({ size: "lg" })}>
+        <button type="submit" className="btn btn-p">
           Platz bestätigen
         </button>
       </form>
-    </PageShell>
+    </Meldung>
   );
 }
 
 type ResultCopy = {
   title: string;
   body: string;
-  /** Shown only where trying again is actually the right move. */
-  retry?: boolean;
 };
 
 const RESULTS: Record<string, ResultCopy> = {
@@ -83,13 +75,11 @@ const RESULTS: Record<string, ResultCopy> = {
   },
   expired: {
     title: "Dieser Link ist abgelaufen.",
-    body: "Bestätigungslinks gelten sieben Tage. Trag dich einfach noch einmal ein, dann schicken wir dir einen neuen.",
-    retry: true,
+    body: "Bestätigungslinks gelten sieben Tage.",
   },
   invalid: {
     title: "Dieser Link funktioniert nicht.",
-    body: "Möglicherweise ist er unvollständig kopiert worden oder es gibt inzwischen einen neueren. Trag dich einfach noch einmal ein.",
-    retry: true,
+    body: "Möglicherweise ist er unvollständig kopiert worden oder es gibt inzwischen einen neueren.",
   },
   unavailable: {
     title: "Das hat gerade nicht geklappt.",
@@ -101,23 +91,8 @@ function Result({ status }: { status: string }) {
   const copy = RESULTS[status] ?? RESULTS.invalid;
 
   return (
-    <PageShell title={copy.title}>
-      <Prose>
-        <p>{copy.body}</p>
-      </Prose>
-
-      {copy.retry ? (
-        <Link href="/#early-access" className={buttonStyles({ size: "lg" })}>
-          Zurück zur Anmeldung
-        </Link>
-      ) : (
-        <Link
-          href="/"
-          className="font-medium text-link underline underline-offset-2"
-        >
-          Zurück zur Startseite
-        </Link>
-      )}
-    </PageShell>
+    <Meldung titel={copy.title} text={copy.body}>
+      <TextLink href="/">Zurück zur Startseite</TextLink>
+    </Meldung>
   );
 }
