@@ -1,22 +1,9 @@
 import type { MetadataRoute } from "next";
 
-import { SITE } from "@/lib/constants";
+import { kanonischeAdresse, SEITEN, type Pfad } from "@/lib/seiten";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date();
-
-  return [
-    {
-      url: SITE.url,
-      lastModified,
-      changeFrequency: "weekly",
-      priority: 1,
-    },
-    {
-      url: `${SITE.url}/akute-hilfe`,
-      lastModified,
-      changeFrequency: "monthly",
-      priority: 0.5,
-    },
-  ];
+  return (Object.keys(SEITEN) as Pfad[]).map((pfad) => ({
+    url: kanonischeAdresse(pfad),
+  }));
 }
