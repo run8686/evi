@@ -1,4 +1,5 @@
 import { COMPANY, SUPPORT_EMAIL } from "@/lib/constants";
+import type { InlineImage } from "@/lib/mail/send.server";
 import {
   ARTEN,
   BKK,
@@ -9,8 +10,14 @@ import {
   INTERESSEN,
   type Anfrage,
 } from "./felder";
+import { MAIL_LOGO } from "./mail-logo";
 
-export type Mail = { subject: string; text: string; html: string };
+export type Mail = {
+  subject: string;
+  text: string;
+  html: string;
+  inlineImages?: readonly InlineImage[];
+};
 
 function escapeHtml(wert: string): string {
   return wert
@@ -84,6 +91,7 @@ ${COMPANY.legalName} · ${COMPANY.street} · ${COMPANY.city}`;
   return {
     subject: "Ihre Anfrage bei evi",
     text,
-    html: `<div style="white-space:pre-line;font-family:sans-serif;font-size:16px;line-height:1.5">${escapeHtml(text)}</div>`,
+    html: `<div style="white-space:pre-line;font-family:sans-serif;font-size:16px;line-height:1.5">${escapeHtml(text)}</div><div style="margin-top:24px"><img src="cid:${MAIL_LOGO.contentId}" width="120" height="54" alt="evi" style="display:block;width:120px;height:54px;border:0"></div>`,
+    inlineImages: [MAIL_LOGO],
   };
 }

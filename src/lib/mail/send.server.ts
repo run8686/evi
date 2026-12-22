@@ -20,6 +20,14 @@ const RESEND_ENDPOINT = "https://api.resend.com/emails";
 /** Mail is not the page load path — fail rather than hold a request open. */
 const TIMEOUT_MS = 10_000;
 
+/** Image embedded in the mail, referenced in the HTML as `cid:<contentId>`. */
+export type InlineImage = {
+  filename: string;
+  contentId: string;
+  /** Base64. */
+  content: string;
+};
+
 export type MailMessage = {
   to: string;
   subject: string;
@@ -40,6 +48,7 @@ export type MailMessage = {
    * fixed set — the provider passes them through and the caller decides.
    */
   headers?: Record<string, string>;
+  inlineImages?: readonly InlineImage[];
 };
 
 export type MailResult =
@@ -84,6 +93,15 @@ export async function sendMail(message: MailMessage): Promise<MailResult> {
           ? { scheduled_at: message.scheduledAt }
           : {}),
         ...(message.headers ? { headers: message.headers } : {}),
+        ...(message.inlineImages
+          ? {
+              attachments: message.inlineImages.map((image) => ({
+                filename: image.filename,
+                content: image.content,
+                content_id: image.contentId,
+              })),
+            }
+          : {}),
       }),
       signal: AbortSignal.timeout(TIMEOUT_MS),
     });

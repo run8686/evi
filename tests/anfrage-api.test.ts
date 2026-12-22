@@ -60,7 +60,11 @@ it.each([
     to: "alex@example.com",
     replyTo: "mail@evi-health.eu",
     subject: "Ihre Anfrage bei evi",
+    inlineImages: [{ contentId: "evi-logo" }],
   });
+  expect(bestaetigung.html).toMatch(/<img src="cid:evi-logo"[^>]*><\/div>$/);
+  expect(bestaetigung.text).toContain("unter mail@evi-health.eu.");
+  expect(team.inlineImages).toBeUndefined();
 });
 
 it("verwirft Angaben, die nicht zum Einstieg gehören, und fremde Felder", async () => {
