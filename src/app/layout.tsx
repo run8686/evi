@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Hanken_Grotesk, Newsreader } from "next/font/google";
+import { Hanken_Grotesk, Plus_Jakarta_Sans } from "next/font/google";
 
 import { Fusszeile } from "@/components/site/fusszeile";
 import { Kopfzeile } from "@/components/site/kopfzeile";
@@ -8,11 +8,10 @@ import "./globals.css";
 
 // next/font liefert die Dateien vom eigenen Server: Beim Besuch geht keine
 // Anfrage an Google.
-const newsreader = Newsreader({
+const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
   display: "swap",
-  axes: ["opsz"],
-  variable: "--font-newsreader",
+  variable: "--font-jakarta",
 });
 const grotesk = Hanken_Grotesk({
   subsets: ["latin"],
@@ -33,7 +32,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="de"
       data-scroll-behavior="smooth"
-      className={`${newsreader.variable} ${grotesk.variable}`}
+      className={`${jakarta.variable} ${grotesk.variable}`}
     >
       <body className="flex min-h-dvh flex-col">
         <a

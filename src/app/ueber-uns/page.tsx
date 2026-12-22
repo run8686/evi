@@ -58,7 +58,7 @@ export default function UeberUnsSeite() {
             >
               <span
                 aria-hidden="true"
-                className="inline-flex size-14 flex-none items-center justify-center rounded-full bg-lavendel font-serif text-[21px] text-aubergine"
+                className="inline-flex size-14 flex-none items-center justify-center rounded-full bg-lavendel font-titel text-[19px] font-bold text-aubergine"
               >
                 {initialen}
               </span>

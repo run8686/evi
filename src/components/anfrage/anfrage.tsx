@@ -226,7 +226,7 @@ export function Anfrage({ einstieg: start }: { einstieg: Einstieg }) {
         <h2
           ref={danke}
           tabIndex={-1}
-          className="font-serif text-[32px] leading-[1.15] font-medium outline-none"
+          className="font-titel text-[28px] leading-[1.18] font-bold tracking-[-.03em] outline-none"
         >
           Danke, {werte.name.trim().split(/\s+/)[0]}. Ihre Anfrage ist
           angekommen.

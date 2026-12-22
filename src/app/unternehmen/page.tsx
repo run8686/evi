@@ -79,7 +79,7 @@ function AngeboteBild() {
       aria-hidden="true"
       className="mt-9 lg:mt-0 lg:flex lg:items-center lg:justify-center"
     >
-      <span className="inline-flex size-16 flex-none items-center justify-center rounded-full bg-white font-serif text-2xl text-aubergine lg:size-[88px] lg:text-3xl">
+      <span className="inline-flex size-16 flex-none items-center justify-center rounded-full bg-white font-titel text-2xl font-bold text-aubergine lg:size-[88px] lg:text-3xl">
         evi
       </span>
       <svg
@@ -163,7 +163,7 @@ export default function UnternehmenSeite() {
               key={zahl}
               className="border-t border-[#2A005126] pt-7 lg:pt-8 lg:pr-2"
             >
-              <span className="block font-serif text-5xl leading-none font-medium tracking-[-.02em] text-aubergine lg:text-[64px]">
+              <span className="block font-titel text-5xl leading-none font-bold tracking-[-.035em] text-aubergine lg:text-[64px]">
                 {zahl}
               </span>
               <p className="mt-3.5 text-lg leading-normal">{text}</p>

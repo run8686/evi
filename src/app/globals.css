@@ -18,7 +18,7 @@
   --color-linie-stark: #2a00511f;
 
   --font-sans: var(--font-grotesk), -apple-system, "Segoe UI", sans-serif;
-  --font-serif: var(--font-newsreader), Georgia, serif;
+  --font-titel: var(--font-jakarta), -apple-system, "Segoe UI", sans-serif;
 
   --radius-karte: 20px;
 }
@@ -58,21 +58,23 @@
 
 @layer components {
   .h1 {
-    font-family: var(--font-serif);
-    font-size: 44px;
-    font-weight: 500;
-    line-height: 1.05;
-    letter-spacing: -0.025em;
+    font-family: var(--font-titel);
+    font-size: 38px;
+    font-weight: 700;
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+    word-spacing: 0.06em;
     text-wrap: balance;
     overflow-wrap: break-word;
     hyphens: manual;
   }
   .h2 {
-    font-family: var(--font-serif);
-    font-size: 32px;
-    font-weight: 500;
-    line-height: 1.1;
-    letter-spacing: -0.02em;
+    font-family: var(--font-titel);
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.18;
+    letter-spacing: -0.025em;
+    word-spacing: 0.05em;
     text-wrap: balance;
   }
   .h3 {
@@ -236,10 +238,10 @@
 
   @media (width >= 48rem) {
     .h1 {
-      font-size: 56px;
+      font-size: 50px;
     }
     .h2 {
-      font-size: 40px;
+      font-size: 36px;
     }
     .sektion {
       padding: 80px 40px;
@@ -282,10 +284,10 @@
   }
   @media (width >= 80rem) {
     .h1 {
-      font-size: 72px;
+      font-size: 64px;
     }
     .h2 {
-      font-size: 48px;
+      font-size: 44px;
     }
   }
 }

@@ -88,7 +88,7 @@ function Einstieg() {
   return (
     <section
       aria-label="Einstieg"
-      className="dunkel relative isolate min-h-[680px] overflow-hidden bg-aubergine px-5 pt-14 pb-16 text-white [text-shadow:0_1px_24px_#2A005166] md:px-10 lg:min-h-[820px] lg:px-[60px] lg:pt-[104px]"
+      className="dunkel relative isolate flex min-h-[680px] flex-col justify-center overflow-hidden bg-aubergine px-5 py-14 text-white [text-shadow:0_1px_24px_#2A005166] md:px-10 lg:min-h-[820px] lg:px-[60px]"
     >
       <Image
         src="/bilder/hero-vorhang.webp"
@@ -100,9 +100,9 @@ function Einstieg() {
       />
       <div
         aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,#2A005173_0%,#2A005133_45%,#2A005100_75%)]"
+        className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,#2A005159_0%,#2A005199_32%,#2A005199_78%,#2A00511a_100%)]"
       />
-      <div className="mx-auto max-w-[880px] md:text-center">
+      <div className="mx-auto w-full max-w-[880px] md:text-center">
         <h1 className="h1">Bevor es zu spät ist.</h1>
         <p className="vorspann mx-auto mt-5 max-w-[720px] text-balance">
           Deine Anlaufstelle für mentale Belastungen. Entwickelt mit
