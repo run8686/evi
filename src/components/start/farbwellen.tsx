@@ -24,11 +24,11 @@ export function Farbwellen() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none absolute -inset-x-5 -top-8 -z-10 h-[460px] overflow-hidden md:-inset-x-10 lg:-top-32 lg:right-[calc((min(100vw,1320px)-100vw)/2-60px)] lg:-left-44 lg:h-[570px]"
+      className="pointer-events-none absolute -inset-x-5 -top-8 -z-10 h-[460px] overflow-hidden md:-inset-x-10 lg:-top-32 lg:right-[calc((min(100vw,1320px)-100vw)/2-60px)] lg:-left-44 lg:h-[570px] [mask-image:linear-gradient(0deg,transparent_2px,#000_6px)] lg:[mask-image:linear-gradient(90deg,transparent_2px,#000_12px),linear-gradient(0deg,transparent_2px,#000_6px)] lg:[mask-composite:intersect]"
     >
       <div className="absolute -inset-[18%] animate-[farbe_16s_ease-in-out_infinite_alternate]">
         <Image
-          src="/bilder/hintergrund-warm.jpg"
+          src="/bilder/hintergrund-warm.webp"
           alt=""
           fill
           sizes="(width >= 64rem) 70vw, 140vw"

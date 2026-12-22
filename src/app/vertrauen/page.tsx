@@ -80,7 +80,7 @@ const SCHMAL = "max-w-[880px]";
 export default function VertrauenSeite() {
   return (
     <>
-      <BildKopf bild="dunkel">
+      <BildKopf bild="dunkel" danach="weiss">
         <span className="dachzeile text-white/85">
           Vertrauen und Sicherheit
         </span>
@@ -115,7 +115,13 @@ export default function VertrauenSeite() {
         </ul>
       </Abschnitt>
 
-      <Abschnitt id="daten" titelId="daten-titel" breite={SCHMAL}>
+      <Abschnitt
+        id="daten"
+        titelId="daten-titel"
+        flaeche="verlauf"
+        breite={SCHMAL}
+        wellen={{ oben: "weiss", unten: "weiss" }}
+      >
         <h2 id="daten-titel" className="h2">
           Daten und KI
         </h2>
@@ -173,18 +179,18 @@ export default function VertrauenSeite() {
       <Abschnitt
         id="fachlich"
         titelId="fach-titel"
-        flaeche="sand"
+        flaeche="aubergine"
         breite={SCHMAL}
       >
         <h2 id="fach-titel" className="h2">
           Fachliche Mitwirkung
         </h2>
-        <p className="lauftext mt-4">
+        <p className="lauftext mt-4 text-white/85">
           Wir entwickeln evi im Austausch mit einer Psychologin und zwei
           Psychotherapeut:innen. Sie beraten uns dazu, wie evi Gespräche führt,
           wo seine Grenzen liegen und wann evi auf Menschen verweist.
         </p>
-        <p className="lauftext mt-3">
+        <p className="lauftext mt-3 text-white/85">
           Menschen prüfen mit: Fachleute sehen sich regelmäßig anonymisierte
           Gesprächsausschnitte an und bewerten sie nach festen
           Qualitätskriterien. Das geschieht nur, wenn Nutzer:innen zugestimmt
@@ -222,7 +228,11 @@ export default function VertrauenSeite() {
         </div>
       </Abschnitt>
 
-      <Abschnitt titelId="grund-titel" flaeche="weiss">
+      <Abschnitt
+        titelId="grund-titel"
+        flaeche="verlauf"
+        wellen={{ oben: "creme", unten: "sand" }}
+      >
         <h2 id="grund-titel" className="h2">
           Unsere Grundsätze für Daten
         </h2>

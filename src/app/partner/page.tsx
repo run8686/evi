@@ -120,7 +120,7 @@ function Einbindung() {
 export default function PartnerSeite() {
   return (
     <>
-      <BildKopf bild="dunkel">
+      <BildKopf bild="dunkel" danach="weiss">
         <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,434px)] xl:grid-cols-[minmax(0,1fr)_minmax(0,560px)] xl:gap-16">
           <div>
             <span className="dachzeile text-white/85">
@@ -149,7 +149,12 @@ export default function PartnerSeite() {
         </div>
       </BildKopf>
 
-      <Abschnitt titelId="pa2-titel" flaeche="weiss" breite="max-w-[720px]">
+      <Abschnitt
+        titelId="pa2-titel"
+        flaeche="verlauf"
+        breite="max-w-[720px]"
+        wellen={{ unten: "creme" }}
+      >
         <h2 id="pa2-titel" className="h2 lg:text-center">
           Menschen sprechen schon heute mit KI über ihre Sorgen.
         </h2>
@@ -198,7 +203,12 @@ export default function PartnerSeite() {
         </div>
       </Abschnitt>
 
-      <Abschnitt id="ablauf" titelId="pa5-titel">
+      <Abschnitt
+        id="ablauf"
+        titelId="pa5-titel"
+        flaeche="verlauf"
+        wellen={{ oben: "weiss" }}
+      >
         <h2 id="pa5-titel" className="h2">
           So entsteht eine Partnerschaft.
         </h2>
@@ -224,19 +234,19 @@ export default function PartnerSeite() {
         />
       </Abschnitt>
 
-      <Abschnitt titelId="pa6-titel" flaeche="sand">
+      <Abschnitt titelId="pa6-titel" flaeche="aubergine">
         <div className="grid items-center gap-7 lg:grid-cols-2 lg:gap-20">
           <div>
             <h2 id="pa6-titel" className="h2">
               Wirkung messen wir gemeinsam.
             </h2>
-            <p className="lauftext mt-5">
+            <p className="lauftext mt-5 text-white/85">
               Mit jedem Partner legen wir vorab fest, woran wir Erfolg erkennen
               – und werten offen aus. So entsteht Wissen, das für Sie und für
               evi zählt.
             </p>
           </div>
-          <div className="karte p-6 lg:p-8">
+          <div className="karte hell p-6 text-tinte lg:p-8">
             <SymbolListe
               className="gap-4"
               punkte={[

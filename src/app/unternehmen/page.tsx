@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 import { AnfrageAbschnitt } from "@/components/anfrage/anfrage-abschnitt";
 import { DatenschutzKnopf } from "@/components/anfrage/datenschutz-knopf";
 import { Telefon } from "@/components/telefon/telefon";
@@ -79,8 +81,15 @@ function AngeboteBild() {
       aria-hidden="true"
       className="mt-9 lg:mt-0 lg:flex lg:items-center lg:justify-center"
     >
-      <span className="inline-flex size-16 flex-none items-center justify-center rounded-full bg-white font-titel text-2xl font-bold text-aubergine lg:size-[88px] lg:text-3xl">
-        evi
+      <span className="inline-flex size-24 flex-none items-center justify-center rounded-full bg-white lg:size-[120px]">
+        <Image
+          src="/bilder/evi-logo.png"
+          alt=""
+          width={480}
+          height={217}
+          sizes="96px"
+          className="w-[76px] lg:w-24"
+        />
       </span>
       <svg
         width="120"
@@ -112,7 +121,7 @@ function AngeboteBild() {
 export default function UnternehmenSeite() {
   return (
     <>
-      <BildKopf bild="dunkel">
+      <BildKopf bild="warm" danach="weiss">
         <div className="grid items-center gap-11 lg:grid-cols-[minmax(0,1fr)_302px] lg:gap-14 xl:grid-cols-[minmax(0,1fr)_340px] xl:gap-24">
           <div>
             <span className="dachzeile text-white/85">evi für Unternehmen</span>
@@ -128,7 +137,7 @@ export default function UnternehmenSeite() {
             </p>
             <div className="mt-8 flex flex-col gap-x-7 gap-y-3 md:flex-row md:flex-wrap md:items-center">
               <KnopfLink href="#anfrage" art="w">
-                Gespräch vereinbaren
+                Frühen Zugang sichern
               </KnopfLink>
               <TextLink href="#vertraulichkeit" className="text-white">
                 So schützt evi die Vertraulichkeit
@@ -176,9 +185,21 @@ export default function UnternehmenSeite() {
             </div>
           ))}
         </div>
+        <div className="mt-14 lg:mt-20">
+          <h3 className="h2 evi-farben">Deshalb kommt evi ins Spiel.</h3>
+          <p className="mt-4 max-w-[760px] text-xl leading-normal lg:text-2xl">
+            Weil Hilfe nur wirkt, wenn sie ankommt. evi ist rund um die Uhr
+            erreichbar, hilft früh zu sortieren, was belastet, und führt
+            vertraulich zu den Angeboten, die es schon gibt.
+          </p>
+        </div>
       </Abschnitt>
 
-      <Abschnitt titelId="u3-titel">
+      <Abschnitt
+        titelId="u3-titel"
+        flaeche="verlauf"
+        wellen={{ oben: "weiss" }}
+      >
         <h2 id="u3-titel" className="h2">
           Früher ansprechbar. Besser vernetzt. Vertraulich.
         </h2>
@@ -267,7 +288,12 @@ export default function UnternehmenSeite() {
         </div>
       </Abschnitt>
 
-      <Abschnitt id="einfuehrung" titelId="u6-titel">
+      <Abschnitt
+        id="einfuehrung"
+        titelId="u6-titel"
+        flaeche="verlauf"
+        wellen={{ oben: "weiss", unten: "sand" }}
+      >
         <h2 id="u6-titel" className="h2">
           So führen Sie evi ein.
         </h2>

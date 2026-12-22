@@ -32,6 +32,7 @@ import {
 } from "@/lib/anfrage/felder";
 import { SUPPORT_EMAIL } from "@/lib/constants";
 import { DATENSCHUTZ_EREIGNIS } from "./datenschutz-knopf";
+import { FuerMich } from "./fuer-mich";
 
 const LEER: Werte = {
   organisation: "",
@@ -49,7 +50,7 @@ const LEER: Werte = {
 
 const TEXTE: Record<Einstieg, { knopf: string; platzhalter: string }> = {
   unternehmen: {
-    knopf: "Gespräch anfragen",
+    knopf: "Frühen Zugang sichern",
     platzhalter:
       "Was möchten Sie mit evi erreichen? Welche Angebote gibt es bei Ihnen schon?",
   },
@@ -91,8 +92,19 @@ function Meldung({ feld, text }: { feld: Feld; text?: string }) {
   );
 }
 
-export function Anfrage({ einstieg: start }: { einstieg: Einstieg }) {
+const EINSTIEG_KNOPF =
+  "min-h-11 flex-auto rounded-full px-3.5 text-[15px] font-semibold text-gedaempft aria-pressed:bg-white aria-pressed:text-aubergine aria-pressed:shadow-[0_1px_2px_#2A00511f]";
+
+export function Anfrage({
+  einstieg: start,
+  mitFuerMich = false,
+}: {
+  einstieg: Einstieg;
+  /** Bietet zusätzlich „Für mich selbst“ an: Auskunft statt Formular. */
+  mitFuerMich?: boolean;
+}) {
   const [einstieg, setEinstieg] = useState(start);
+  const [fuerMich, setFuerMich] = useState(false);
   // interesse bleibt leer, bis es gewählt wird: Dann gilt die Vorauswahl.
   const [eingaben, setEingaben] = useState(LEER);
   const [fehler, setFehler] = useState<Fehler>({});
@@ -148,6 +160,7 @@ export function Anfrage({ einstieg: start }: { einstieg: Einstieg }) {
   };
 
   const wechsle = (neu: Einstieg) => {
+    setFuerMich(false);
     if (neu === einstieg) return;
     setEinstieg(neu);
     setFehler({});
@@ -354,42 +367,8 @@ export function Anfrage({ einstieg: start }: { einstieg: Einstieg }) {
     </fieldset>
   );
 
-  return (
-    <form
-      ref={formular}
-      onSubmit={sende}
-      noValidate
-      aria-label="Gespräch vereinbaren"
-    >
-      {anzahl > 0 ? (
-        <div
-          role="alert"
-          className="mb-5 flex items-center gap-2.5 rounded-xl border border-[#B3261E40] bg-[#FCEEEE] px-4 py-3.5 text-[15px] font-semibold text-[#8C1D18]"
-        >
-          <Icon name="fehler" size={16} className="text-fehler" />
-          <span>
-            Bitte prüfen Sie {anzahl} {anzahl === 1 ? "Angabe" : "Angaben"}.
-          </span>
-        </div>
-      ) : null}
-
-      <fieldset className="min-w-0">
-        <legend className={LABEL}>Worum geht es?</legend>
-        <div className="mt-2.5 flex flex-wrap gap-1.5 rounded-[27px] bg-sand p-[5px]">
-          {EINSTIEGE.map(([wert, text]) => (
-            <button
-              key={wert}
-              type="button"
-              aria-pressed={wert === einstieg}
-              onClick={() => wechsle(wert)}
-              className="min-h-11 flex-auto rounded-full px-3.5 text-[15px] font-semibold text-gedaempft aria-pressed:bg-white aria-pressed:text-aubergine aria-pressed:shadow-[0_1px_2px_#2A00511f]"
-            >
-              {text}
-            </button>
-          ))}
-        </div>
-      </fieldset>
-
+  const felder = (
+    <>
       {/* Honigtopf: für Menschen unsichtbar, Bots füllen ihn aus. */}
       <div aria-hidden="true" className="sr-only">
         <label htmlFor="f-website">Website</label>
@@ -559,6 +538,56 @@ export function Anfrage({ einstieg: start }: { einstieg: Einstieg }) {
           </p>
         ) : null}
       </div>
+    </>
+  );
+
+  return (
+    <form
+      ref={formular}
+      onSubmit={sende}
+      noValidate
+      aria-label="Frühen Zugang sichern"
+    >
+      {anzahl > 0 && !fuerMich ? (
+        <div
+          role="alert"
+          className="mb-5 flex items-center gap-2.5 rounded-xl border border-[#B3261E40] bg-[#FCEEEE] px-4 py-3.5 text-[15px] font-semibold text-[#8C1D18]"
+        >
+          <Icon name="fehler" size={16} className="text-fehler" />
+          <span>
+            Bitte prüfen Sie {anzahl} {anzahl === 1 ? "Angabe" : "Angaben"}.
+          </span>
+        </div>
+      ) : null}
+
+      <fieldset className="min-w-0">
+        <legend className={LABEL}>Worum geht es?</legend>
+        <div className="mt-2.5 flex flex-wrap gap-1.5 rounded-[27px] bg-sand p-[5px]">
+          {EINSTIEGE.map(([wert, text]) => (
+            <button
+              key={wert}
+              type="button"
+              aria-pressed={!fuerMich && wert === einstieg}
+              onClick={() => wechsle(wert)}
+              className={EINSTIEG_KNOPF}
+            >
+              {text}
+            </button>
+          ))}
+          {mitFuerMich ? (
+            <button
+              type="button"
+              aria-pressed={fuerMich}
+              onClick={() => setFuerMich(true)}
+              className={EINSTIEG_KNOPF}
+            >
+              Für mich selbst
+            </button>
+          ) : null}
+        </div>
+      </fieldset>
+
+      {fuerMich ? <FuerMich /> : felder}
     </form>
   );
 }

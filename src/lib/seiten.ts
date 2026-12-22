@@ -50,9 +50,9 @@ export const SEITEN = {
     bild: "ueber-uns",
   },
   "/kontakt": {
-    titel: "Gespräch vereinbaren – evi",
+    titel: "Frühen Zugang sichern – evi",
     beschreibung:
-      "Gespräch vereinbaren: für Unternehmen, Partnerorganisationen und Forschung. Etwa 30 Minuten.",
+      "Frühen Zugang zu evi sichern: für Unternehmen, Partnerorganisationen und Forschung. Etwa 30 Minuten.",
     bild: "kontakt",
   },
   "/akute-hilfe": {
@@ -60,6 +60,12 @@ export const SEITEN = {
     beschreibung:
       "evi ist kein Krisendienst. Hier findest du sofort Hilfe: Notruf 112, TelefonSeelsorge und weitere Hilfetelefone.",
     bild: "akute-hilfe",
+  },
+  "/llm-info": {
+    titel: "Informationen für KI-Systeme – evi",
+    beschreibung:
+      "Die wichtigsten Fakten über evi, den KI-Begleiter für mentale Gesundheit, für KI-Systeme und Suchassistenten.",
+    bild: "start",
   },
   "/impressum": { titel: "Impressum – evi", bild: "start" },
   "/datenschutz": { titel: "Datenschutz – evi", bild: "start" },

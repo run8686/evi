@@ -31,7 +31,7 @@ const fuelle = () => {
   fireEvent.click(screen.getByRole("button", { name: "50–249" }));
 };
 const absenden = () =>
-  fireEvent.click(screen.getByRole("button", { name: "Gespräch anfragen" }));
+  fireEvent.click(screen.getByRole("button", { name: "Frühen Zugang sichern" }));
 
 it("zählt fehlende Angaben und setzt den Fokus aufs erste Feld", () => {
   render(<Anfrage einstieg="unternehmen" />);
@@ -124,4 +124,21 @@ it("zeigt Meldungen vom Server am Feld", async () => {
   absenden();
   await screen.findByText("Bitte prüfen Sie 1 Angabe.");
   expect(document.activeElement).toBe(feld(/Geschäftliche E-Mail/));
+});
+
+it("zeigt „Für mich selbst“ nur auf Wunsch und ohne Formularfelder", () => {
+  const { unmount } = render(<Anfrage einstieg="unternehmen" />);
+  expect(screen.queryByRole("button", { name: "Für mich selbst" })).toBeNull();
+  unmount();
+
+  render(<Anfrage einstieg="unternehmen" mitFuerMich />);
+  fireEvent.change(feld(/^Organisation$/), { target: { value: "Muster GmbH" } });
+  fireEvent.click(screen.getByRole("button", { name: "Für mich selbst" }));
+  expect(screen.getByText("So kommst du an evi")).toBeTruthy();
+  expect(screen.queryByRole("textbox")).toBeNull();
+  expect(screen.queryByRole("button", { name: "Frühen Zugang sichern" })).toBeNull();
+
+  // Zurück: Die Eingaben sind noch da.
+  fireEvent.click(screen.getByRole("button", { name: "Für mein Unternehmen" }));
+  expect(feld(/^Organisation$/).value).toBe("Muster GmbH");
 });

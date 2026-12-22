@@ -109,10 +109,10 @@ export function Saeulen() {
           className="mt-6 flex items-end justify-center gap-4 lg:mt-auto"
         >
           <div className="h-60 overflow-hidden lg:h-80">
-            <Telefon bild="sortieren" className="[--tel:.42] lg:[--tel:.5]" />
+            <Telefon bild="sortieren" className="[--tel:.34] lg:[--tel:.5]" />
           </div>
           <div className="h-[270px] overflow-hidden lg:h-[360px]">
-            <Telefon bild="sprechen" className="[--tel:.44] lg:[--tel:.52]" />
+            <Telefon bild="sprechen" className="[--tel:.38] lg:[--tel:.52]" />
           </div>
         </div>
       </Kachel>
@@ -121,7 +121,7 @@ export function Saeulen() {
         nummer={2}
         kopf="Der Weg zur passenden Hilfe"
         titel="Angebote, die zu dir passen."
-        text="evi kennt die Angebote, die es für dich gibt – von deinem Arbeitgeber, deiner Hochschule, deiner Krankenkasse und vor Ort – und schlägt dir vor, was zu dem passt, was dich gerade belastet. Wenn du lieber mit einem Menschen sprichst, vermittelt dir evi ein Gespräch mit den evi Guides. Beim nächsten Gespräch fragt evi nach, wie es war."
+        text="evi schlägt dir Angebote vor, die zu deiner Situation passen – von Arbeitgeber, Hochschule, Krankenkasse oder vor Ort. Oder du sprichst mit einem Menschen: den evi Guides."
         href="/so-funktioniert-evi#kapitel-04"
         linkText="Mehr: Der Weg zur passenden Hilfe"
         className="lg:col-span-3 lg:min-h-[640px]"
@@ -295,7 +295,7 @@ export function Grundsaetze() {
           aria-hidden="true"
           className="mt-5 h-[250px] overflow-hidden lg:mt-auto lg:pt-5"
         >
-          <div className="-mt-[70px]">
+          <div className="-mt-[48px]">
             <Telefon bild="krise" className="[--tel:.5]" />
           </div>
         </div>

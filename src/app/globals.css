@@ -179,14 +179,23 @@
       0 0 28px #2a0051b3,
       0 0 56px #2a005199;
   }
-  .schein .textlink {
-    text-shadow:
-      0 0 3px #2a0051,
-      0 0 10px #2a0051cc,
-      0 0 28px #2a0051cc;
-  }
-  .schein .textlink svg {
+  .schein a:not(.btn) svg,
+  .schein button svg {
     filter: drop-shadow(0 0 2px #2a0051) drop-shadow(0 0 6px #2a0051);
+  }
+
+  /* Helle Karten und das Telefon im Seitenkopf brauchen keinen Schein. */
+  .schein .hell,
+  .schein .telefon-rahmen {
+    text-shadow: none;
+  }
+
+  /* Überschrift im Verlauf der evi-Farben von Lila nach Rosa. */
+  .evi-farben {
+    background: linear-gradient(90deg, #5b4bd6, #8a46c8 50%, #c73e86);
+    background-clip: text;
+    color: transparent;
+    padding-bottom: 0.08em;
   }
 
   .akkordeon summary {
@@ -208,7 +217,10 @@
     transform: scaleY(0);
   }
 
-  /* Telefon: gezeichnet in 360 × 760, je Einsatzort über --tel verkleinert. */
+  /*
+   * Telefon: gezeichnet in 408 × 862 (Bildschirm 390 × 844 plus Rahmen),
+   * auf 360 × 760 gebracht und je Einsatzort über --tel verkleinert.
+   */
   .telefon-rahmen {
     position: relative;
     flex: none;
@@ -217,8 +229,29 @@
     margin-inline: auto;
   }
   .telefon-rahmen > * {
-    transform: scale(var(--tel));
+    transform: scale(calc(var(--tel) * 360 / 408));
     transform-origin: top left;
+  }
+
+  /* Hauptknopf und Anruf-Hintergrund der App. */
+  .app-knopf {
+    background:
+      radial-gradient(ellipse 70% 90% at 50% 50%, #2a015042, #2a015000 80%),
+      url("/bilder/app-verlauf.jpg") center / cover;
+    color: #ffffff;
+    box-shadow:
+      0 10px 28px #de48aa6b,
+      0 3px 10px #ff7a4547;
+  }
+  .app-anruf {
+    background:
+      linear-gradient(
+        180deg,
+        #f9f8f459 0,
+        #f9f8f4cc 170px,
+        #f9f8f4 300px
+      ),
+      url("/bilder/app-verlauf.jpg") center top / cover no-repeat;
   }
 
   .chips {
@@ -226,13 +259,6 @@
   }
   .chips::-webkit-scrollbar {
     display: none;
-  }
-
-  .schleier {
-    background: linear-gradient(180deg, #2a005170 0%, #2a00516b 100%);
-  }
-  .schleier-warm {
-    background: linear-gradient(180deg, #2a005185 0%, #2a005180 100%);
   }
 
   .feld {
@@ -282,22 +308,6 @@
     }
     .sektion {
       padding: 128px 60px;
-    }
-    .schleier {
-      background: linear-gradient(
-        90deg,
-        rgb(42 0 81 / 0.52) 0%,
-        rgb(42 0 81 / 0.42) 55%,
-        rgb(42 0 81 / 0.16) 100%
-      );
-    }
-    .schleier-warm {
-      background: linear-gradient(
-        90deg,
-        rgb(42 0 81 / 0.6) 0%,
-        rgb(42 0 81 / 0.48) 55%,
-        rgb(42 0 81 / 0.2) 100%
-      );
     }
   }
   @media (width >= 80rem) {
@@ -354,6 +364,32 @@
   }
 }
 
+@keyframes funkeln {
+  0%,
+  100% {
+    opacity: 0.15;
+    transform: scale(0.6);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15) rotate(20deg);
+  }
+}
+/* Fliegt nur im ersten Achtel der Dauer, der Rest ist Pause. */
+@keyframes schnuppe {
+  0% {
+    opacity: 0;
+    transform: rotate(-28deg) translateX(0);
+  }
+  3% {
+    opacity: 1;
+  }
+  12%,
+  100% {
+    opacity: 0;
+    transform: rotate(-28deg) translateX(-320px);
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

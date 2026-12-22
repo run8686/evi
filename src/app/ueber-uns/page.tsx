@@ -31,7 +31,7 @@ const TEAM = [
 export default function UeberUnsSeite() {
   return (
     <>
-      <BildKopf bild="dunkel">
+      <BildKopf bild="dunkel" danach="weiss">
         <span className="dachzeile text-white/85">Über evi</span>
         <h1 id="seite-titel" className="h1 mt-4 max-w-[900px]">
           Warum wir evi bauen.
@@ -84,7 +84,11 @@ export default function UeberUnsSeite() {
         </p>
       </Abschnitt>
 
-      <Abschnitt titelId="arbeit-titel">
+      <Abschnitt
+        titelId="arbeit-titel"
+        flaeche="verlauf"
+        wellen={{ oben: "sand" }}
+      >
         <h2 id="arbeit-titel" className="h2">
           Wie wir arbeiten
         </h2>
@@ -123,7 +127,7 @@ export default function UeberUnsSeite() {
         </p>
         <div className="mt-8 flex flex-col items-center justify-center gap-x-7 gap-y-4 md:flex-row">
           <KnopfLink href="/kontakt" art="w">
-            Gespräch vereinbaren
+            Frühen Zugang sichern
           </KnopfLink>
           <TextLink
             href={`mailto:${SUPPORT_EMAIL}`}

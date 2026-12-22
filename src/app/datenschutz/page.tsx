@@ -70,7 +70,7 @@ const KAPITEL: readonly { titel: string; inhalt: ReactNode }[] = [
     ),
   },
   {
-    titel: "Anfrageformular „Gespräch vereinbaren“",
+    titel: "Anfrageformular „Frühen Zugang sichern“",
     inhalt: (
       <>
         <p>

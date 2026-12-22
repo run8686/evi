@@ -4,6 +4,8 @@ import Link from "next/link";
 import { FuerWen } from "@/components/start/fuer-wen";
 import { Grundsaetze, Saeulen } from "@/components/start/kacheln";
 import { Situationen } from "@/components/start/situationen";
+import { Sterne } from "@/components/start/sterne";
+import { WeiterPfeil } from "@/components/start/weiter-pfeil";
 import {
   Abschnitt,
   FragenAbschnitt,
@@ -84,66 +86,71 @@ const FRAGEN: readonly Frage[] = [
   },
 ];
 
+/** Liegt unter der Kopfzeile, die ganz oben auf der Seite durchsichtig ist. */
 function Einstieg() {
   return (
     <section
       aria-label="Einstieg"
-      className="dunkel schein relative isolate flex min-h-[clamp(680px,calc(100svh-66px),780px)] flex-col justify-end overflow-hidden bg-aubergine px-5 pt-14 pb-9 text-white md:px-10 lg:min-h-[clamp(620px,calc(100svh-81px),860px)] lg:px-[60px] lg:pb-14"
+      className="dunkel schein relative isolate flex -mt-[65px] min-h-[clamp(745px,100svh,845px)] flex-col overflow-hidden bg-[#2b2268] px-5 pt-[140px] text-white md:px-10 lg:-mt-[81px] lg:min-h-[clamp(700px,100svh,940px)] lg:px-[60px] lg:pt-[clamp(150px,23svh,230px)]"
     >
-      {/* Auf dem Handy höher angesetzt, damit die Eule über dem Titel bleibt. */}
-      <div className="absolute inset-0 -top-[17%] -z-20 md:top-0">
+      {/*
+       * Der Text steht im Himmel. Auf dem Handy füllt das Bild nur den unteren
+       * Teil und läuft nach oben in die Himmelsfarbe aus, sonst bliebe von den
+       * Wellen nur ein schmaler Ausschnitt.
+       */}
+      <div className="absolute inset-x-0 bottom-0 -z-20 h-[68%] max-md:[mask-image:linear-gradient(180deg,transparent,#000_30%)] md:h-full">
         <Image
-          src="/bilder/hero-vorhang.webp"
+          src="/bilder/hero-wellen.webp"
           alt=""
           fill
           preload
-          sizes="(width >= 48rem) 100vw, 480vw"
-          className="object-cover object-[51%_40%] md:object-[center_40%]"
+          // Schon klein (290 KB): Erneutes Komprimieren würde es nur unschärfer machen.
+          unoptimized
+          className="object-cover object-bottom"
         />
       </div>
-      <div className="mx-auto w-full max-w-[880px] md:text-center">
-        <h1 className="h1">Bevor es zu spät ist.</h1>
-        <p className="vorspann mx-auto mt-4 max-w-[860px] text-balance">
-          Deine Anlaufstelle für mentale Belastungen. Entwickelt mit
-          Psychotherapeut:innen. Du schreibst oder sprichst. evi ist da für dich
-          und zeigt dir bei Bedarf den nächsten Schritt.
+      <Sterne />
+      {/* Weicher Übergang in den hellen Abschnitt darunter. */}
+      <div className="absolute inset-x-0 bottom-0 -z-10 h-24 bg-[linear-gradient(180deg,transparent,var(--color-creme))]" />
+      <div className="mx-auto w-full max-w-[1160px] md:text-center">
+        <h1 className="h1">Da ist mehr, als du gerade siehst.</h1>
+        <p className="vorspann mx-auto mt-4 max-w-[860px]">
+          <span className="block text-balance">
+            Auch wenn es sich heute nicht so anfühlt.
+          </span>{" "}
+          <span className="block text-balance">
+            Du musst den Weg nicht mehr allein finden.
+          </span>
         </p>
-        <div className="mt-7 flex flex-col items-center justify-center gap-x-7 gap-y-3 md:flex-row">
-          <KnopfLink href="#situationen" art="w">
-            evi kennenlernen
+        <div className="mt-7 flex justify-center">
+          <KnopfLink href="/kontakt#anfrage" art="w">
+            Frühen Zugang sichern
           </KnopfLink>
-          <TextLink href="#organisationen" className="text-white">
-            Für Unternehmen und Partner
-          </TextLink>
         </div>
       </div>
+      <WeiterPfeil ziel="kennenlernen" />
     </section>
   );
 }
 
-function Zugang() {
+function Leitsatz() {
   return (
     <section
-      aria-label="Zugang zu evi"
-      className="border-b border-linie bg-white px-5 py-6 md:px-10 lg:px-[60px] lg:py-5"
+      id="kennenlernen"
+      aria-label="Was evi ist"
+      className="bg-creme px-5 py-20 md:px-10 lg:px-[60px] lg:py-32"
     >
-      <div className="mx-auto flex max-w-[1200px] flex-col gap-x-7 gap-y-2 xl:flex-row xl:items-center xl:justify-between">
-        <p className="leading-normal">
-          evi kommt über Arbeitgeber, Hochschulen und Partnerorganisationen zu
-          den Menschen. Gerade führen wir evi mit ersten Organisationen ein.
-        </p>
-        <div className="flex flex-none flex-col gap-x-6 md:flex-row">
-          <TextLink href="/unternehmen" className="text-[15px]">
-            Für Unternehmen
-          </TextLink>
-          <TextLink href="/partner" className="text-[15px]">
-            Für Partner
-          </TextLink>
-          <TextLink href="#faq-zugang" className="text-[15px]">
-            Wie komme ich an evi?
-          </TextLink>
-        </div>
-      </div>
+      <p className="mx-auto max-w-[900px] text-center font-titel text-[26px] leading-[1.35] font-medium tracking-[-.02em] md:text-[34px] lg:text-[40px]">
+        <span className="evi-farben block text-balance">
+          Deine Anlaufstelle für mentale Belastungen.
+        </span>{" "}
+        <span className="block text-balance">
+          Entwickelt mit Psychotherapeut:innen.
+        </span>{" "}
+        <span className="block text-balance">
+          Für dich jederzeit verfügbar.
+        </span>
+      </p>
     </section>
   );
 }
@@ -171,7 +178,7 @@ export default function StartSeite() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(ORGANISATION) }}
       />
       <Einstieg />
-      <Zugang />
+      <Leitsatz />
       <Situationen />
 
       <Abschnitt id="prinzipien" titelId="zweck-titel">
@@ -234,7 +241,7 @@ export default function StartSeite() {
         titelId="abschluss-titel"
         flaeche="aubergine"
         breite="max-w-[820px]"
-        bild="/bilder/hintergrund-warm.jpg"
+        bild="/bilder/hintergrund-warm.webp"
         className="py-[72px] lg:py-28"
       >
         <h2 id="abschluss-titel" className="h2 lg:text-center">
@@ -245,7 +252,7 @@ export default function StartSeite() {
         </p>
         <div className="mt-8 flex flex-col items-center justify-center gap-x-7 gap-y-4 md:flex-row md:flex-wrap lg:justify-center">
           <KnopfLink href="/kontakt" art="w">
-            Gespräch vereinbaren
+            Frühen Zugang sichern
           </KnopfLink>
           <TextLink
             href={`mailto:${SUPPORT_EMAIL}`}

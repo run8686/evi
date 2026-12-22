@@ -1,5 +1,5 @@
 /**
- * Felder, Auswahllisten und Prüfregeln des Formulars „Gespräch vereinbaren“.
+ * Felder, Auswahllisten und Prüfregeln des Formulars „Frühen Zugang sichern“.
  *
  * Browser und Server prüfen mit derselben Funktion. Die Listen müssen zu den
  * check-Bedingungen der Tabelle public.anfragen passen.

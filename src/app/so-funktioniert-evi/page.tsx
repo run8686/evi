@@ -101,6 +101,8 @@ export default function ProduktSeite() {
       <Abschnitt
         id="vergleich"
         titelId="vergleich-titel"
+        flaeche="verlauf"
+        wellen={{ oben: "creme", unten: "sand" }}
         breite="max-w-[1000px]"
       >
         <h2 id="vergleich-titel" className="h2">
@@ -110,7 +112,7 @@ export default function ProduktSeite() {
           {VERGLEICH.map(({ titel, punkte, evi }) => (
             <div
               key={titel}
-              className={`karte p-6 lg:p-8 ${evi ? "" : "bg-transparent"}`}
+              className={`karte p-6 lg:p-8 ${evi ? "shadow-[0_24px_50px_-28px_#5b4bd680]" : "bg-white/55"}`}
             >
               <h3 className={`h3 ${evi ? "text-aubergine" : ""}`}>{titel}</h3>
               <ul className="mt-4">
@@ -150,7 +152,7 @@ export default function ProduktSeite() {
         <div className="mt-8 flex flex-col items-center justify-center gap-x-7 gap-y-4 md:flex-row md:flex-wrap">
           <LinkKopieren />
           <TextLink href="/kontakt">
-            Für Organisationen: Gespräch vereinbaren
+            Für Organisationen: Frühen Zugang sichern
           </TextLink>
         </div>
       </Abschnitt>

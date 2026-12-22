@@ -69,19 +69,21 @@ export function Fusszeile() {
                 Forschung und Evaluation
               </a>
             </li>
-            <Eintrag href="/kontakt">Gespräch vereinbaren</Eintrag>
+            <Eintrag href="/kontakt">Frühen Zugang sichern</Eintrag>
           </Spalte>
           <Spalte titel="Kontakt">
             <li>
-              <a href={`mailto:${SUPPORT_EMAIL}`} className={LINK}>
+              <a
+                href={`mailto:${SUPPORT_EMAIL}`}
+                className="inline-flex min-h-8 items-center hover:underline hover:underline-offset-4"
+              >
                 {SUPPORT_EMAIL}
               </a>
             </li>
-            <li>
-              <span className={`${EINTRAG} text-white/85`}>{COMPANY.street}</span>
-            </li>
-            <li>
-              <span className={`${EINTRAG} text-white/85`}>{COMPANY.city}</span>
+            <li className="leading-normal text-white/85">
+              {COMPANY.street}
+              <br />
+              {COMPANY.city}
             </li>
           </Spalte>
           <Spalte titel="Hilfe">
@@ -130,6 +132,9 @@ export function Fusszeile() {
           </Link>
           <Link href="/datenschutz" className={LINK}>
             Datenschutz
+          </Link>
+          <Link href="/llm-info" className={LINK}>
+            Infos für KI-Systeme
           </Link>
         </div>
       </div>

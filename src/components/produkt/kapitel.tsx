@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 
 import type { TelefonBild } from "@/components/telefon/gespraeche";
 import { Telefon } from "@/components/telefon/telefon";
+import { Icon } from "@/components/ui/icons";
 import { beobachteHalbSichtbar } from "@/lib/hooks/use-sichtbar";
 
 const KAPITEL: readonly {
@@ -38,7 +39,7 @@ const KAPITEL: readonly {
     bild: "hilfe",
     name: "Hilfe finden",
     titel: "Wenn du mehr brauchst, zeigt evi dir den Weg.",
-    text: "Beratung über deinen Arbeitgeber, Betriebsarzt, Hausarztpraxis, psychotherapeutische Sprechstunde: evi hilft dir herauszufinden, was passt, erklärt dir, wie der erste Schritt geht, und hilft dir, das Gespräch vorzubereiten. Bieten dein Arbeitgeber, deine Hochschule oder deine Krankenkasse eigene Programme an, zeigt dir evi, wofür sie da sind, und schlägt dir vor, was zu dir passt. Wenn du lieber mit einem Menschen sprichst, vermittelt dir evi ein Gespräch mit den evi Guides. Beim nächsten Gespräch fragt evi nach, wie es war – und sucht mit dir einen anderen Weg, wenn es nicht gepasst hat.",
+    text: "evi hilft dir herauszufinden, was passt – vom Angebot deines Arbeitgebers bis zur psychotherapeutischen Sprechstunde – und bereitet mit dir den ersten Schritt vor. Lieber mit einem Menschen sprechen? evi vermittelt dir ein Gespräch mit den evi Guides.",
     hinweis: "Beispielansicht",
   },
   {
@@ -77,7 +78,7 @@ export function Kapitel() {
   return (
     <section
       aria-label="So arbeitet evi"
-      className="bg-creme lg:px-[60px] lg:pt-10 lg:pb-20"
+      className="bg-[linear-gradient(180deg,var(--color-creme)_0%,#e9e5fc_14%,#f4e3f5_42%,#fde6ea_64%,#e9e5fc_86%,var(--color-creme)_100%)] lg:px-[60px] lg:pt-10 lg:pb-20"
     >
       <div className="mx-auto max-w-[1240px] lg:grid lg:grid-cols-[minmax(0,1fr)_320px_150px] lg:gap-10 xl:grid-cols-[minmax(0,1fr)_320px_200px] xl:gap-[72px]">
         <div>
@@ -88,7 +89,7 @@ export function Kapitel() {
               ref={(el) => {
                 artikel.current[i] = el;
               }}
-              className={`px-5 py-16 md:px-10 lg:flex lg:min-h-[680px] lg:flex-col lg:justify-center lg:bg-transparent lg:p-0 lg:transition-opacity lg:duration-[250ms] ${i % 2 ? "bg-sand" : ""} ${i === aktiv ? "" : "lg:opacity-80"}`}
+              className={`relative px-5 py-16 md:px-10 lg:flex lg:min-h-[680px] lg:flex-col lg:justify-center lg:bg-transparent lg:p-0 lg:transition-opacity lg:duration-[250ms] ${i % 2 ? "bg-white/55" : ""} ${i === aktiv ? "" : "lg:opacity-80"}`}
             >
               <span className="dachzeile">
                 {nummer(i)} · {name}
@@ -101,6 +102,23 @@ export function Kapitel() {
                   {hinweis}
                 </p>
               </div>
+              {i < KAPITEL.length - 1 ? (
+                // Linie und Pfeil zeigen, dass darunter noch ein Kapitel folgt.
+                <button
+                  type="button"
+                  onClick={() => springe(i + 1)}
+                  className="mx-auto mt-10 flex min-h-11 flex-col items-center gap-2 text-sm font-semibold text-aubergine lg:absolute lg:bottom-0 lg:left-0 lg:mx-0 lg:mt-0 lg:items-start"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="h-12 w-[2px] rounded-full bg-[linear-gradient(180deg,#5b4bd600,#8a46c8)] lg:ml-2"
+                  />
+                  <span className="flex items-center gap-2">
+                    <Icon name="pfeil" className="rotate-90" />
+                    Weiter: {KAPITEL[i + 1].name}
+                  </span>
+                </button>
+              ) : null}
             </article>
           ))}
         </div>

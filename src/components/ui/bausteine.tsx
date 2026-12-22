@@ -3,12 +3,15 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 
 import { Icon, PlusMinus, type IconName } from "./icons";
+import { Wellen, type Wellenfarbe } from "./wellen";
 
 const FLAECHEN = {
   creme: "bg-creme",
   weiss: "bg-white",
   sand: "bg-sand",
   lavendel: "bg-lavendel",
+  verlauf:
+    "bg-[linear-gradient(135deg,#e6e1fc_0%,#f3e2f6_50%,#fde4e9_100%)]",
   aubergine: "dunkel bg-aubergine text-white",
 } as const;
 
@@ -19,6 +22,7 @@ export function Abschnitt({
   flaeche = "creme",
   bild,
   breite = "max-w-[1200px]",
+  wellen,
   className = "",
   children,
 }: {
@@ -28,6 +32,8 @@ export function Abschnitt({
   /** Farbbild hinter dem Inhalt, läuft unten in Aubergine aus. */
   bild?: string;
   breite?: string;
+  /** Wellen am oberen und unteren Rand, jeweils in der Farbe des Nachbarn. */
+  wellen?: { oben?: Wellenfarbe; unten?: Wellenfarbe };
   className?: string;
   children: ReactNode;
 }) {
@@ -35,17 +41,25 @@ export function Abschnitt({
     <section
       id={id}
       aria-labelledby={titelId}
-      className={`sektion ${bild ? "isolate overflow-hidden" : ""} ${FLAECHEN[flaeche]} ${className}`}
+      className={`sektion ${bild || wellen ? "isolate overflow-hidden" : ""} ${FLAECHEN[flaeche]} ${className}`}
     >
       {bild ? (
         <>
-          <Image src={bild} alt="" fill sizes="100vw" className="-z-20 object-cover" />
+          <Image
+            src={bild}
+            alt=""
+            fill
+            unoptimized
+            className="-z-20 object-cover"
+          />
           <div
             aria-hidden="true"
             className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,#2a005152_0%,#2a005180_60%,#2a0051_100%)]"
           />
         </>
       ) : null}
+      {wellen?.oben ? <Wellen farbe={wellen.oben} oben /> : null}
+      {wellen?.unten ? <Wellen farbe={wellen.unten} /> : null}
       <div className={`mx-auto ${breite}`}>{children}</div>
     </section>
   );
@@ -112,35 +126,49 @@ export function TextLink({
 }
 
 const BILDER = {
-  warm: { src: "/bilder/hintergrund-warm.jpg", schleier: "schleier-warm" },
-  dunkel: { src: "/bilder/hintergrund-dunkel.jpg", schleier: "schleier" },
+  warm: "/bilder/hintergrund-warm.webp",
+  dunkel: "/bilder/hintergrund-dunkel.jpg",
 } as const;
 
-/** Seitenkopf mit Hintergrundbild und Aubergine-Schleier, Schrift weiß. */
+/** Seitenkopf mit Hintergrundbild, weißer Schrift und Wellen am unteren Rand. */
 export function BildKopf({
   bild,
+  danach = "creme",
   className = "py-14 pb-16 lg:py-28",
   children,
 }: {
   bild: keyof typeof BILDER;
+  /** Fläche des folgenden Abschnitts, in die die Wellen auslaufen. */
+  danach?: Wellenfarbe;
   className?: string;
   children: ReactNode;
 }) {
-  const { src, schleier } = BILDER[bild];
   return (
     <section
       aria-labelledby="seite-titel"
-      className={`dunkel relative isolate overflow-hidden bg-aubergine px-5 text-white md:px-10 lg:px-[60px] ${className}`}
+      className={`dunkel schein relative isolate overflow-hidden bg-aubergine px-5 text-white md:px-10 lg:px-[60px] ${className}`}
     >
-      <Image
-        src={src}
-        alt=""
-        fill
-        preload
-        sizes="100vw"
-        className="-z-20 object-cover"
-      />
-      <div aria-hidden="true" className={`absolute inset-0 -z-10 ${schleier}`} />
+      <picture>
+        {/* Auf dem Handy ist der Kopf hochkant: Die gedrehte Fassung zeigt
+            viel mehr vom Bild und wird weniger vergrößert. */}
+        {bild === "warm" ? (
+          <source
+            media="(width < 48rem)"
+            srcSet="/bilder/hintergrund-warm-hoch.jpg"
+          />
+        ) : null}
+        <Image
+          src={BILDER[bild]}
+          alt=""
+          fill
+          loading="eager"
+          fetchPriority="high"
+          // Als Datei ausliefern: Erneutes Komprimieren würde die Körnung verfälschen.
+          unoptimized
+          className="-z-20 object-cover"
+        />
+      </picture>
+      <Wellen farbe={danach} />
       <div className="mx-auto max-w-[1200px]">{children}</div>
     </section>
   );
