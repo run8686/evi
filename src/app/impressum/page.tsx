@@ -1,61 +1,50 @@
-import type { Metadata } from "next";
+import type { ReactNode } from "react";
 
-import {
-  PageShell,
-  PendingNotice,
-  Prose,
-} from "@/components/layout/page-shell";
+import { Abschnitt, BildKopf } from "@/components/ui/bausteine";
+import { COMPANY, SUPPORT_EMAIL } from "@/lib/constants";
+import { seitenMetadaten } from "@/lib/seiten";
 
-export const metadata: Metadata = {
-  title: "Impressum",
-  description: "Angaben gemäß § 5 DDG.",
-  robots: { index: false, follow: true },
-};
+export const metadata = seitenMetadaten("/impressum");
 
-/**
- * An Impressum requires real, legally binding details: the operating entity,
- * its address, who represents it, the register entry and a VAT ID. None of
- * that can be filled in from the outside — inventing it would produce a false
- * legal record — so the structure is here and the values are not.
- */
-export default function ImpressumPage() {
+function Eintrag({ titel, children }: { titel: string; children: ReactNode }) {
   return (
-    <PageShell title="Impressum">
-      <PendingNotice>
-        <strong className="font-semibold text-text-primary">
-          Diese Angaben werden vor dem öffentlichen Start ergänzt.
-        </strong>{" "}
-        Die Pflichtangaben müssen mit den tatsächlichen Unternehmensdaten
-        gefüllt werden und dürfen nicht geschätzt werden.
-      </PendingNotice>
+    <div className="border-t border-linie-stark py-5">
+      <h2 className="h3">{titel}</h2>
+      <p className="mt-1.5 text-[17px] leading-[1.6]">{children}</p>
+    </div>
+  );
+}
 
-      <Prose heading="Angaben gemäß § 5 DDG">
-        <p>
-          Zu ergänzen: Name und Rechtsform des Anbieters, Anschrift,
-          Vertretungsberechtigte, Registergericht und Registernummer sowie —
-          falls vorhanden — die Umsatzsteuer-Identifikationsnummer gemäß § 27a
-          UStG.
-        </p>
-      </Prose>
-
-      <Prose heading="Kontakt">
-        <p>Zu ergänzen: E-Mail-Adresse und Telefonnummer für Rückfragen.</p>
-      </Prose>
-
-      <Prose heading="Verantwortlich für den Inhalt">
-        <p>
-          Zu ergänzen: verantwortliche Person nach § 18 Abs. 2 MStV mit
-          Anschrift.
-        </p>
-      </Prose>
-
-      <Prose heading="Hinweis">
-        <p>
-          Evi ist ein Angebot zur Orientierung und ersetzt keine
-          Psychotherapie, keine medizinische Behandlung und keinen Krisendienst.
-          Evi stellt keine Diagnosen.
-        </p>
-      </Prose>
-    </PageShell>
+export default function ImpressumSeite() {
+  return (
+    <>
+      <BildKopf bild="dunkel" className="py-14 lg:py-24">
+        <h1 id="seite-titel" className="h1">
+          Impressum
+        </h1>
+      </BildKopf>
+      <Abschnitt breite="max-w-[760px]" className="pt-10 lg:pt-16">
+        <div className="border-b border-linie-stark">
+          <Eintrag titel="Anbieter">
+            {COMPANY.legalName}
+            <br />
+            {COMPANY.street}
+            <br />
+            {COMPANY.city}
+          </Eintrag>
+          <Eintrag titel="Kontakt">
+            <a
+              href={`mailto:${SUPPORT_EMAIL}`}
+              className="link inline-flex min-h-11 items-center"
+            >
+              {SUPPORT_EMAIL}
+            </a>
+          </Eintrag>
+          <Eintrag titel="Vertreten durch">
+            die Geschäftsführer {COMPANY.geschaeftsfuehrer.join(" und ")}
+          </Eintrag>
+        </div>
+      </Abschnitt>
+    </>
   );
 }

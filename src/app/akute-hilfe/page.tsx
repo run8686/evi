@@ -1,116 +1,199 @@
-import type { Metadata } from "next";
+import type { ReactNode } from "react";
 
-import { PageShell, Prose } from "@/components/layout/page-shell";
-import { ACUTE_HELP_RESOURCES } from "@/lib/constants";
+import { Abschnitt } from "@/components/ui/bausteine";
+import { Icon } from "@/components/ui/icons";
+import { seitenMetadaten } from "@/lib/seiten";
 
-export const metadata: Metadata = {
-  title: "Akute Hilfe",
-  description:
-    "Evi ist kein Krisendienst. Hier findest du Hinweise, wohin du dich wenden kannst, wenn du akut Unterstützung brauchst.",
-  robots: { index: true, follow: true },
-};
+export const metadata = seitenMetadaten("/akute-hilfe");
 
-/**
- * Crisis guidance.
- *
- * The specific services in ACUTE_HELP_RESOURCES are intentionally empty until
- * a human has verified them: a wrong number on this page is worse than no
- * number. The guidance below is deliberately generic — it names types of help
- * that exist everywhere rather than inventing a hotline.
- */
-export default function AkuteHilfePage() {
+function Nummer({
+  nummer,
+  zusatz,
+  notruf = false,
+}: {
+  nummer: string;
+  zusatz?: string;
+  notruf?: boolean;
+}) {
   return (
-    <PageShell
-      title="Akute Hilfe"
-      intro="Evi ist kein Krisendienst und keine Notfallversorgung. Wenn du gerade dringend Unterstützung brauchst, findest du sie hier schneller als bei uns."
+    <a
+      href={`tel:${nummer.replace(/\D/g, "")}`}
+      className={`btn flex min-h-14 w-full justify-between rounded-2xl px-[22px] font-bold ${notruf ? "btn-w text-[22px]" : "btn-o bg-white text-left text-[19px]"}`}
     >
-      <div className="rounded-2xl border border-periwinkle-200 bg-periwinkle-50 p-6">
-        <h2 className="text-lg font-bold text-text-primary">
-          Wenn es gerade dringend ist
-        </h2>
-        <p className="mt-3 leading-relaxed text-text-primary">
-          Wenn du in unmittelbarer Gefahr bist oder daran denkst, dir das Leben
-          zu nehmen: Wende dich bitte sofort an den Notruf oder an die nächste
-          Notaufnahme. Dort ist rund um die Uhr jemand erreichbar.
-        </p>
-        <p className="mt-3 leading-relaxed text-text-tertiary">
-          Du musst das nicht allein aushalten und nicht erst begründen, ob es
-          „schlimm genug“ ist.
-        </p>
-      </div>
+      <span>
+        {notruf ? `Notruf ${nummer}` : nummer}
+        {zusatz ? ` · ${zusatz}` : null}
+      </span>
+      <Icon name="telefon" size={22} strich={1.8} />
+    </a>
+  );
+}
 
-      {ACUTE_HELP_RESOURCES.length > 0 ? (
-        <Prose heading="Anlaufstellen">
-          <ul className="space-y-4">
-            {ACUTE_HELP_RESOURCES.map((resource) => (
-              <li key={resource.name} className="ml-0 list-none">
-                <div className="rounded-2xl border border-border bg-surface p-5">
-                  <h3 className="font-bold text-text-primary">{resource.name}</h3>
-                  <p className="mt-1 text-[0.95rem]">{resource.description}</p>
-                  {resource.availability ? (
-                    <p className="mt-1 text-sm text-text-secondary">
-                      {resource.availability}
-                    </p>
-                  ) : null}
-                  {resource.phone ? (
-                    <a
-                      href={`tel:${resource.phone.replace(/\s/g, "")}`}
-                      className="mt-3 inline-flex min-h-11 items-center font-semibold text-text-primary"
-                    >
-                      {resource.phone}
-                    </a>
-                  ) : null}
-                  {resource.href ? (
-                    <a
-                      href={resource.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="mt-2 block"
-                    >
-                      Zur Website
-                    </a>
-                  ) : null}
-                </div>
-              </li>
-            ))}
-          </ul>
-        </Prose>
+function Dienst({
+  titel,
+  text,
+  nummern,
+  children,
+}: {
+  titel: string;
+  text: string;
+  nummern?: readonly { nummer: string; zusatz?: string }[];
+  children?: ReactNode;
+}) {
+  return (
+    <div className="karte px-5 py-6 lg:p-8">
+      <h3 className="h3">{titel}</h3>
+      <p className="mt-2 text-[17px] leading-[1.55] text-gedaempft">{text}</p>
+      {nummern ? (
+        <div className="mt-5 grid gap-2.5">
+          {nummern.map((n) => (
+            <Nummer key={n.nummer} {...n} />
+          ))}
+        </div>
       ) : null}
+      {children}
+    </div>
+  );
+}
 
-      <Prose heading="Wenn es nicht akut, aber belastend ist">
-        <p>
-          Auch unterhalb einer Krise gibt es Stellen, die weiterhelfen können.
-          Welche davon passt, hängt von deiner Situation ab:
+export default function AkuteHilfeSeite() {
+  return (
+    <>
+      <Abschnitt className="pt-12 pb-8 lg:pt-24 lg:pb-12">
+        <h1 className="h1">Akute Hilfe</h1>
+        <p className="vorspann mt-5 max-w-[720px]">
+          evi ist kein Krisendienst. Wenn du gerade in Gefahr bist oder daran
+          denkst, dir etwas anzutun, wende dich bitte sofort an einen dieser
+          Dienste. Du musst das nicht allein schaffen.
         </p>
-        <ul className="space-y-1.5">
-          <li>
-            <strong>Hausärztliche Praxis</strong> — oft der einfachste erste
-            Schritt, auch um weiterverwiesen zu werden.
-          </li>
-          <li>
-            <strong>Psychotherapeutische Praxen</strong> — für eine fachliche
-            Einschätzung und mögliche Behandlung.
-          </li>
-          <li>
-            <strong>Beratungsstellen vor Ort</strong> — viele Städte,
-            Hochschulen und Träger bieten kostenlose Beratung an.
-          </li>
-          <li>
-            <strong>Menschen in deinem Umfeld</strong> — jemandem zu sagen, wie
-            es dir geht, ist bereits ein Schritt.
-          </li>
-        </ul>
-      </Prose>
+      </Abschnitt>
 
-      <Prose heading="Was Evi hier nicht leisten kann">
-        <p>
-          Evi ist als digitaler Begleiter für Orientierung gedacht — nicht als
-          Notfallhilfe. Evi ersetzt keine Psychotherapie und keine medizinische
-          Behandlung, stellt keine Diagnose und kann nicht garantieren, dass
-          eine akute Situation erkannt wird. Es gibt auch keine Zusage, dass ein
-          Mensch mitliest oder sich bei dir meldet.
+      <Abschnitt
+        breite="max-w-[1000px]"
+        className="pt-2 pb-14 lg:pt-4 lg:pb-20"
+      >
+        <div className="dunkel rounded-karte bg-aubergine px-5 py-6 text-white lg:p-9">
+          <h2 className="h2 text-[28px] lg:text-4xl">
+            Bei unmittelbarer Gefahr: Notruf 112
+          </h2>
+          <div className="mt-5 max-w-[420px]">
+            <Nummer nummer="112" notruf />
+          </div>
+        </div>
+        <div className="mt-5 grid gap-5 md:grid-cols-2">
+          <Dienst
+            titel="TelefonSeelsorge"
+            text="Kostenlos, anonym, rund um die Uhr."
+            nummern={[
+              { nummer: "0800 111 0 111" },
+              { nummer: "0800 111 0 222" },
+              { nummer: "116 123" },
+            ]}
+          >
+            <p className="mt-4 text-gedaempft">
+              Chat und Mail:{" "}
+              <a
+                href="https://online.telefonseelsorge.de"
+                className="link inline-flex min-h-11 items-center"
+              >
+                online.telefonseelsorge.de
+              </a>
+            </p>
+          </Dienst>
+          <Dienst
+            titel="Ärztlicher Bereitschaftsdienst"
+            text="Wenn deine Praxis geschlossen ist."
+            nummern={[{ nummer: "116 117" }]}
+          />
+          <Dienst
+            titel="Info-Telefon Depression"
+            text="Stiftung Deutsche Depressionshilfe, kostenfrei. Mo, Di, Do 13–17 Uhr · Mi, Fr 8:30–12:30 Uhr."
+            nummern={[{ nummer: "0800 33 44 533" }]}
+          />
+          <Dienst
+            titel="Krisendienste in deiner Region"
+            text="Sozialpsychiatrische Dienste und Krisendienste gibt es in vielen Städten, oft auch nachts. In anderen Regionen hilft dir der Sozialpsychiatrische Dienst deines Gesundheitsamts weiter."
+          >
+            <div className="mt-5 grid gap-2.5 text-[15px] font-semibold">
+              <span>Berliner Krisendienst, rund um die Uhr</span>
+              <Nummer nummer="030 390 63 00" />
+              <span className="mt-1.5">
+                Krisendienste Bayern, rund um die Uhr
+              </span>
+              <Nummer nummer="0800 655 3000" />
+            </div>
+          </Dienst>
+        </div>
+      </Abschnitt>
+
+      <Abschnitt
+        titelId="weitere-titel"
+        flaeche="sand"
+        breite="max-w-[1000px]"
+        className="py-16 lg:py-24"
+      >
+        <h2 id="weitere-titel" className="h2">
+          Weitere Hilfe für besondere Situationen
+        </h2>
+        <div className="mt-8 grid gap-5 md:grid-cols-2">
+          <Dienst
+            titel="Muslimisches SeelsorgeTelefon (MuTeS)"
+            text="Rund um die Uhr, anonym."
+            nummern={[{ nummer: "030 443 509 821" }]}
+          />
+          <Dienst
+            titel="Hilfetelefon Gewalt gegen Frauen"
+            text="Rund um die Uhr, kostenlos, in vielen Sprachen. Auch für Angehörige."
+            nummern={[{ nummer: "116 016" }]}
+          />
+          <Dienst
+            titel="Hilfetelefon Gewalt an Männern"
+            text="Auch per Chat und E-Mail."
+            nummern={[{ nummer: "0800 123 99 00" }]}
+          />
+          <Dienst
+            titel="Hilfe-Telefon Sexueller Missbrauch"
+            text="Mo, Mi, Fr 9–14 Uhr · Di, Do 15–20 Uhr. Kostenfrei und anonym."
+            nummern={[{ nummer: "0800 22 55 530" }]}
+          />
+          <Dienst
+            titel="Opfer-Telefon des WEISSEN RINGS"
+            text="Für Menschen, die Opfer einer Straftat geworden sind. Täglich 7–22 Uhr."
+            nummern={[{ nummer: "116 006" }]}
+          />
+          <Dienst
+            titel="Hilfetelefon Schwangere in Not"
+            text="Anonym und mehrsprachig."
+            nummern={[{ nummer: "0800 40 40 020" }]}
+          />
+          <Dienst
+            titel="SeeleFon für Angehörige"
+            text="Für Angehörige psychisch erkrankter Menschen."
+            nummern={[{ nummer: "0228 71002424" }]}
+          />
+          <Dienst
+            titel="Für junge Menschen und Eltern"
+            text="Nummer gegen Kummer (Mo–Sa 14–20 Uhr) und Elterntelefon. Für junge Menschen unter 25 gibt es außerdem den Chat von krisenchat.de."
+            nummern={[
+              { nummer: "116 111", zusatz: "Kinder und Jugendliche" },
+              { nummer: "0800 111 0 550", zusatz: "Eltern" },
+            ]}
+          />
+        </div>
+      </Abschnitt>
+
+      <Abschnitt
+        breite="max-w-[1000px]"
+        className="pt-14 pb-[72px] lg:pt-[72px] lg:pb-24"
+      >
+        <h2 className="h2 text-[28px] lg:text-4xl">
+          Du machst dir Sorgen um jemand anderen?
+        </h2>
+        <p className="mt-3 text-[17px] leading-[1.55] lg:text-lg">
+          Auch dann kannst du diese Nummern anrufen. Bei akuter Gefahr wähle
+          112.
         </p>
-      </Prose>
-    </PageShell>
+      </Abschnitt>
+    </>
   );
 }

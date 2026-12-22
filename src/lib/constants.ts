@@ -1,14 +1,7 @@
 /**
- * Central configuration for content that has to be swapped before launch.
- *
- * Anything marked TODO is a deliberate placeholder: it is better to ship an
- * obvious gap than an invented URL, phone number or claim.
- */
-
-/**
  * Absolute base URL for canonical links, Open Graph and the sitemap.
  *
- * No domain is hardcoded here on purpose. Evi is the brand people see, so the
+ * No domain is hardcoded here on purpose. evi is the brand people see, so the
  * address should not carry another name, and guessing one would put the wrong
  * host into every share preview. The value is resolved in this order:
  *
@@ -41,42 +34,20 @@ function resolveSiteUrl(): string {
 }
 
 export const SITE = {
-  name: "Evi",
+  name: "evi",
   url: resolveSiteUrl(),
   locale: "de-DE",
 } as const;
 
-/** TODO: replace with the real channel URLs before launch. */
-export const SOCIAL = {
-  instagram: "https://instagram.com/",
-  tiktok: "https://tiktok.com/",
-  linkedin: "https://linkedin.com/",
+/** Öffentliche Kontaktadresse. */
+export const SUPPORT_EMAIL = "mail@evi-health.eu";
+
+/** Anbieter und Anschrift für Fußzeile, Impressum und strukturierte Daten. */
+export const COMPANY = {
+  legalName: "evi health GmbH i. G.",
+  street: "Waldenserstraße 30",
+  postalCode: "10551",
+  locality: "Berlin",
+  city: "10551 Berlin",
+  geschaeftsfuehrer: ["Youssef Ayad", "Arun Meyappan"],
 } as const;
-
-export const NAV_LINKS = [
-  { href: "#was-ist-evi", label: "Was ist Evi?" },
-  { href: "#fuer-dich", label: "Für dich" },
-  { href: "#sicherheit", label: "Sicherheit" },
-  { href: "#early-access", label: "Early Access" },
-] as const;
-
-/**
- * Verified crisis resources.
- *
- * Intentionally EMPTY. Emergency numbers and crisis services must be supplied
- * and verified by a human before they appear on a mental-health page — a wrong
- * number here is actively dangerous. Until this is filled, /akute-hilfe shows
- * generic, non-specific guidance instead (see src/app/akute-hilfe/page.tsx).
- */
-export type AcuteHelpResource = {
-  name: string;
-  description: string;
-  /** Phone number in a dialable format, e.g. "0800 1110111". */
-  phone?: string;
-  /** Website of the service. */
-  href?: string;
-  /** e.g. "24/7", "Mo–Fr 9–17 Uhr". */
-  availability?: string;
-};
-
-export const ACUTE_HELP_RESOURCES: readonly AcuteHelpResource[] = [];

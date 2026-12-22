@@ -1,0 +1,306 @@
+{
+  "columns": [
+    {
+      "name": "id",
+      "type": "uuid",
+      "not_null": true,
+      "default_expr": "gen_random_uuid()"
+    },
+    {
+      "name": "email",
+      "type": "text",
+      "not_null": true,
+      "default_expr": null
+    },
+    {
+      "name": "first_name",
+      "type": "text",
+      "not_null": false,
+      "default_expr": null
+    },
+    {
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "not_null": true,
+      "default_expr": "now()"
+    },
+    {
+      "name": "locale",
+      "type": "text",
+      "not_null": false,
+      "default_expr": null
+    },
+    {
+      "name": "utm_source",
+      "type": "text",
+      "not_null": false,
+      "default_expr": null
+    },
+    {
+      "name": "utm_medium",
+      "type": "text",
+      "not_null": false,
+      "default_expr": null
+    },
+    {
+      "name": "utm_campaign",
+      "type": "text",
+      "not_null": false,
+      "default_expr": null
+    },
+    {
+      "name": "utm_content",
+      "type": "text",
+      "not_null": false,
+      "default_expr": null
+    },
+    {
+      "name": "utm_term",
+      "type": "text",
+      "not_null": false,
+      "default_expr": null
+    },
+    {
+      "name": "referrer",
+      "type": "text",
+      "not_null": false,
+      "default_expr": null
+    },
+    {
+      "name": "marketing_consent",
+      "type": "boolean",
+      "not_null": true,
+      "default_expr": "false"
+    },
+    {
+      "name": "status",
+      "type": "text",
+      "not_null": true,
+      "default_expr": "'unconfirmed'::text"
+    },
+    {
+      "name": "confirmed_at",
+      "type": "timestamp with time zone",
+      "not_null": false,
+      "default_expr": null
+    },
+    {
+      "name": "invited_at",
+      "type": "timestamp with time zone",
+      "not_null": false,
+      "default_expr": null
+    },
+    {
+      "name": "confirmation_token_hash",
+      "type": "text",
+      "not_null": false,
+      "default_expr": null
+    },
+    {
+      "name": "confirmation_sent_at",
+      "type": "timestamp with time zone",
+      "not_null": false,
+      "default_expr": null
+    },
+    {
+      "name": "confirmation_delivered_at",
+      "type": "timestamp with time zone",
+      "not_null": false,
+      "default_expr": null
+    },
+    {
+      "name": "unsubscribe_token_hash",
+      "type": "text",
+      "not_null": false,
+      "default_expr": null
+    },
+    {
+      "name": "confirmation_receipt_delivered_at",
+      "type": "timestamp with time zone",
+      "not_null": false,
+      "default_expr": null
+    },
+    {
+      "name": "confirmation_reminder_email_id",
+      "type": "text",
+      "not_null": false,
+      "default_expr": null
+    },
+    {
+      "name": "confirmation_reminder_scheduled_at",
+      "type": "timestamp with time zone",
+      "not_null": false,
+      "default_expr": null
+    },
+    {
+      "name": "confirmation_reminder_cancelled_at",
+      "type": "timestamp with time zone",
+      "not_null": false,
+      "default_expr": null
+    },
+    {
+      "name": "referral_source",
+      "type": "text",
+      "not_null": false,
+      "default_expr": null
+    }
+  ],
+  "constraints": [
+    {
+      "name": "waitlist_signups_confirmation_token_hash_shape",
+      "definition": "CHECK (((confirmation_token_hash IS NULL) OR (confirmation_token_hash ~ '^[0-9a-f]{64}$'::text)))"
+    },
+    {
+      "name": "waitlist_signups_email_length",
+      "definition": "CHECK (((char_length(email) >= 3) AND (char_length(email) <= 254)))"
+    },
+    {
+      "name": "waitlist_signups_email_shape",
+      "definition": "CHECK ((POSITION(('@'::text) IN (email)) > 1))"
+    },
+    {
+      "name": "waitlist_signups_first_name_length",
+      "definition": "CHECK (((first_name IS NULL) OR ((char_length(first_name) >= 1) AND (char_length(first_name) <= 80))))"
+    },
+    {
+      "name": "waitlist_signups_pkey",
+      "definition": "PRIMARY KEY (id)"
+    },
+    {
+      "name": "waitlist_signups_referral_source_allowed",
+      "definition": "CHECK (((referral_source IS NULL) OR (referral_source = ANY (ARRAY['instagram'::text, 'tiktok'::text, 'social_other'::text, 'search'::text, 'friends_family'::text, 'university'::text, 'event'::text, 'other'::text, 'prefer_not_to_say'::text]))))"
+    },
+    {
+      "name": "waitlist_signups_reminder_email_id_length",
+      "definition": "CHECK (((confirmation_reminder_email_id IS NULL) OR ((char_length(confirmation_reminder_email_id) >= 1) AND (char_length(confirmation_reminder_email_id) <= 200))))"
+    },
+    {
+      "name": "waitlist_signups_status_check",
+      "definition": "CHECK ((status = ANY (ARRAY['unconfirmed'::text, 'pending'::text, 'invited'::text, 'joined'::text, 'declined'::text])))"
+    },
+    {
+      "name": "waitlist_signups_unsubscribe_token_hash_shape",
+      "definition": "CHECK (((unsubscribe_token_hash IS NULL) OR (unsubscribe_token_hash ~ '^[0-9a-f]{64}$'::text)))"
+    }
+  ],
+  "indexes": [
+    {
+      "indexname": "waitlist_signups_pkey",
+      "indexdef": "CREATE UNIQUE INDEX waitlist_signups_pkey ON public.waitlist_signups USING btree (id)"
+    },
+    {
+      "indexname": "waitlist_signups_email_unique",
+      "indexdef": "CREATE UNIQUE INDEX waitlist_signups_email_unique ON public.waitlist_signups USING btree (lower(email))"
+    },
+    {
+      "indexname": "waitlist_signups_created_at_idx",
+      "indexdef": "CREATE INDEX waitlist_signups_created_at_idx ON public.waitlist_signups USING btree (created_at DESC)"
+    },
+    {
+      "indexname": "waitlist_signups_status_created_at_idx",
+      "indexdef": "CREATE INDEX waitlist_signups_status_created_at_idx ON public.waitlist_signups USING btree (status, created_at DESC)"
+    },
+    {
+      "indexname": "waitlist_signups_confirmation_token_hash_idx",
+      "indexdef": "CREATE UNIQUE INDEX waitlist_signups_confirmation_token_hash_idx ON public.waitlist_signups USING btree (confirmation_token_hash) WHERE (confirmation_token_hash IS NOT NULL)"
+    },
+    {
+      "indexname": "waitlist_signups_unsubscribe_token_hash_idx",
+      "indexdef": "CREATE UNIQUE INDEX waitlist_signups_unsubscribe_token_hash_idx ON public.waitlist_signups USING btree (unsubscribe_token_hash) WHERE (unsubscribe_token_hash IS NOT NULL)"
+    }
+  ],
+  "triggers": [
+    {
+      "tgname": "waitlist_signups_stamp_invited_at",
+      "definition": "CREATE TRIGGER waitlist_signups_stamp_invited_at BEFORE INSERT OR UPDATE ON public.waitlist_signups FOR EACH ROW EXECUTE FUNCTION waitlist_stamp_invited_at()"
+    }
+  ],
+  "table": [
+    {
+      "relrowsecurity": true,
+      "relforcerowsecurity": false,
+      "relacl": "{postgres=arwdDxtm/postgres,authenticated=arwdDxtm/postgres,service_role=arwdDxtm/postgres}",
+      "owner": "postgres"
+    }
+  ],
+  "functions": [
+    {
+      "proname": "waitlist_confirm",
+      "identity_args": "p_token_hash text",
+      "definition": "CREATE OR REPLACE FUNCTION public.waitlist_confirm(p_token_hash text)\n RETURNS text\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'public', 'pg_catalog'\nAS $function$\ndeclare\n  v_row public.waitlist_signups%rowtype;\nbegin\n  if p_token_hash is null or p_token_hash !~ '^[0-9a-f]{64}$' then\n    return 'invalid';\n  end if;\n\n  select * into v_row\n  from public.waitlist_signups\n  where confirmation_token_hash = p_token_hash;\n\n  if not found then\n    return 'invalid';\n  end if;\n\n  -- The token is deliberately NOT cleared on confirmation. People click the\n  -- button twice, reload the page, or open the mail again on another device.\n  -- Clearing it would turn every one of those into \"invalid link\", which reads\n  -- as \"something went wrong\" to someone who did everything right. A token on a\n  -- confirmed row can do nothing except produce this answer.\n  if v_row.confirmed_at is not null then\n    return 'already';\n  end if;\n\n  if v_row.confirmation_sent_at is null\n     or v_row.confirmation_sent_at < now() - interval '7 days' then\n    return 'expired';\n  end if;\n\n  update public.waitlist_signups\n  set confirmed_at = now(),\n      status = 'pending'\n  where id = v_row.id;\n\n  return 'confirmed';\nend;\n$function$\n",
+      "acl": "{postgres=X/postgres,anon=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "waitlist_confirm_with_receipt",
+      "identity_args": "p_token_hash text",
+      "definition": "CREATE OR REPLACE FUNCTION public.waitlist_confirm_with_receipt(p_token_hash text)\n RETURNS TABLE(result text, recipient_email text, should_send_receipt boolean)\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'public', 'pg_catalog'\nAS $function$\ndeclare\n  v_row public.waitlist_signups%rowtype;\nbegin\n  if p_token_hash is null or p_token_hash !~ '^[0-9a-f]{64}$' then\n    return query select 'invalid'::text, null::text, false;\n    return;\n  end if;\n\n  select * into v_row\n  from public.waitlist_signups\n  where confirmation_token_hash = p_token_hash\n  for update;\n\n  if not found then\n    return query select 'invalid'::text, null::text, false;\n    return;\n  end if;\n\n  if v_row.confirmed_at is not null then\n    return query\n      select\n        'already'::text,\n        case\n          when v_row.confirmation_receipt_delivered_at is null\n            then v_row.email\n          else null::text\n        end,\n        v_row.confirmation_receipt_delivered_at is null;\n    return;\n  end if;\n\n  if v_row.confirmation_sent_at is null\n     or v_row.confirmation_sent_at < now() - interval '7 days' then\n    return query select 'expired'::text, null::text, false;\n    return;\n  end if;\n\n  update public.waitlist_signups\n  set confirmed_at = now(),\n      status = 'pending'\n  where id = v_row.id;\n\n  return query select 'confirmed'::text, v_row.email, true;\nend;\n$function$\n",
+      "acl": "{postgres=X/postgres,anon=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "waitlist_confirm_with_receipt_v2",
+      "identity_args": "p_token_hash text",
+      "definition": "CREATE OR REPLACE FUNCTION public.waitlist_confirm_with_receipt_v2(p_token_hash text)\n RETURNS TABLE(result text, recipient_email text, should_send_receipt boolean, reminder_email_id text)\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'public', 'pg_catalog'\nAS $function$\ndeclare\n  v_row public.waitlist_signups%rowtype;\nbegin\n  if p_token_hash is null or p_token_hash !~ '^[0-9a-f]{64}$' then\n    return query select 'invalid'::text, null::text, false, null::text;\n    return;\n  end if;\n\n  select * into v_row\n  from public.waitlist_signups\n  where confirmation_token_hash = p_token_hash\n  for update;\n\n  if not found then\n    return query select 'invalid'::text, null::text, false, null::text;\n    return;\n  end if;\n\n  if v_row.confirmed_at is not null then\n    return query\n      select\n        'already'::text,\n        case\n          when v_row.confirmation_receipt_delivered_at is null\n            then v_row.email\n          else null::text\n        end,\n        v_row.confirmation_receipt_delivered_at is null,\n        case\n          when v_row.confirmation_reminder_cancelled_at is null\n            then v_row.confirmation_reminder_email_id\n          else null::text\n        end;\n    return;\n  end if;\n\n  if v_row.confirmation_sent_at is null\n     or v_row.confirmation_sent_at < now() - interval '7 days' then\n    return query select 'expired'::text, null::text, false, null::text;\n    return;\n  end if;\n\n  update public.waitlist_signups\n  set confirmed_at = now(),\n      status = 'pending'\n  where id = v_row.id;\n\n  return query\n    select\n      'confirmed'::text,\n      v_row.email,\n      true,\n      case\n        when v_row.confirmation_reminder_cancelled_at is null\n          then v_row.confirmation_reminder_email_id\n        else null::text\n      end;\nend;\n$function$\n",
+      "acl": "{postgres=X/postgres,anon=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "waitlist_delete_stale_unconfirmed",
+      "identity_args": "",
+      "definition": "CREATE OR REPLACE FUNCTION public.waitlist_delete_stale_unconfirmed()\n RETURNS integer\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'public', 'pg_catalog'\nAS $function$\ndeclare\n  v_deleted integer;\nbegin\n  -- Only 'unconfirmed'. Rows created before double opt-in existed carry\n  -- status 'pending' with confirmed_at still null (see 0003) -- those are real\n  -- signups made under the old flow and must survive this.\n  delete from public.waitlist_signups\n  where status = 'unconfirmed'\n    and created_at < now() - interval '30 days';\n\n  get diagnostics v_deleted = row_count;\n  return v_deleted;\nend;\n$function$\n",
+      "acl": "{postgres=X/postgres,anon=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "waitlist_mark_confirmation_delivered",
+      "identity_args": "p_token_hash text",
+      "definition": "CREATE OR REPLACE FUNCTION public.waitlist_mark_confirmation_delivered(p_token_hash text)\n RETURNS text\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'public', 'pg_catalog'\nAS $function$\nbegin\n  if p_token_hash is null or p_token_hash !~ '^[0-9a-f]{64}$' then\n    return 'invalid';\n  end if;\n\n  update public.waitlist_signups\n  set confirmation_delivered_at = now()\n  where confirmation_token_hash = p_token_hash\n    and confirmed_at is null;\n\n  if not found then\n    return 'invalid';\n  end if;\n\n  return 'recorded';\nend;\n$function$\n",
+      "acl": "{postgres=X/postgres,anon=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "waitlist_mark_confirmation_delivery",
+      "identity_args": "p_token_hash text, p_reminder_email_id text, p_reminder_scheduled_at timestamp with time zone",
+      "definition": "CREATE OR REPLACE FUNCTION public.waitlist_mark_confirmation_delivery(p_token_hash text, p_reminder_email_id text, p_reminder_scheduled_at timestamp with time zone)\n RETURNS text\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'public', 'pg_catalog'\nAS $function$\nbegin\n  if p_token_hash is null or p_token_hash !~ '^[0-9a-f]{64}$' then\n    return 'invalid';\n  end if;\n\n  if (p_reminder_email_id is null) <> (p_reminder_scheduled_at is null)\n     or (p_reminder_email_id is not null\n         and char_length(p_reminder_email_id) not between 1 and 200) then\n    return 'invalid';\n  end if;\n\n  update public.waitlist_signups\n  set confirmation_delivered_at = now(),\n      confirmation_reminder_email_id = p_reminder_email_id,\n      confirmation_reminder_scheduled_at = p_reminder_scheduled_at,\n      confirmation_reminder_cancelled_at = null\n  where confirmation_token_hash = p_token_hash\n    and confirmed_at is null;\n\n  if found then return 'recorded'; end if;\n  return 'invalid';\nend;\n$function$\n",
+      "acl": "{postgres=X/postgres,anon=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "waitlist_mark_receipt_delivered",
+      "identity_args": "p_token_hash text",
+      "definition": "CREATE OR REPLACE FUNCTION public.waitlist_mark_receipt_delivered(p_token_hash text)\n RETURNS text\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'public', 'pg_catalog'\nAS $function$\nbegin\n  if p_token_hash is null or p_token_hash !~ '^[0-9a-f]{64}$' then\n    return 'invalid';\n  end if;\n\n  update public.waitlist_signups\n  set confirmation_receipt_delivered_at = now()\n  where confirmation_token_hash = p_token_hash\n    and confirmed_at is not null\n    and confirmation_receipt_delivered_at is null;\n\n  if found then\n    return 'recorded';\n  end if;\n\n  if exists (\n    select 1\n    from public.waitlist_signups\n    where confirmation_token_hash = p_token_hash\n      and confirmation_receipt_delivered_at is not null\n  ) then\n    return 'already';\n  end if;\n\n  return 'invalid';\nend;\n$function$\n",
+      "acl": "{postgres=X/postgres,anon=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "waitlist_mark_reminder_cancelled",
+      "identity_args": "p_token_hash text, p_reminder_email_id text",
+      "definition": "CREATE OR REPLACE FUNCTION public.waitlist_mark_reminder_cancelled(p_token_hash text, p_reminder_email_id text)\n RETURNS text\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'public', 'pg_catalog'\nAS $function$\nbegin\n  if p_token_hash is null or p_token_hash !~ '^[0-9a-f]{64}$'\n     or p_reminder_email_id is null\n     or char_length(p_reminder_email_id) not between 1 and 200 then\n    return 'invalid';\n  end if;\n\n  update public.waitlist_signups\n  set confirmation_reminder_cancelled_at = now()\n  where confirmation_token_hash = p_token_hash\n    and confirmation_reminder_email_id = p_reminder_email_id\n    and confirmed_at is not null\n    and confirmation_reminder_cancelled_at is null;\n\n  if found then return 'recorded'; end if;\n\n  if exists (\n    select 1\n    from public.waitlist_signups\n    where confirmation_token_hash = p_token_hash\n      and confirmation_reminder_email_id = p_reminder_email_id\n      and confirmation_reminder_cancelled_at is not null\n  ) then\n    return 'already';\n  end if;\n\n  return 'invalid';\nend;\n$function$\n",
+      "acl": "{postgres=X/postgres,anon=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "waitlist_request_confirmation",
+      "identity_args": "p_email text, p_first_name text, p_locale text, p_utm_source text, p_utm_medium text, p_utm_campaign text, p_utm_content text, p_utm_term text, p_referrer text, p_marketing_consent boolean, p_confirmation_token_hash text, p_unsubscribe_token_hash text",
+      "definition": "CREATE OR REPLACE FUNCTION public.waitlist_request_confirmation(p_email text, p_first_name text, p_locale text, p_utm_source text, p_utm_medium text, p_utm_campaign text, p_utm_content text, p_utm_term text, p_referrer text, p_marketing_consent boolean, p_confirmation_token_hash text, p_unsubscribe_token_hash text)\n RETURNS text\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'public', 'pg_catalog'\nAS $function$\ndeclare\n  v_row public.waitlist_signups%rowtype;\nbegin\n  select * into v_row\n  from public.waitlist_signups\n  where lower(email) = lower(p_email);\n\n  if not found then\n    insert into public.waitlist_signups (\n      email, first_name, locale,\n      utm_source, utm_medium, utm_campaign, utm_content, utm_term, referrer,\n      marketing_consent, status,\n      confirmation_token_hash, confirmation_sent_at, unsubscribe_token_hash\n    ) values (\n      lower(p_email), p_first_name, p_locale,\n      p_utm_source, p_utm_medium, p_utm_campaign, p_utm_content, p_utm_term, p_referrer,\n      coalesce(p_marketing_consent, false), 'unconfirmed',\n      p_confirmation_token_hash, now(), p_unsubscribe_token_hash\n    );\n    return 'send';\n  end if;\n\n  -- Already on the list for good. Sending another confirmation would be noise,\n  -- and the caller must not learn that this address is registered.\n  if v_row.confirmed_at is not null then\n    return 'already_confirmed';\n  end if;\n\n  -- Someone hammering the form must not be able to use it to mail-bomb an\n  -- address they do not own. Throttling on *delivered*, not on issued: if the\n  -- last send failed, the person must be able to try again at once.\n  if v_row.confirmation_delivered_at is not null\n     and v_row.confirmation_delivered_at > now() - interval '5 minutes' then\n    return 'throttled';\n  end if;\n\n  -- Still unconfirmed: replace the token and send again. The old link dies here.\n  update public.waitlist_signups\n  set confirmation_token_hash = p_confirmation_token_hash,\n      confirmation_sent_at = now(),\n      unsubscribe_token_hash = coalesce(unsubscribe_token_hash, p_unsubscribe_token_hash),\n      first_name = coalesce(p_first_name, first_name),\n      marketing_consent = coalesce(p_marketing_consent, marketing_consent)\n  where id = v_row.id;\n\n  return 'send';\nend;\n$function$\n",
+      "acl": "{postgres=X/postgres,anon=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "waitlist_request_confirmation_with_referral",
+      "identity_args": "p_email text, p_first_name text, p_locale text, p_utm_source text, p_utm_medium text, p_utm_campaign text, p_utm_content text, p_utm_term text, p_referrer text, p_marketing_consent boolean, p_confirmation_token_hash text, p_unsubscribe_token_hash text, p_referral_source text",
+      "definition": "CREATE OR REPLACE FUNCTION public.waitlist_request_confirmation_with_referral(p_email text, p_first_name text, p_locale text, p_utm_source text, p_utm_medium text, p_utm_campaign text, p_utm_content text, p_utm_term text, p_referrer text, p_marketing_consent boolean, p_confirmation_token_hash text, p_unsubscribe_token_hash text, p_referral_source text)\n RETURNS TABLE(result text, previous_reminder_email_id text)\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\ndeclare\n  v_request record;\nbegin\n  if p_referral_source is null or p_referral_source not in (\n    'instagram', 'tiktok', 'social_other', 'search', 'friends_family',\n    'university', 'event', 'other', 'prefer_not_to_say'\n  ) then\n    raise exception 'Invalid referral source' using errcode = '23514';\n  end if;\n\n  select * into v_request\n  from public.waitlist_request_confirmation_with_reminder(\n    p_email, p_first_name, p_locale,\n    p_utm_source, p_utm_medium, p_utm_campaign, p_utm_content, p_utm_term,\n    p_referrer, p_marketing_consent,\n    p_confirmation_token_hash, p_unsubscribe_token_hash\n  );\n\n  -- The existing function holds the row lock until this transaction ends.\n  -- Only the current unconfirmed attempt may record its first discovery channel.\n  -- Repeated/confirmed signups cannot change an existing answer.\n  if v_request.result = 'send' then\n    update public.waitlist_signups\n    set referral_source = coalesce(referral_source, p_referral_source)\n    where lower(email) = lower(p_email)\n      and confirmation_token_hash = p_confirmation_token_hash\n      and confirmed_at is null;\n  end if;\n\n  return query select v_request.result::text, v_request.previous_reminder_email_id::text;\nend;\n$function$\n",
+      "acl": "{postgres=X/postgres,service_role=X/postgres,anon=X/postgres}"
+    },
+    {
+      "proname": "waitlist_request_confirmation_with_reminder",
+      "identity_args": "p_email text, p_first_name text, p_locale text, p_utm_source text, p_utm_medium text, p_utm_campaign text, p_utm_content text, p_utm_term text, p_referrer text, p_marketing_consent boolean, p_confirmation_token_hash text, p_unsubscribe_token_hash text",
+      "definition": "CREATE OR REPLACE FUNCTION public.waitlist_request_confirmation_with_reminder(p_email text, p_first_name text, p_locale text, p_utm_source text, p_utm_medium text, p_utm_campaign text, p_utm_content text, p_utm_term text, p_referrer text, p_marketing_consent boolean, p_confirmation_token_hash text, p_unsubscribe_token_hash text)\n RETURNS TABLE(result text, previous_reminder_email_id text)\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'public', 'pg_catalog'\nAS $function$\ndeclare\n  v_row public.waitlist_signups%rowtype;\n  v_previous_reminder_id text;\nbegin\n  select * into v_row\n  from public.waitlist_signups\n  where lower(email) = lower(p_email)\n  for update;\n\n  if not found then\n    insert into public.waitlist_signups (\n      email, first_name, locale,\n      utm_source, utm_medium, utm_campaign, utm_content, utm_term, referrer,\n      marketing_consent, status,\n      confirmation_token_hash, confirmation_sent_at, unsubscribe_token_hash\n    ) values (\n      lower(p_email), p_first_name, p_locale,\n      p_utm_source, p_utm_medium, p_utm_campaign, p_utm_content, p_utm_term, p_referrer,\n      coalesce(p_marketing_consent, false), 'unconfirmed',\n      p_confirmation_token_hash, now(), p_unsubscribe_token_hash\n    );\n    return query select 'send'::text, null::text;\n    return;\n  end if;\n\n  if v_row.confirmed_at is not null then\n    return query\n      select\n        'already_confirmed'::text,\n        case\n          when v_row.confirmation_reminder_cancelled_at is null\n            then v_row.confirmation_reminder_email_id\n          else null::text\n        end;\n    return;\n  end if;\n\n  if v_row.confirmation_delivered_at is not null\n     and v_row.confirmation_delivered_at > now() - interval '5 minutes' then\n    return query select 'throttled'::text, null::text;\n    return;\n  end if;\n\n  if v_row.confirmation_reminder_cancelled_at is null then\n    v_previous_reminder_id := v_row.confirmation_reminder_email_id;\n  end if;\n\n  update public.waitlist_signups\n  set confirmation_token_hash = p_confirmation_token_hash,\n      confirmation_sent_at = now(),\n      confirmation_delivered_at = null,\n      unsubscribe_token_hash = coalesce(unsubscribe_token_hash, p_unsubscribe_token_hash),\n      first_name = coalesce(p_first_name, first_name),\n      marketing_consent = coalesce(p_marketing_consent, marketing_consent),\n      confirmation_reminder_email_id = null,\n      confirmation_reminder_scheduled_at = null,\n      confirmation_reminder_cancelled_at = null\n  where id = v_row.id;\n\n  return query select 'send'::text, v_previous_reminder_id;\nend;\n$function$\n",
+      "acl": "{postgres=X/postgres,anon=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "waitlist_stamp_invited_at",
+      "identity_args": "",
+      "definition": "CREATE OR REPLACE FUNCTION public.waitlist_stamp_invited_at()\n RETURNS trigger\n LANGUAGE plpgsql\n SET search_path TO 'pg_catalog'\nAS $function$\nbegin\n  if new.status = 'invited' and new.invited_at is null then\n    new.invited_at := now();\n  end if;\n  return new;\nend;\n$function$\n",
+      "acl": "{=X/postgres,postgres=X/postgres,anon=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    },
+    {
+      "proname": "waitlist_unsubscribe",
+      "identity_args": "p_token_hash text",
+      "definition": "CREATE OR REPLACE FUNCTION public.waitlist_unsubscribe(p_token_hash text)\n RETURNS text\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'public', 'pg_catalog'\nAS $function$\nbegin\n  if p_token_hash is null or p_token_hash !~ '^[0-9a-f]{64}$' then\n    return 'invalid';\n  end if;\n\n  delete from public.waitlist_signups\n  where unsubscribe_token_hash = p_token_hash;\n\n  if not found then\n    -- Either the token is nonsense or the row is already gone. From where the\n    -- person stands those are the same state -- they are not on the list --\n    -- so the page says exactly that and never \"your link is broken\".\n    return 'not_listed';\n  end if;\n\n  return 'removed';\nend;\n$function$\n",
+      "acl": "{postgres=X/postgres,anon=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+    }
+  ]
+}
