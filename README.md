@@ -79,7 +79,7 @@ zwei Mails: eine ans Team, eine Bestätigung an die anfragende Person.
 - Der öffentliche Schlüssel darf nur einfügen. Gelesen wird im
   Supabase-Dashboard.
 
-Migration: `supabase/migrations/20261221120000_anfragen.sql`.
+Migration: `supabase/migrations/20261222123125_anfragen.sql`.
 
 ---
 

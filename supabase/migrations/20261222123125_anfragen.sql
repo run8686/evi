@@ -31,3 +31,8 @@ create policy "anfragen_insert_anon" on public.anfragen
 -- Lesen nur im Supabase-Dashboard (Tabelleneditor, nach status filtern).
 
 create index anfragen_created_at_idx on public.anfragen (created_at desc);
+
+-- Die Standardrechte des Projekts geben anon und authenticated alle Rechte auf
+-- neue Tabellen, auch TRUNCATE, das RLS nicht abfängt. Deshalb nur Einfügen.
+revoke all on public.anfragen from anon, authenticated;
+grant insert on public.anfragen to anon;
