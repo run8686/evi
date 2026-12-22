@@ -58,7 +58,7 @@ it.each([
   });
   expect(bestaetigung).toMatchObject({
     to: "alex@example.com",
-    replyTo: "hello@evi-health.eu",
+    replyTo: "mail@evi-health.eu",
     subject: "Ihre Anfrage bei evi",
   });
 });

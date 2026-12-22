@@ -40,7 +40,7 @@ export const SITE = {
 } as const;
 
 /** Öffentliche Kontaktadresse. */
-export const SUPPORT_EMAIL = "hello@evi-health.eu";
+export const SUPPORT_EMAIL = "mail@evi-health.eu";
 
 /** Anbieter und Anschrift für Fußzeile, Impressum und strukturierte Daten. */
 export const COMPANY = {
