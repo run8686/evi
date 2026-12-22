@@ -87,7 +87,8 @@ Bei Fragen erreichen Sie uns unter ${SUPPORT_EMAIL}.
 Viele Grüße
 Ihr evi-Team
 
-${COMPANY.legalName} · ${COMPANY.street} · ${COMPANY.city}`;
+${COMPANY.legalName} · ${COMPANY.street} · ${COMPANY.city}
+Geschäftsführer: ${COMPANY.geschaeftsfuehrer.join(", ")}`;
   return {
     subject: "Ihre Anfrage bei evi",
     text,

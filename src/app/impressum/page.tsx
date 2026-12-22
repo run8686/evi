@@ -41,7 +41,7 @@ export default function ImpressumSeite() {
             </a>
           </Eintrag>
           <Eintrag titel="Vertreten durch">
-            die Gründer Arun Meyappan, Tung Dao und Youssef Ayad
+            die Geschäftsführer {COMPANY.geschaeftsfuehrer.join(" und ")}
           </Eintrag>
         </div>
       </Abschnitt>

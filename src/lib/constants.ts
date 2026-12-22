@@ -45,8 +45,9 @@ export const SUPPORT_EMAIL = "mail@evi-health.eu";
 /** Anbieter und Anschrift für Fußzeile, Impressum und strukturierte Daten. */
 export const COMPANY = {
   legalName: "evi health GmbH i. G.",
-  street: "Gräfestraße 71",
-  postalCode: "10967",
+  street: "Waldenserstraße 30",
+  postalCode: "10551",
   locality: "Berlin",
-  city: "10967 Berlin",
+  city: "10551 Berlin",
+  geschaeftsfuehrer: ["Youssef Ayad", "Arun Meyappan"],
 } as const;

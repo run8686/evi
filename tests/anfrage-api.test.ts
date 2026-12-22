@@ -64,6 +64,9 @@ it.each([
   });
   expect(bestaetigung.html).toMatch(/<img src="cid:evi-logo"[^>]*><\/div>$/);
   expect(bestaetigung.text).toContain("unter mail@evi-health.eu.");
+  expect(bestaetigung.text).toContain(
+    "Waldenserstraße 30 · 10551 Berlin\nGeschäftsführer: Youssef Ayad, Arun Meyappan",
+  );
   expect(team.inlineImages).toBeUndefined();
 });
 
