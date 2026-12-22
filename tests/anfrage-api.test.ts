@@ -60,7 +60,7 @@ it.each([
     to: "alex@example.com",
     replyTo: "mail@evi-health.eu",
     subject: "Ihre Anfrage bei evi",
-    inlineImages: [{ contentId: "evi-logo" }],
+    inlineImages: [{ contentId: "evi-logo", contentType: "image/png" }],
   });
   expect(bestaetigung.html).toMatch(/<img src="cid:evi-logo"[^>]*><\/div>$/);
   expect(bestaetigung.text).toContain("unter mail@evi-health.eu.");

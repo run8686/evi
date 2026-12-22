@@ -24,6 +24,8 @@ const TIMEOUT_MS = 10_000;
 export type InlineImage = {
   filename: string;
   contentId: string;
+  /** Without it clients get application/octet-stream and may not show it. */
+  contentType: string;
   /** Base64. */
   content: string;
 };
@@ -99,6 +101,7 @@ export async function sendMail(message: MailMessage): Promise<MailResult> {
                 filename: image.filename,
                 content: image.content,
                 content_id: image.contentId,
+                content_type: image.contentType,
               })),
             }
           : {}),
