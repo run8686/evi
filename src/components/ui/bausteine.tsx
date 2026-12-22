@@ -17,6 +17,7 @@ export function Abschnitt({
   id,
   titelId,
   flaeche = "creme",
+  bild,
   breite = "max-w-[1200px]",
   className = "",
   children,
@@ -24,6 +25,8 @@ export function Abschnitt({
   id?: string;
   titelId?: string;
   flaeche?: keyof typeof FLAECHEN;
+  /** Farbbild hinter dem Inhalt, läuft unten in Aubergine aus. */
+  bild?: string;
   breite?: string;
   className?: string;
   children: ReactNode;
@@ -32,8 +35,17 @@ export function Abschnitt({
     <section
       id={id}
       aria-labelledby={titelId}
-      className={`sektion ${FLAECHEN[flaeche]} ${className}`}
+      className={`sektion ${bild ? "isolate overflow-hidden" : ""} ${FLAECHEN[flaeche]} ${className}`}
     >
+      {bild ? (
+        <>
+          <Image src={bild} alt="" fill sizes="100vw" className="-z-20 object-cover" />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,#2a005152_0%,#2a005180_60%,#2a0051_100%)]"
+          />
+        </>
+      ) : null}
       <div className={`mx-auto ${breite}`}>{children}</div>
     </section>
   );

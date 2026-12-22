@@ -88,28 +88,27 @@ function Einstieg() {
   return (
     <section
       aria-label="Einstieg"
-      className="dunkel relative isolate flex min-h-[680px] flex-col justify-center overflow-hidden bg-aubergine px-5 py-14 text-white [text-shadow:0_1px_24px_#2A005166] md:px-10 lg:min-h-[820px] lg:px-[60px]"
+      className="dunkel schein relative isolate flex min-h-[clamp(680px,calc(100svh-66px),780px)] flex-col justify-end overflow-hidden bg-aubergine px-5 pt-14 pb-9 text-white md:px-10 lg:min-h-[clamp(620px,calc(100svh-81px),860px)] lg:px-[60px] lg:pb-14"
     >
-      <Image
-        src="/bilder/hero-vorhang.webp"
-        alt=""
-        fill
-        preload
-        sizes="100vw"
-        className="-z-20 object-cover object-[center_40%]"
-      />
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,#2A005159_0%,#2A005199_32%,#2A005199_78%,#2A00511a_100%)]"
-      />
+      {/* Auf dem Handy höher angesetzt, damit die Eule über dem Titel bleibt. */}
+      <div className="absolute inset-0 -top-[17%] -z-20 md:top-0">
+        <Image
+          src="/bilder/hero-vorhang.webp"
+          alt=""
+          fill
+          preload
+          sizes="(width >= 48rem) 100vw, 480vw"
+          className="object-cover object-[51%_40%] md:object-[center_40%]"
+        />
+      </div>
       <div className="mx-auto w-full max-w-[880px] md:text-center">
         <h1 className="h1">Bevor es zu spät ist.</h1>
-        <p className="vorspann mx-auto mt-5 max-w-[720px] text-balance">
+        <p className="vorspann mx-auto mt-4 max-w-[860px] text-balance">
           Deine Anlaufstelle für mentale Belastungen. Entwickelt mit
           Psychotherapeut:innen. Du schreibst oder sprichst. evi ist da für dich
           und zeigt dir bei Bedarf den nächsten Schritt.
         </p>
-        <div className="mt-9 flex flex-col items-center justify-center gap-x-7 gap-y-4 md:flex-row">
+        <div className="mt-7 flex flex-col items-center justify-center gap-x-7 gap-y-3 md:flex-row">
           <KnopfLink href="#situationen" art="w">
             evi kennenlernen
           </KnopfLink>
@@ -235,6 +234,7 @@ export default function StartSeite() {
         titelId="abschluss-titel"
         flaeche="aubergine"
         breite="max-w-[820px]"
+        bild="/bilder/hintergrund-warm.jpg"
         className="py-[72px] lg:py-28"
       >
         <h2 id="abschluss-titel" className="h2 lg:text-center">

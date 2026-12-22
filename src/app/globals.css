@@ -171,6 +171,24 @@
     text-decoration: underline;
   }
 
+  /* Schein um die Schrift im Startbild, damit das Bild selbst hell bleibt. */
+  .schein {
+    text-shadow:
+      0 0 2px #2a0051b3,
+      0 1px 10px #2a0051b3,
+      0 0 28px #2a0051b3,
+      0 0 56px #2a005199;
+  }
+  .schein .textlink {
+    text-shadow:
+      0 0 3px #2a0051,
+      0 0 10px #2a0051cc,
+      0 0 28px #2a0051cc;
+  }
+  .schein .textlink svg {
+    filter: drop-shadow(0 0 2px #2a0051) drop-shadow(0 0 6px #2a0051);
+  }
+
   .akkordeon summary {
     display: flex;
     align-items: center;
@@ -311,6 +329,19 @@
 @keyframes v4fade {
   from {
     opacity: 0;
+  }
+}
+@keyframes farbe {
+  from {
+    transform: translate(-5%, -4%) scale(1);
+  }
+  to {
+    transform: translate(6%, 5%) scale(1.12) rotate(4deg);
+  }
+}
+@keyframes welle {
+  to {
+    transform: translateX(-50%);
   }
 }
 @keyframes v5wave {

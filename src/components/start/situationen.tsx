@@ -5,6 +5,7 @@ import { useRef, useState } from "react";
 import type { GespraechsBild } from "@/components/telefon/gespraeche";
 import { Telefon, type Modus } from "@/components/telefon/telefon";
 import { TextLink } from "@/components/ui/bausteine";
+import { Farbwellen } from "./farbwellen";
 import { Icon, type IconName } from "@/components/ui/icons";
 
 const SITUATIONEN: readonly {
@@ -67,10 +68,10 @@ export function Situationen() {
     <section
       id="situationen"
       aria-labelledby="sit-titel"
-      className="sektion bg-sand"
+      className="sektion overflow-clip bg-sand"
     >
       <div className="mx-auto grid max-w-[1200px] grid-cols-1 lg:grid-cols-[minmax(0,1fr)_420px] lg:grid-rows-[1fr_auto_auto_1fr] lg:gap-x-16 xl:gap-x-24">
-        <div className="lg:row-start-2">
+        <div className="relative z-10 lg:row-start-2">
           <span className="dachzeile">So fühlt sich evi an</span>
           <h2 id="sit-titel" className="h2 mt-3">
             Worüber möchtest du sprechen?
@@ -119,8 +120,9 @@ export function Situationen() {
           id="sit-panel"
           role="tabpanel"
           aria-labelledby={`sit-tab-${aktiv}`}
-          className="mt-6 lg:col-start-2 lg:row-span-full lg:mt-0"
+          className="relative isolate mt-10 lg:col-start-2 lg:row-span-full lg:mt-0"
         >
+          <Farbwellen />
           <div
             role="group"
             aria-label="Wie möchtest du mit evi reden?"
@@ -158,7 +160,7 @@ export function Situationen() {
           ) : null}
         </div>
 
-        <div className="mt-5 lg:row-start-3 lg:mt-6">
+        <div className="relative z-10 mt-5 lg:row-start-3 lg:mt-6">
           <TextLink href="/so-funktioniert-evi">
             Mehr darüber, wie evi arbeitet
           </TextLink>
